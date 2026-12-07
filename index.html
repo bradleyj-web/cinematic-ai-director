@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cinematic AI Director — Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f4ee; --bg2:#efe9dd; --panel:#ffffff; --panel2:#1a1815;
+    --ink:#1c1917; --ink2:#57534e; --ink3:#78716c;
+    --line:#ddd6c8; --line2:#c9c0ad;
+    --ember:#c2410c; --ember2:#ea580c; --ember-soft:#fff1e6;
+    --teal:#0f766e; --teal-soft:#e6f4f1;
+    --gold:#b45309;
+    --radius:14px;
+    --font-display:"Archivo", system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-serif:"Newsreader", Georgia, serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121110; --bg2:#171512; --panel:#1e1b18; --panel2:#0c0b0a;
+      --ink:#ece7dd; --ink2:#a8a29e; --ink3:#78716c;
+      --line:#2e2a26; --line2:#3f3a35;
+      --ember:#fb923c; --ember2:#f97316; --ember-soft:#2b1a0e;
+      --teal:#2dd4bf; --teal-soft:#0f2422;
+      --gold:#fbbf24;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--ember);text-underline-offset:3px}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* HERO */
+  .hero{background:var(--panel2);color:#ece7dd;padding:52px 0 44px;border-bottom:4px solid var(--ember2)}
+  .hero .wrap{max-width:1080px}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fb923c;margin:0 0 14px}
+  h1{font-family:var(--font-display);font-weight:900;font-size:clamp(36px,6vw,62px);line-height:.95;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+  h1 em{font-family:var(--font-serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;color:#fb923c}
+  .lede{font-size:18px;line-height:1.65;color:#d6d0c4;max-width:680px;margin:18px 0 0}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .fact{border:1px solid #3f3a35;border-radius:999px;padding:8px 14px;font-size:13.5px;color:#ece7dd;display:flex;gap:8px;align-items:center;background:#1e1b18}
+  .fact b{color:#fb923c;font-family:var(--font-mono);font-weight:600;font-size:12.5px}
+  .statusline{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#14532d;color:#bbf7d0;border:1px solid #22c55e55;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+  .badge.amber{background:#451a03;color:#fed7aa;border-color:#f9731655}
+  .badge.amber .dot{background:#fb923c}
+  /* NAV STRIP */
+  .toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-inner{display:flex;gap:2px;padding:8px 20px;max-width:1080px;margin:0 auto;white-space:nowrap}
+  @media(max-width:640px){.toc-inner{flex-wrap:wrap;white-space:normal}}
+  .toc a{color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+  .toc a:hover{background:var(--bg2);color:var(--ink)}
+  section{padding:48px 0 8px}
+  h2{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+  h2 .num{font-family:var(--font-mono);font-size:14px;color:var(--ember);display:block;letter-spacing:.12em;margin-bottom:8px;font-weight:600}
+  .sub{color:var(--ink2);font-size:16.5px;max-width:720px;margin:0 0 24px}
+  /* ANSWERS */
+  .answers{display:grid;gap:16px}
+  @media(min-width:760px){.answers{grid-template-columns:1fr 1fr 1fr}}
+  .ans{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .ans h3{margin:0 0 8px;font-family:var(--font-display);font-size:19px;line-height:1.2}
+  .ans .verdict{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:5px 9px;border-radius:999px;align-self:flex-start;margin-bottom:12px}
+  .v-yes{background:var(--teal-soft);color:var(--teal)}
+  .v-live{background:var(--ember-soft);color:var(--ember)}
+  .ans p{margin:0 0 10px;color:var(--ink2);font-size:15px}
+  .ans p:last-child{margin-bottom:0}
+  .ans strong{color:var(--ink)}
+  /* MAP */
+  .map-shell{background:var(--panel2);border-radius:18px;padding:20px;color:#ece7dd}
+  .map-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .map-head h3{margin:0;font-family:var(--font-display);font-size:20px;color:#fff}
+  .map-head p{margin:4px 0 0;color:#a8a29e;font-size:14px;max-width:520px}
+  .coords{font-family:var(--font-mono);font-size:12px;background:#1e1b18;border:1px solid #3f3a35;border-radius:10px;padding:10px 12px;color:#d6d0c4;line-height:1.7;min-width:230px}
+  .coords b{color:#fb923c}
+  .map-svg{width:100%;height:auto;display:block;background:#171512;border:1px solid #2e2a26;border-radius:12px}
+  .stepper{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .step-btn{flex:1 1 140px;background:#1e1b18;color:#d6d0c4;border:1px solid #3f3a35;border-radius:10px;padding:10px 12px;text-align:left;font-size:13.5px;font-weight:600;line-height:1.3}
+  .step-btn small{display:block;font-weight:400;color:#78716c;font-size:12px;margin-top:2px}
+  .step-btn.active{background:var(--ember2);border-color:var(--ember2);color:#fff}
+  .step-btn.active small{color:#ffedd5}
+  .beat-desc{margin-top:14px;background:#1e1b18;border-left:3px solid var(--ember2);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14.5px;color:#d6d0c4}
+  .beat-desc strong{color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:#a8a29e;font-family:var(--font-mono)}
+  .legend span{display:inline-flex;gap:6px;align-items:center}
+  .sw{width:12px;height:12px;border-radius:50%;display:inline-block}
+  /* PHASES */
+  .phases{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .phase{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:18px 18px;border-bottom:1px solid var(--line);align-items:start}
+  .phase:last-child{border-bottom:none}
+  .phase .n{font-family:var(--font-display);font-weight:900;font-size:26px;color:var(--line2);line-height:1}
+  .phase.done .n{color:var(--ember)}
+  .phase h4{margin:0 0 4px;font-size:16.5px}
+  .phase p{margin:0;color:var(--ink2);font-size:14.5px}
+  .pill{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .pill.done{background:var(--teal-soft);color:var(--teal)}
+  .pill.next{background:var(--ember-soft);color:var(--ember)}
+  /* FLOW */
+  .flow{display:grid;gap:12px}
+  @media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
+  .fstep{border-top:3px solid var(--ink);padding-top:14px}
+  .fstep .fn{font-family:var(--font-mono);font-size:12px;color:var(--ember);font-weight:600}
+  .fstep h4{margin:6px 0 6px;font-size:16px}
+  .fstep p{margin:0;color:var(--ink2);font-size:14.5px}
+  /* TWO COL */
+  .two{display:grid;gap:20px}
+  @media(min-width:820px){.two{grid-template-columns:1.15fr .85fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 12px;font-family:var(--font-display);font-size:19px}
+  .card ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15px}
+  .card li{margin-bottom:8px}
+  .card li strong{color:var(--ink)}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+  .stat .big{font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1}
+  .stat .lbl{font-size:13px;color:var(--ink2);margin-top:4px}
+  /* COPY BLOCK */
+  .copyblock{background:var(--panel2);border-radius:14px;overflow:hidden}
+  .copyblock-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #2e2a26;flex-wrap:wrap}
+  .copyblock-head span{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8a29e}
+  .copy-btn{background:var(--ember2);color:#fff;border:none;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14px;min-height:44px}
+  .copy-btn:active{transform:scale(.98)}
+  .copy-btn.copied{background:var(--teal);color:#fff}
+  pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.65;color:#e7e0d0;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow-y:auto}
+  .steps{counter-reset:s;display:grid;gap:14px;margin:0 0 20px;padding:0;list-style:none}
+  .steps li{display:flex;gap:14px;align-items:flex-start}
+  .steps li::before{counter-increment:s;content:counter(s);font-family:var(--font-display);font-weight:900;width:34px;height:34px;flex:none;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
+  .steps p{margin:2px 0 0;color:var(--ink2);font-size:15px}
+  .steps strong{color:var(--ink);display:block;font-size:15.5px}
+  code{font-family:var(--font-mono);font-size:.92em;background:var(--bg2);padding:2px 6px;border-radius:6px}
+  @media(prefers-color-scheme:dark){code{background:#2e2a26}}
+  .hostgrid{display:grid;gap:14px}
+  @media(min-width:760px){.hostgrid{grid-template-columns:1fr 1fr 1fr}}
+  .host{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--panel)}
+  .host h4{margin:0 0 8px;font-size:16px;font-family:var(--font-display)}
+  .host p,.host li{font-size:14px;color:var(--ink2)}
+  .host ol{margin:8px 0 0;padding-left:18px}
+  .host li{margin-bottom:6px}
+  .note{border:1px dashed var(--line2);border-radius:12px;padding:16px 18px;background:var(--bg2);font-size:14.5px;color:var(--ink2)}
+  .note strong{color:var(--ink)}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink3);font-size:13.5px}
+  .tok{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+  @media(prefers-reduced-motion:reduce){.tok{transition:none} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Showcase · Status · Share pack</p>
+    <h1>Cinematic<br>AI Director <em>— the app, staged.</em></h1>
+    <p class="lede">A film-director system for character-consistent AI video: lock a character once, choreograph a fight on a grid before a single frame is generated, storyboard it shot by shot, and assemble the episode in a production studio that knows where every fighter is standing.</p>
+    <div class="hero-facts">
+      <span class="fact"><b>GEN</b> Muse only · still-first, always</span>
+      <span class="fact"><b>CLIP</b> 10s · 720p / 24fps · QC at 1s / 5s / 9s</span>
+      <span class="fact"><b>KEEP</b> Flaws ≤ 3 keep · 4–5 re-run</span>
+      <span class="fact"><b>SEED</b> Gotrek &amp; Felix — Ratslayer</span>
+    </div>
+    <div class="statusline">
+      <span class="badge"><span class="dot"></span> Phases 1–6 built</span>
+      <span class="badge"><span class="dot"></span> Spatial reasoning: LIVE</span>
+      <span class="badge amber"><span class="dot"></span> Not yet on GitHub / Vercel / Netlify — see §1</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <div class="toc-inner">
+    <a href="#answers">Your 3 questions</a>
+    <a href="#spatial">Spatial reasoning</a>
+    <a href="#built">What's built</a>
+    <a href="#workflow">How it generates</a>
+    <a href="#feed">Ratslayer feed file</a>
+    <a href="#chatgpt">Show ChatGPT</a>
+    <a href="#hosting">Host it yourself</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ANSWERS -->
+  <section id="answers">
+    <h2><span class="num">01 — ANSWERS</span>Your three questions, straight</h2>
+    <p class="sub">Hosting, whether it's finished, and how to put it in front of ChatGPT right now.</p>
+    <div class="answers">
+      <article class="ans">
+        <span class="verdict v-live">● Not set up yet — plain status</span>
+        <h3>“Host it on GitHub / Vercel / Netlify”</h3>
+        <p><strong>None of the three has been set up yet.</strong> A static showcase page can't push itself to GitHub, Vercel or Netlify — that deploy needs your account on one of those platforms. What exists today is this page, hosted as a Muse Space: that's the shareable link you can use right now.</p>
+        <p>Section 7 gives the exact deploy steps for all three (about five minutes, no code changes) so the same page can live on <code>github.io</code>, <code>vercel.app</code> or <code>netlify.app</code> under your account. The Director app itself is an interactive Muse Space with agent actions behind it, so it stays in Muse either way — this page is its public face.</p>
+      </article>
+      <article class="ans">
+        <span class="verdict v-yes">✓ Yes — it's in</span>
+        <h3>“Do we have the spatial reasoning thing yet?”</h3>
+        <p><strong>Yes.</strong> Every combat beat carries grid coordinates (x / y in metres), facing in degrees, and a blocking note. Those positions drive the top-down choreography map, get validated before approval, lock into every storyboard shot, and now also power the <strong>visual blocking layer in Production Studio</strong>.</p>
+        <p>Try the live demo in §2 — it's the Episode 1 sewer ambush, staged exactly as it sits in the app.</p>
+      </article>
+      <article class="ans">
+        <span class="verdict v-yes">✓ Copy &amp; paste ready</span>
+        <h3>“How do I show this to ChatGPT?”</h3>
+        <p>Share <strong>this page's link</strong> (use the Share button in the Muse shell), then paste the review brief in §6 into ChatGPT. It tells ChatGPT exactly what the software is, what's built, and what to critique.</p>
+        <p>For a deeper review, also send it the <strong>Ratslayer JSON feed file</strong> — that's the app's real data, in the app's own format.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPATIAL -->
+  <section id="spatial">
+    <h2><span class="num">02 — SPATIAL REASONING</span>The staging happens before the generation</h2>
+    <p class="sub">Most AI video tools prompt and pray. The Director locks geography first: a premise defines the space, every beat stores where each fighter stands and faces, a validator checks the chain, and only then does a storyboard — or a single generated frame — exist. Step through the validated sewer ambush below.</p>
+
+    <div class="map-shell">
+      <div class="map-head">
+        <div>
+          <h3>Episode 1 — Sewer Ambush · Flooded junction, 12 × 8 m</h3>
+          <p>Origin at chamber centre. South is the heroes' line; clanrats enter from the south drain and the east pipe. Terrain, obstacles and escape routes are part of the premise — not decoration.</p>
+        </div>
+        <div class="coords" id="coordsBox" aria-live="polite"></div>
+      </div>
+
+      <svg class="map-svg" viewBox="0 0 600 400" role="img" aria-label="Top-down blocking map of the sewer ambush">
+        <!-- grid: 1m = 50px, origin (300,200) -->
+        <g stroke="#2e2a26" stroke-width="1">
+          <path d="M50 0V400 M100 0V400 M150 0V400 M200 0V400 M250 0V400 M350 0V400 M400 0V400 M450 0V400 M500 0V400 M550 0V400"/>
+          <path d="M0 50H600 M0 100H600 M0 150H600 M0 250H600 M0 300H600 M0 350H600"/>
+        </g>
+        <line x1="300" y1="0" x2="300" y2="400" stroke="#57534e" stroke-width="1.5"/>
+        <line x1="0" y1="200" x2="600" y2="200" stroke="#57534e" stroke-width="1.5"/>
+        <text x="308" y="18" fill="#78716c" font-size="11" font-family="IBM Plex Mono, monospace">N · y+</text>
+        <text x="8" y="392" fill="#78716c" font-size="11" font-family="IBM Plex Mono, monospace">drain S</text>
+        <text x="530" y="192" fill="#78716c" font-size="11" font-family="IBM Plex Mono, monospace">pipe E</text>
+        <!-- water / terrain hints -->
+        <rect x="100" y="240" width="400" height="110" fill="#0f766e" opacity="0.10" rx="8"/>
+        <text x="110" y="262" fill="#5eead4" font-size="11" font-family="IBM Plex Mono, monospace" opacity="0.8">flooded — ankle deep</text>
+        <rect x="380" y="90" width="60" height="60" fill="#78716c" opacity="0.25" rx="4"/>
+        <text x="382" y="82" fill="#a8a29e" font-size="11" font-family="IBM Plex Mono, monospace">pillar</text>
+
+        <!-- tokens (JS moves these) -->
+        <g class="tok" id="tok-ratsB">
+          <circle r="34" fill="none" stroke="#a3a380" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+          <circle r="15" fill="#6b705c"/>
+          <path d="M0 -15 L5 0 L0 15 L-5 0 Z" fill="#e7e5d9" class="facing"/>
+          <text y="30" text-anchor="middle" fill="#d6d3c4" font-size="11" font-weight="700" font-family="Archivo, sans-serif">RATS·E</text>
+        </g>
+        <g class="tok" id="tok-ratsA">
+          <circle r="34" fill="none" stroke="#a3a380" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+          <circle r="15" fill="#6b705c"/>
+          <path d="M0 -15 L5 0 L0 15 L-5 0 Z" fill="#e7e5d9" class="facing"/>
+          <text y="30" text-anchor="middle" fill="#d6d3c4" font-size="11" font-weight="700" font-family="Archivo, sans-serif">RATS·S</text>
+        </g>
+        <g class="tok" id="tok-felix">
+          <circle r="42" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
+          <circle r="16" fill="#0369a1"/>
+          <path d="M0 -16 L5 0 L0 16 L-5 0 Z" fill="#e0f2fe" class="facing"/>
+          <text y="32" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" font-family="Archivo, sans-serif">FELIX</text>
+        </g>
+        <g class="tok" id="tok-gotrek">
+          <circle r="52" fill="none" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+          <circle r="17" fill="#c2410c"/>
+          <path d="M0 -17 L6 0 L0 17 L-6 0 Z" fill="#ffedd5" class="facing"/>
+          <text y="34" text-anchor="middle" fill="#fed7aa" font-size="11" font-weight="700" font-family="Archivo, sans-serif">GOTREK</text>
+        </g>
+      </svg>
+
+      <div class="stepper" role="tablist" aria-label="Beats">
+        <button class="step-btn active" data-beat="0">Beat 1 — Guard<small>Line held, no attack wide</small></button>
+        <button class="step-btn" data-beat="1">Beat 2 — Advance<small>Warband closes from two mouths</small></button>
+        <button class="step-btn" data-beat="2">Beat 3 — Strike<small>Single-subject close work</small></button>
+        <button class="step-btn" data-beat="3">Beat 4 — Hold<small>Line restored, chain intact</small></button>
+      </div>
+      <div class="beat-desc" id="beatDesc"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:#c2410c"></i> Gotrek — axe reach</span>
+        <span><i class="sw" style="background:#0369a1"></i> Felix — sword reach</span>
+        <span><i class="sw" style="background:#6b705c"></i> Clanrat groups</span>
+        <span>▲ = facing · dashed ring = weapon reach</span>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+    <div class="note"><strong>Why this matters:</strong> the validator caught the first draft of this exact sequence cold — a rat group in two places at once and broken state chains between beats — and passed the rewrite clean. The same coordinates then flow, unchanged, into the storyboard's 20 shots and into Production Studio's blocking layer, where dragging a token writes the exact numbers back into the shot. One source of truth for “where is everyone standing,” from premise to export.</div>
+  </section>
+
+  <!-- BUILT -->
+  <section id="built">
+    <h2><span class="num">03 — BUILD STATUS</span>Is it finished? The build is. The film isn't.</h2>
+    <p class="sub">All six phases of the app are built and verified. What remains is production, not software: clips get generated, QC'd and approved, and the timeline fills as they land.</p>
+    <div class="phases">
+      <div class="phase done"><div class="n">1</div><div><h4>Projects, Character DNA &amp; Art Style Lock</h4><p>Per-character hard locks (height, eyepatch side, beard, weapons) and a project-wide style lock, with reference sheets. Every screen has a matching agent action — Muse can drive the whole app directly.</p></div><span class="pill done">Built</span></div>
+      <div class="phase done"><div class="n">2</div><div><h4>Story engine &amp; Continuity Supervisor</h4><p>Screenplay import, a Story State chain across scenes, and a continuity ledger that flags contradictions before they reach a prompt.</p></div><span class="pill done">Built</span></div>
+      <div class="phase done"><div class="n">3</div><div><h4>Combat choreographer + Action State Engine</h4><p>Beats with persistent positional state, the top-down map (tokens, facing arrows, reach circles, engagement distances), a 25-move curated library — grapples, binds and disarms flagged risky, never defaults — and the rules validator.</p></div><span class="pill done">Built</span></div>
+      <div class="phase done"><div class="n">4</div><div><h4>Storyboard director</h4><p>Approved scenes and fights become ordered shots, none longer than one 10-second clip, with positions and weapon-and-hand locks carried into every shot verbatim.</p></div><span class="pill done">Built</span></div>
+      <div class="phase done"><div class="n">5</div><div><h4>Generation — still-first queue</h4><p>Every job generates and approves a still first frame against the locks, then animates it. QC frames at 1s / 5s / 9s, rated 1–5; keep ≤ 3, re-run 4–5, re-runnable from the shot.</p></div><span class="pill done">Built</span></div>
+      <div class="phase done"><div class="n">6</div><div><h4>Production Studio</h4><p>Final timeline (approved clips only, with runtime totals), assembly manifest in house spec, audio / dialogue plan with cue times computed from the timeline — and the <strong>visual blocking layer</strong>: step the episode clip by clip, drag or rotate a token and the coordinates write back, end-state edits propagate to the next clip's start, chain breaks flag critical, and export has a tenth gate — blocking continuity.</p></div><span class="pill done">Built</span></div>
+      <div class="phase"><div class="n">→</div><div><h4>Production: Ratslayer, 345 clips</h4><p>The screenplay is written (3 episodes × 115 clips) and the feed file is built. The live timeline fills as batches are approved — R006 and R009 are the first approved clips staged in the blocking layer.</p></div><span class="pill next">In production</span></div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow">
+    <h2><span class="num">04 — WORKFLOW</span>How a fight prompt is built</h2>
+    <p class="sub">Every combat prompt follows the same three-part structure, in this order — it's baked into the choreographer, the storyboard, and every fight job in the feed file.</p>
+    <div class="flow">
+      <div class="fstep"><div class="fn">PART 1</div><h4>Spatial layout first</h4><p>Define the environment so the action has fixed geography — the flooded sewer, its grid, its mouths and exits — before anyone moves.</p></div>
+      <div class="fstep"><div class="fn">PART 2</div><h4>Positioning &amp; beats</h4><p>Who stands where, facing which way — then the choreography beats in logical sequence, so spatial orientation never breaks mid-fight.</p></div>
+      <div class="fstep"><div class="fn">PART 3</div><h4>Styling notes last</h4><p>Grimdark, oil-painting standard — stated hard, with the locks: no text in frame, one axe only, rear staging stays rear.</p></div>
+      <div class="fstep"><div class="fn">GATE</div><h4>Still first, then motion</h4><p>The still frame is checked against every lock before animation. Fight rule throughout: wide shots are guard only — every attack is a single-subject close shot.</p></div>
+    </div>
+  </section>
+
+  <!-- FEED -->
+  <section id="feed">
+    <h2><span class="num">05 — THE FEED FILE</span>One JSON that loads the whole production</h2>
+    <p class="sub">The Ratslayer feed file is written in the app's own verified bundle format. Importing it creates the project — <strong>“Gotrek &amp; Felix — Ratslayer”</strong> — with everything already inside. No empty project to make first: Projects → Import → pick the file.</p>
+    <div class="two">
+      <div class="card">
+        <h3>What's inside</h3>
+        <ul>
+          <li><strong>11 character DNA profiles</strong> — Gotrek &amp; Felix with full locks, plus Thanquol, Captain Brunna, Master Gant, Chamberlain Vogt, Piotr, the Rat Ogre, and Clanrat / Stormvermin / Plague Monk types, each with their own hard locks</li>
+          <li><strong>12 scenes</strong> — one per act, story beats and dialogue mapped in</li>
+          <li><strong>350 still-first jobs</strong> — all 345 screenplay clips; the 11 banked clips flagged do-not-generate</li>
+          <li><strong>The validated sewer ambush</strong> — grid coordinates in every beat state, plus its 20 storyboard shots with positions locked in</li>
+        </ul>
+      </div>
+      <div>
+        <div class="statgrid">
+          <div class="stat"><div class="big">345</div><div class="lbl">Clips across 3 episodes (115 each, ~19 min per episode)</div></div>
+          <div class="stat"><div class="big">1.16 MB</div><div class="lbl">File size — under the app's 2 MB import limit</div></div>
+          <div class="stat"><div class="big">20</div><div class="lbl">Storyboard shots in the sewer-ambush sequence alone</div></div>
+          <div class="stat"><div class="big">10</div><div class="lbl">Export gates in Production Studio — the 10th is blocking continuity</div></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="note"><strong>One honest limit:</strong> the format was proven with a small test import, but the full file has to be fed from inside the app — the agent-side file channel garbles large bundles (the app's own raw export fails the same way). The file itself is good.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATGPT -->
+  <section id="chatgpt">
+    <h2><span class="num">06 — SHOW IT TO CHATGPT</span>Three steps, about two minutes</h2>
+    <ol class="steps">
+      <li><div><strong>Share this page</strong><p>Use the Share control in the Muse shell to get this showcase's link, and paste it into ChatGPT. This page is the hosted, readable copy of the software's current state — ChatGPT can open and read it.</p></div></li>
+      <li><div><strong>Paste the review brief below</strong><p>It tells ChatGPT what the app is, what's actually built, and what kind of review you want — so you get a real critique instead of a summary.</p></div></li>
+      <li><div><strong>Optionally, attach the JSON</strong><p>Upload <code>ratslayer-app-feed.json</code> in the same ChatGPT conversation. That's the app's real production data — characters, scenes, jobs, and the staged combat sequence — in its native format.</p></div></li>
+    </ol>
+    <div class="copyblock">
+      <div class="copyblock-head"><span>Review brief — paste into ChatGPT</span><button class="copy-btn" data-copy="briefText">Copy brief</button></div>
+      <pre id="briefText">Please review a piece of software I've built: the Cinematic AI Director.
+
+WHAT IT IS
+An AI film-director application for character-consistent AI video production (YouTube channel: Grimdark Codex — Warhammer fantasy adaptations). Generation is Muse-only, still-first: every clip starts as a still image checked against character "DNA locks" (exact height ratios, eyepatch side, beard colour/braids, weapon design), then animates into a 10-second, 720p/24fps clip. QC samples frames at 1s/5s/9s, rated 1–5; flaws ≤3 keep, 4–5 re-run.
+
+WHAT'S BUILT (Phases 1–6, all live)
+1. Projects, Character DNA locks + reference sheets, project-wide Art Style Lock. Every UI screen has a matching agent action, so an AI agent can drive the whole app.
+2. Story engine: screenplay import, Story State chain, Continuity Supervisor ledger.
+3. Combat choreographer with an Action State Engine and spatial reasoning: the premise defines a grid (metres, origin, terrain, exits); every choreography beat stores each fighter's x/y, facing (degrees) and blocking note; a top-down map renders tokens, facing arrows and weapon-reach circles; a rules validator checks state chains (it caught a fighter in two places at once in a real draft). A curated 25-move library flags risky moves (grapples/binds/disarms) as non-defaults.
+4. Storyboard director: approved scenes/fights become ordered shots (max one 10s clip each) with positions locked in verbatim.
+5. Generation: still-first queue, QC 1–5, re-run from shot, lockable approved clips.
+6. Production Studio: final timeline (approved clips only), assembly manifest, audio/dialogue plan with computed cue times — plus a visual blocking layer: step the episode clip by clip on the same top-down map, drag/rotate tokens to write exact coordinates back into shots, end-state edits propagate to the next clip's start, chain breaks flag critical, and export is gated on blocking continuity (gate 10 of 10).
+
+COMBAT PROMPT STRUCTURE (enforced everywhere)
+(1) Spatial layout first, (2) character positioning & choreography beats, (3) grimdark styling notes last. Fight rules: wide shots are guard only; every attack is a single-subject close shot.
+
+CURRENT PRODUCTION
+"Ratslayer" — 3 episodes × 115 clips (345 total). A JSON feed file (1.16 MB, the app's native bundle format) carries 11 character profiles, 12 scenes, 350 still-first jobs, and one fully validated combat sequence (sewer ambush, 12×8 m grid) with its 20 storyboard shots.
+
+WHAT I WANT FROM YOU
+1. Critique the architecture: where will this break at 345 clips?
+2. Review the spatial-reasoning design (grid + beat states + validator + blocking write-back). What's missing?
+3. Suggest improvements to the still-first QC gate and the combat prompt structure.
+4. Be specific and critical — I want failure modes, not compliments.</pre>
+    </div>
+    <p style="color:var(--ink2);font-size:14.5px;margin-top:14px">Tip: if ChatGPT says it can't open the link, paste the brief on its own — it contains the full state of the software — and attach the JSON for the data-level review.</p>
+  </section>
+
+  <!-- HOSTING -->
+  <section id="hosting">
+    <h2><span class="num">07 — HOST IT YOURSELF</span>GitHub, Vercel, or Netlify</h2>
+    <p class="sub">This showcase is a single self-contained page, so it deploys anywhere static. Export this Space's <code>index.html</code>, then pick one:</p>
+    <div class="hostgrid">
+      <div class="host">
+        <h4>GitHub Pages</h4>
+        <ol>
+          <li>Create a repo, e.g. <code>cinematic-ai-director</code></li>
+          <li>Add the exported <code>index.html</code> at the root</li>
+          <li>Settings → Pages → deploy from <code>main</code> branch</li>
+          <li>Live at <code>yourname.github.io/cinematic-ai-director</code></li>
+        </ol>
+      </div>
+      <div class="host">
+        <h4>Vercel</h4>
+        <ol>
+          <li>Put <code>index.html</code> in a folder or the GitHub repo above</li>
+          <li>vercel.com → Add New → Project → import it</li>
+          <li>No build settings needed — it's static</li>
+          <li>Deploy — you get a <code>*.vercel.app</code> link instantly</li>
+        </ol>
+      </div>
+      <div class="host">
+        <h4>Netlify</h4>
+        <ol>
+          <li>app.netlify.com → Sites → “Want to deploy a new site without connecting to Git?”</li>
+          <li>Drag the folder containing <code>index.html</code> onto the drop zone</li>
+          <li>Done — live on a <code>*.netlify.app</code> link in seconds</li>
+        </ol>
+      </div>
+    </div>
+    <div style="height:14px"></div>
+    <div class="copyblock">
+      <div class="copyblock-head"><span>Git path — commands</span><button class="copy-btn" data-copy="gitText">Copy commands</button></div>
+      <pre id="gitText">git init
+git add index.html
+git commit -m "Cinematic AI Director — showcase"
+git branch -M main
+git remote add origin https://github.com/YOUR-NAME/cinematic-ai-director.git
+git push -u origin main
+# then: repo Settings → Pages → Source: Deploy from a branch → main / (root)</pre>
+    </div>
+    <div style="height:14px"></div>
+    <div class="note"><strong>Straight talk on scope:</strong> GitHub / Vercel / Netlify host <em>pages and files</em> — they'd host this showcase, the spec, and the JSON feed file for download. The Director app itself is an interactive Muse Space with agent actions and a database behind it, so it stays in Muse; this page is its public face, and the JSON is how other tools (including ChatGPT) inspect the real data.</div>
+  </section>
+
+  <footer>
+    Cinematic AI Director — built for Grimdark Codex productions. Seed project: Gotrek &amp; Felix. Status as of the Production Studio blocking-layer release: Phases 1–6 built and verified; Ratslayer in production.
+  </footer>
+</main>
+
+<script>
+(function(){
+  // ---- Sewer ambush beats: positions in metres, facing in degrees (0=N, 90=E, 180=S, 270=W)
+  var beats = [
+    {
+      desc: "<strong>Beat 1 — Guard.</strong> Gotrek holds the line at the junction centre, axe across his body, facing the south drain. Felix covers his left, tall and upright, sword ready. Clanrats mass at both mouths but have not committed. Wide shot — guard only, no attacks.",
+      pos: { gotrek:[0,1,180], felix:[-2,2,160], ratsA:[0,-3.4,0], ratsB:[5.2,0,270] }
+    },
+    {
+      desc: "<strong>Beat 2 — Advance.</strong> Both rat groups close in a pincer — south group up the flooded channel, east group out of the pipe. Gotrek and Felix hold position and let the ground come to them; the gap is now inside axe reach.",
+      pos: { gotrek:[0,1,180], felix:[-2,2,150], ratsA:[0,-1.2,0], ratsB:[2.8,0,270] }
+    },
+    {
+      desc: "<strong>Beat 3 — Strike.</strong> Gotrek executes a precise strike on the lead south rat — in the edit this beat is a single-subject close shot on Gotrek alone, per the fight rules. Felix pivots to face the east group and keeps them honest at sword's length.",
+      pos: { gotrek:[0,0.4,180], felix:[-1.8,1.8,110], ratsA:[0,-0.8,0], ratsB:[2.2,0,270] }
+    },
+    {
+      desc: "<strong>Beat 4 — Hold.</strong> The advance breaks. Gotrek steps back onto the line, Felix re-forms on his left, survivors fall back to the mouths. End states match Beat 1's line — the chain the validator checks, and the state Production Studio propagates into the next clip.",
+      pos: { gotrek:[0,1,180], felix:[-2,2,160], ratsA:[0,-3,0], ratsB:[4.6,0,270] }
+    }
+  ];
+  function toXY(x,y){ return [300 + x*50, 200 - y*50]; }
+  var els = {
+    gotrek: document.getElementById('tok-gotrek'),
+    felix: document.getElementById('tok-felix'),
+    ratsA: document.getElementById('tok-ratsA'),
+    ratsB: document.getElementById('tok-ratsB')
+  };
+  var names = { gotrek:'GOTREK', felix:'FELIX', ratsA:'CLANRATS·S', ratsB:'CLANRATS·E' };
+  var descBox = document.getElementById('beatDesc');
+  var coordsBox = document.getElementById('coordsBox');
+  function render(i){
+    var b = beats[i];
+    Object.keys(els).forEach(function(k){
+      var p = b.pos[k], xy = toXY(p[0], p[1]);
+      els[k].setAttribute('transform','translate('+xy[0]+','+xy[1]+')');
+      var arrow = els[k].querySelector('.facing');
+      if(arrow) arrow.setAttribute('transform','rotate('+p[2]+')');
+    });
+    descBox.innerHTML = b.desc;
+    var lines = Object.keys(els).map(function(k){
+      var p = b.pos[k];
+      return '<b>'+names[k]+'</b>  ('+p[0].toFixed(1)+', '+p[1].toFixed(1)+') · '+p[2]+'°';
+    });
+    coordsBox.innerHTML = 'BEAT '+(i+1)+' / 4 — POSITIONS<br>' + lines.join('<br>');
+    var btns = document.querySelectorAll('.step-btn');
+    btns.forEach(function(btn, j){ btn.classList.toggle('active', j===i); });
+  }
+  document.querySelectorAll('.step-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ render(parseInt(btn.getAttribute('data-beat'),10)); });
+  });
+  render(0);
+
+  // ---- Copy buttons (in-page only; nothing is saved or sent)
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el ? el.textContent : '';
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
