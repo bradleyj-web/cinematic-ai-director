@@ -1,0 +1,2998 @@
+{
+ "format": "cinematic-ai-director/project-bundle",
+ "version": 8,
+ "exportedAt": "2026-12-08T02:10:14.963Z",
+ "project": {
+  "id": "demo-bridge-duel",
+  "title": "Demo — The Bridge Duel",
+  "genre": "Fantasy short",
+  "logline": "A disgraced swordswoman holds a rope bridge at dawn against the captain who exiled her.",
+  "aspectRatio": "16:9",
+  "targetLength": "Episodic — ~22 min per part",
+  "status": "in_production",
+  "phase": 1,
+  "version": 1,
+  "createdAt": "2026-12-05T15:56:53.756Z",
+  "updatedAt": "2026-12-08T02:10:14.963Z"
+ },
+ "characters": [
+  {
+   "id": "demo-mara",
+   "projectId": "demo-bridge-duel",
+   "name": "Mara Voss",
+   "role": "Protagonist — exiled swordswoman",
+   "species": "Human",
+   "summary": "A disgraced duelling instructor turned bridge-warden, fighting to earn back her name.",
+   "visual": {
+    "age": "34",
+    "heightProportions": "5'6\" (168cm), lean and wiry. A full head SHORTER than Captain Dren: Mara's eyes align with Dren's CHIN; Dren's figure is about 1.15x Mara's height in every frame.",
+    "face": "Sharp, weathered face, high cheekbones, a thin old scar along the right jaw",
+    "hair": "Black hair in a tight braid with ONE silver streak at the left temple",
+    "eyes": "Grey-green eyes, both open and visible",
+    "facialHair": "None",
+    "skinTone": "Sun-browned olive skin",
+    "clothingArmor": "Teal cloak worn OPEN over a worn leather duelling jacket, no armour",
+    "weapons": "ONE rapier in her right hand and ONE main-gauche dagger at her left hip",
+    "accessories": "A single brass bridge-warden's key on a cord at her neck",
+    "scarsMarkings": "Thin scar along the right jaw; calloused sword hand"
+   },
+   "behavioral": {
+    "personality": "Dry, controlled, quietly funny under pressure",
+    "temperament": "Patient until she isn't",
+    "movement": "Economical fencer's footwork, never wastes a step",
+    "fightingStyle": "Rapier fencing — measure, feint, thrust; disengages rather than brawls",
+    "voice": "Low, even, sardonic",
+    "allegiances": "The bridge toll-house; her own code"
+   },
+   "locks": {
+    "heightProportions": {
+     "locked": true,
+     "value": "HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.",
+     "note": "HARD LOCK"
+    },
+    "eyes": {
+     "locked": false,
+     "value": "Grey-green eyes, both open and visible",
+     "note": ""
+    },
+    "hair": {
+     "locked": true,
+     "value": "HARD LOCK — black braid, ONE silver streak at the left temple.",
+     "note": "HARD LOCK"
+    },
+    "facialHair": {
+     "locked": false,
+     "value": "None",
+     "note": ""
+    },
+    "weapons": {
+     "locked": true,
+     "value": "HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.",
+     "note": "HARD LOCK"
+    },
+    "face": {
+     "locked": false,
+     "value": "Sharp, weathered face, high cheekbones, a thin old scar along the right jaw",
+     "note": ""
+    },
+    "clothingArmor": {
+     "locked": true,
+     "value": "HARD LOCK — teal cloak worn OPEN.",
+     "note": "HARD LOCK"
+    },
+    "accessories": {
+     "locked": false,
+     "value": "A single brass bridge-warden's key on a cord at her neck",
+     "note": ""
+    },
+    "skinTone": {
+     "locked": false,
+     "value": "Sun-browned olive skin",
+     "note": ""
+    },
+    "scarsMarkings": {
+     "locked": false,
+     "value": "Thin scar along the right jaw; calloused sword hand",
+     "note": ""
+    },
+    "age": {
+     "locked": false,
+     "value": "34",
+     "note": ""
+    }
+   },
+   "references": [],
+   "version": 1,
+   "createdAt": "2026-12-05T15:56:53.784Z",
+   "updatedAt": "2026-12-05T15:56:53.784Z"
+  },
+  {
+   "id": "demo-dren",
+   "projectId": "demo-bridge-duel",
+   "name": "Captain Dren",
+   "role": "Antagonist — garrison captain",
+   "species": "Human",
+   "summary": "The garrison captain who signed Mara's exile, come to take the bridge before the toll bell.",
+   "visual": {
+    "age": "47",
+    "heightProportions": "6'1\" (185cm), broad and heavy. A full head TALLER than Mara Voss: Dren's chin aligns with the TOP of Mara's head; Dren's figure is about 1.15x Mara's height in every frame.",
+    "face": "Square, lined face, broken nose healed crooked",
+    "hair": "Close-cropped iron-grey hair",
+    "eyes": "Pale blue eyes under a heavy brow",
+    "facialHair": "Short grey beard, neatly trimmed",
+    "skinTone": "Pale northern skin, wind-burned cheeks",
+    "clothingArmor": "Dark steel cuirass over a black gambeson, captain's red sash",
+    "weapons": "ONE longsword, worn at the left hip, drawn in the right hand",
+    "accessories": "Captain's seal ring on the left hand",
+    "scarsMarkings": "A vertical scar through the LEFT eyebrow"
+   },
+   "behavioral": {
+    "personality": "Formal, proud, certain of his authority",
+    "temperament": "Cold anger, never shouts",
+    "movement": "Heavy, deliberate soldier's stride",
+    "fightingStyle": "Longsword — powerful cuts from the guard, presses forward",
+    "voice": "Deep, clipped, parade-ground",
+    "allegiances": "The garrison; the Duke's toll charter"
+   },
+   "locks": {
+    "heightProportions": {
+     "locked": true,
+     "value": "HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.",
+     "note": "HARD LOCK"
+    },
+    "eyes": {
+     "locked": false,
+     "value": "Pale blue eyes under a heavy brow",
+     "note": ""
+    },
+    "hair": {
+     "locked": false,
+     "value": "Close-cropped iron-grey hair",
+     "note": ""
+    },
+    "facialHair": {
+     "locked": false,
+     "value": "Short grey beard, neatly trimmed",
+     "note": ""
+    },
+    "weapons": {
+     "locked": true,
+     "value": "HARD LOCK — ONE longsword only.",
+     "note": "HARD LOCK"
+    },
+    "face": {
+     "locked": false,
+     "value": "Square, lined face, broken nose healed crooked",
+     "note": ""
+    },
+    "clothingArmor": {
+     "locked": true,
+     "value": "HARD LOCK — dark steel cuirass, captain's red sash.",
+     "note": "HARD LOCK"
+    },
+    "accessories": {
+     "locked": false,
+     "value": "Captain's seal ring on the left hand",
+     "note": ""
+    },
+    "skinTone": {
+     "locked": false,
+     "value": "Pale northern skin, wind-burned cheeks",
+     "note": ""
+    },
+    "scarsMarkings": {
+     "locked": true,
+     "value": "HARD LOCK — vertical scar through the LEFT eyebrow.",
+     "note": "HARD LOCK"
+    },
+    "age": {
+     "locked": false,
+     "value": "47",
+     "note": ""
+    }
+   },
+   "references": [],
+   "version": 1,
+   "createdAt": "2026-12-05T15:56:53.784Z",
+   "updatedAt": "2026-12-05T15:56:53.784Z"
+  }
+ ],
+ "relationships": [],
+ "artStyles": [
+  {
+   "id": "demo-style",
+   "projectId": "demo-bridge-duel",
+   "name": "Painterly Dawn — Demo Style Lock",
+   "style": "Painterly cinematic realism",
+   "rendering": "Painterly oil rendering; state hard in crowd/village scenes or they drift photorealistic",
+   "palette": "Slate blue, rope brown, pale gold dawn light",
+   "lighting": "Low dawn sun from the east, long shadows across the planks",
+   "cameraLanguage": "Locked-off static camera, wide framing for guard beats; attacks cut in close on the single attacker",
+   "atmosphere": "Bleak Empire winter — snow, mud, smoke, dread",
+   "texture": "Visible brush strokes, canvas grain, worn leather/iron/snow textures",
+   "realism": "Stylised painterly realism — never photoreal",
+   "influences": "Classical oil-painted fantasy illustration",
+   "aspectRatio": "16:9",
+   "layers": {
+    "global": "The locked art style above — never overwritten by a scene prompt",
+    "character": "Character DNA locks inherit into every prompt verbatim",
+    "environment": "Per-location palette shifts stay inside the global palette",
+    "temporary": "Scene lighting/mood is temporary only — it never writes back to the global lock"
+   },
+   "promptBlock": "oil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles",
+   "isLocked": true,
+   "version": 1
+  }
+ ],
+ "providers": [
+  {
+   "id": 1,
+   "slug": "muse-video",
+   "name": "Muse Video Generator",
+   "vendor": "Muse (native)",
+   "isDefault": true,
+   "isNative": true,
+   "status": "active",
+   "modes": [
+    "text-to-video",
+    "image-to-video",
+    "still-first-animation",
+    "prompt-driven-generation"
+   ],
+   "supportsRefImages": false,
+   "supportsCharRef": false,
+   "supportsImageToVideo": true,
+   "supportsStartEndFrames": true,
+   "maxClipSeconds": 10,
+   "resolution": "1280x720",
+   "width": 1280,
+   "height": 720,
+   "fps": 24,
+   "aspectRatios": [
+    "16:9"
+   ],
+   "controls": {
+    "lockCarrier": "prompt-text",
+    "lockMethod": "Character DNA + Style Lock blocks are written verbatim into every prompt — the generator has no separate character-reference channel, so the prompt IS the continuity carrier",
+    "qcCheckpointsSec": [
+     1,
+     5,
+     9
+    ],
+    "qcKeepBar": 3,
+    "qcRule": "Frame-check at 1s / 5s / 9s; keep flaws rated 3 or lower, re-run only 4–5",
+    "houseSpec": "1280x720, 24fps, 10s clips — the house spec",
+    "stillFirst": "Every clip starts with a still image: generate the opening still, check it against the locks, approve it, then animate it — the approved still is frame 1."
+   },
+   "limits": {
+    "account": "Native to Muse — no separate provider account or key",
+    "note": "One clip per generation call; the still-first gate means a still approval always precedes a clip render"
+   },
+   "notes": "NATIVE DEFAULT — the reference adapter. Still-first pipeline: opening still generated → lock-checked → approved → animated into a 10s clip → frame-check 1/5/9s → keep ≤3, re-run 4–5."
+  },
+  {
+   "id": 2,
+   "slug": "veo",
+   "name": "Google Veo",
+   "vendor": "Google",
+   "isDefault": false,
+   "isNative": false,
+   "status": "needs_account",
+   "modes": [
+    "text-to-video",
+    "image-to-video"
+   ],
+   "supportsRefImages": true,
+   "supportsCharRef": true,
+   "supportsImageToVideo": true,
+   "supportsStartEndFrames": true,
+   "maxClipSeconds": 8,
+   "resolution": "1920x1080",
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "aspectRatios": [
+    "16:9",
+    "9:16"
+   ],
+   "controls": {
+    "phase": 5,
+    "note": "Slot reserved — activates with Brad's own Google account/key in Phase 5"
+   },
+   "limits": {
+    "account": "Brad's own Google account required — not connected",
+    "note": "Limits are recorded when the account is connected; nothing is assumed before then"
+   },
+   "notes": "Phase 5 slot — model-agnostic adapter interface; not wired until Brad connects his own account."
+  },
+  {
+   "id": 3,
+   "slug": "runway",
+   "name": "Runway",
+   "vendor": "Runway",
+   "isDefault": false,
+   "isNative": false,
+   "status": "needs_account",
+   "modes": [
+    "text-to-video",
+    "image-to-video"
+   ],
+   "supportsRefImages": true,
+   "supportsCharRef": false,
+   "supportsImageToVideo": true,
+   "supportsStartEndFrames": true,
+   "maxClipSeconds": 10,
+   "resolution": "1280x720",
+   "width": 1280,
+   "height": 720,
+   "fps": 24,
+   "aspectRatios": [
+    "16:9",
+    "9:16",
+    "1:1"
+   ],
+   "controls": {
+    "phase": 5
+   },
+   "limits": {
+    "account": "Brad's own Runway account required — not connected",
+    "note": "Limits recorded on connect; nothing assumed"
+   },
+   "notes": "Phase 5 slot — activates with Brad's own Runway account/key."
+  },
+  {
+   "id": 4,
+   "slug": "kling",
+   "name": "Kling",
+   "vendor": "Kuaishou",
+   "isDefault": false,
+   "isNative": false,
+   "status": "needs_account",
+   "modes": [
+    "text-to-video",
+    "image-to-video"
+   ],
+   "supportsRefImages": true,
+   "supportsCharRef": false,
+   "supportsImageToVideo": true,
+   "supportsStartEndFrames": false,
+   "maxClipSeconds": 10,
+   "resolution": "1920x1080",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "aspectRatios": [
+    "16:9",
+    "9:16",
+    "1:1"
+   ],
+   "controls": {
+    "phase": 5
+   },
+   "limits": {
+    "account": "Brad's own Kling account required — not connected",
+    "note": "Limits recorded on connect; nothing assumed"
+   },
+   "notes": "Phase 5 slot — activates with Brad's own Kling account/key."
+  },
+  {
+   "id": 5,
+   "slug": "luma",
+   "name": "Luma Dream Machine",
+   "vendor": "Luma",
+   "isDefault": false,
+   "isNative": false,
+   "status": "needs_account",
+   "modes": [
+    "text-to-video",
+    "image-to-video"
+   ],
+   "supportsRefImages": true,
+   "supportsCharRef": false,
+   "supportsImageToVideo": true,
+   "supportsStartEndFrames": true,
+   "maxClipSeconds": 9,
+   "resolution": "1280x720",
+   "width": 1280,
+   "height": 720,
+   "fps": 24,
+   "aspectRatios": [
+    "16:9",
+    "9:16"
+   ],
+   "controls": {
+    "phase": 5
+   },
+   "limits": {
+    "account": "Brad's own Luma account required — not connected",
+    "note": "Limits recorded on connect; nothing assumed"
+   },
+   "notes": "Phase 5 slot — activates with Brad's own Luma account/key."
+  }
+ ],
+ "jobs": [
+  {
+   "id": "mxe2are9rqufgp",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Beat 2 · Establish — wide guard — Mara's lunge — Dren pressed to the rail",
+   "promptText": "START FROM THE APPROVED OPENING STILL IMAGE as frame 1 — animate from that exact frame; keep its composition, positions, and every locked attribute, and do not redesign the opening frame.\nEstablish — wide guard — Mara's lunge — Dren pressed to the rail. \nCamera: Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot · Locked-off static [camera at map x=-3, y=4, facing 180°]\nAction: Guard — no attack in this shot.\nPositions (locked): Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand\nMara Voss — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nhair: HARD LOCK — black braid, ONE silver streak at the left temple.  [HARD LOCK]\nweapons: HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.  [HARD LOCK]\nclothingArmor: HARD LOCK — teal cloak worn OPEN.  [HARD LOCK]\nCaptain Dren — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nweapons: HARD LOCK — ONE longsword only.  [HARD LOCK]\nclothingArmor: HARD LOCK — dark steel cuirass, captain's red sash.  [HARD LOCK]\nscarsMarkings: HARD LOCK — vertical scar through the LEFT eyebrow.  [HARD LOCK]\noil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles\n10 seconds, 1280x720, 24fps, 16:9. No text, no captions, no titles.",
+   "stillPromptText": "OPENING STILL — a single frozen frame, the first frame of the shot. Generate this image only; it will be checked against the locks and then animated.\nEstablish — wide guard — Mara's lunge — Dren pressed to the rail. \nCamera: Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot · Locked-off static [camera at map x=-3, y=4, facing 180°]\nAction: Guard — no attack in this shot.\nPositions (locked): Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand\nMara Voss — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nhair: HARD LOCK — black braid, ONE silver streak at the left temple.  [HARD LOCK]\nweapons: HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.  [HARD LOCK]\nclothingArmor: HARD LOCK — teal cloak worn OPEN.  [HARD LOCK]\nCaptain Dren — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nweapons: HARD LOCK — ONE longsword only.  [HARD LOCK]\nclothingArmor: HARD LOCK — dark steel cuirass, captain's red sash.  [HARD LOCK]\nscarsMarkings: HARD LOCK — vertical scar through the LEFT eyebrow.  [HARD LOCK]\noil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles\nSingle still image, 16:9. No text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first"
+   },
+   "qc": {
+    "checkpoints": [
+     1,
+     5,
+     9
+    ]
+   },
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "demo-mara": 1,
+     "demo-dren": 1
+    },
+    "stampedAt": "2026-12-08T02:10:14.961Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "shotId": "mxe2are4f4ux8h",
+    "shotVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "demo-mara",
+    "demo-dren"
+   ],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [
+    "demo-mara",
+    "demo-dren"
+   ],
+   "shotId": "mxe2are4f4ux8h"
+  },
+  {
+   "id": "mxe2are8z6k1pl",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Beat 1 · Beat end — wide guard — Guard — Dren advances",
+   "promptText": "START FROM THE APPROVED OPENING STILL IMAGE as frame 1 — animate from that exact frame; keep its composition, positions, and every locked attribute, and do not redesign the opening frame.\nBeat end — wide guard — Guard — Dren advances. \nCamera: Wide again, guard reset at the beat's end positions — no attack · Locked-off static [camera at map x=-3, y=-4, facing 0°]\nAction: Guard — no attack in this shot.\nPositions (locked): Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand\nMara Voss — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nhair: HARD LOCK — black braid, ONE silver streak at the left temple.  [HARD LOCK]\nweapons: HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.  [HARD LOCK]\nclothingArmor: HARD LOCK — teal cloak worn OPEN.  [HARD LOCK]\nCaptain Dren — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nweapons: HARD LOCK — ONE longsword only.  [HARD LOCK]\nclothingArmor: HARD LOCK — dark steel cuirass, captain's red sash.  [HARD LOCK]\nscarsMarkings: HARD LOCK — vertical scar through the LEFT eyebrow.  [HARD LOCK]\noil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles\n10 seconds, 1280x720, 24fps, 16:9. No text, no captions, no titles.",
+   "stillPromptText": "OPENING STILL — a single frozen frame, the first frame of the shot. Generate this image only; it will be checked against the locks and then animated.\nBeat end — wide guard — Guard — Dren advances. \nCamera: Wide again, guard reset at the beat's end positions — no attack · Locked-off static [camera at map x=-3, y=-4, facing 0°]\nAction: Guard — no attack in this shot.\nPositions (locked): Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand\nMara Voss — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nhair: HARD LOCK — black braid, ONE silver streak at the left temple.  [HARD LOCK]\nweapons: HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.  [HARD LOCK]\nclothingArmor: HARD LOCK — teal cloak worn OPEN.  [HARD LOCK]\nCaptain Dren — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nweapons: HARD LOCK — ONE longsword only.  [HARD LOCK]\nclothingArmor: HARD LOCK — dark steel cuirass, captain's red sash.  [HARD LOCK]\nscarsMarkings: HARD LOCK — vertical scar through the LEFT eyebrow.  [HARD LOCK]\noil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles\nSingle still image, 16:9. No text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first"
+   },
+   "qc": {
+    "checkpoints": [
+     1,
+     5,
+     9
+    ]
+   },
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "demo-mara": 1,
+     "demo-dren": 1
+    },
+    "stampedAt": "2026-12-08T02:10:14.960Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "shotId": "mxe2are48yir4h",
+    "shotVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "demo-mara",
+    "demo-dren"
+   ],
+   "createdAt": "2026-12-08T02:10:14.960Z",
+   "updatedAt": "2026-12-08T02:10:14.960Z",
+   "status": "draft",
+   "characterIds": [
+    "demo-mara",
+    "demo-dren"
+   ],
+   "shotId": "mxe2are48yir4h"
+  },
+  {
+   "id": "mxe2are64o8mk6",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Beat 1 · Establish — wide guard — Guard — Dren advances",
+   "promptText": "START FROM THE APPROVED OPENING STILL IMAGE as frame 1 — animate from that exact frame; keep its composition, positions, and every locked attribute, and do not redesign the opening frame.\nEstablish — wide guard — Guard — Dren advances. \nCamera: Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot · Locked-off static [camera at map x=0, y=-4, facing 0°]\nAction: Guard — no attack in this shot.\nPositions (locked): Captain Dren: east end of the bridge [map x=4, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand\nMara Voss — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nhair: HARD LOCK — black braid, ONE silver streak at the left temple.  [HARD LOCK]\nweapons: HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.  [HARD LOCK]\nclothingArmor: HARD LOCK — teal cloak worn OPEN.  [HARD LOCK]\nCaptain Dren — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nweapons: HARD LOCK — ONE longsword only.  [HARD LOCK]\nclothingArmor: HARD LOCK — dark steel cuirass, captain's red sash.  [HARD LOCK]\nscarsMarkings: HARD LOCK — vertical scar through the LEFT eyebrow.  [HARD LOCK]\noil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles\n10 seconds, 1280x720, 24fps, 16:9. No text, no captions, no titles.",
+   "stillPromptText": "OPENING STILL — a single frozen frame, the first frame of the shot. Generate this image only; it will be checked against the locks and then animated.\nEstablish — wide guard — Guard — Dren advances. \nCamera: Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot · Locked-off static [camera at map x=0, y=-4, facing 0°]\nAction: Guard — no attack in this shot.\nPositions (locked): Captain Dren: east end of the bridge [map x=4, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand\nMara Voss — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller; Mara's eyes align with Dren's CHIN; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nhair: HARD LOCK — black braid, ONE silver streak at the left temple.  [HARD LOCK]\nweapons: HARD LOCK — ONE rapier (right hand), ONE main-gauche at the left hip. No second sword.  [HARD LOCK]\nclothingArmor: HARD LOCK — teal cloak worn OPEN.  [HARD LOCK]\nCaptain Dren — HARD LOCKS:\nheightProportions: HARD LOCK — numeric: Dren is a full head taller than Mara; his chin aligns with the TOP of her head; Dren ≈ 1.15x Mara's height.  [HARD LOCK]\nweapons: HARD LOCK — ONE longsword only.  [HARD LOCK]\nclothingArmor: HARD LOCK — dark steel cuirass, captain's red sash.  [HARD LOCK]\nscarsMarkings: HARD LOCK — vertical scar through the LEFT eyebrow.  [HARD LOCK]\noil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, muted dawn palette of slate blue and pale gold, no text, no captions, no titles\nSingle still image, 16:9. No text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first"
+   },
+   "qc": {
+    "checkpoints": [
+     1,
+     5,
+     9
+    ]
+   },
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "demo-mara": 1,
+     "demo-dren": 1
+    },
+    "stampedAt": "2026-12-08T02:10:14.958Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "shotId": "mxe2are3rox8h5",
+    "shotVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "demo-mara",
+    "demo-dren"
+   ],
+   "createdAt": "2026-12-08T02:10:14.958Z",
+   "updatedAt": "2026-12-08T02:10:14.958Z",
+   "status": "draft",
+   "characterIds": [
+    "demo-mara",
+    "demo-dren"
+   ],
+   "shotId": "mxe2are3rox8h5"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "demo-scene-1",
+   "projectId": "demo-bridge-duel",
+   "sceneNumber": 1,
+   "title": "The Rope Bridge at Dawn",
+   "location": "A rope bridge over the Kestrel Gorge",
+   "timeOfDay": "Dawn",
+   "weather": "Clear, cold, light mist in the gorge",
+   "status": "ready",
+   "objective": "Mara holds the bridge until the toll bell; Dren means to cross before it.",
+   "actions": "Dawn. Mist in the gorge. Mara waits at the west post; Dren crosses from the east bank and the duel begins on the planks.",
+   "dialogue": "Dren: 'The bridge is the Duke's, warden.' Mara: 'Then let the Duke come and take it.'",
+   "characters": [
+    "Mara Voss",
+    "Captain Dren"
+   ],
+   "relationships": "Former instructor and the officer who signed her exile",
+   "motivations": "Mara must hold until the toll bell to void the exile order; Dren must cross before it to keep his command.",
+   "emotionalProgression": "Formal coldness -> open contempt -> the shock of first contact",
+   "continuityRequired": "Mara west / Dren east in every shot; the height lock (Dren a full head taller) holds in every frame.",
+   "beginState": "Mara alone at the west post. Dren approaches from the east bank with the mist.",
+   "endState": "Dren pressed back to the rope rail, toll bell about to ring.",
+   "createdAt": "2026-12-06T09:00:00.000Z",
+   "updatedAt": "2026-12-06T09:00:00.000Z",
+   "version": 1
+  }
+ ],
+ "storyImports": [],
+ "continuityEvents": [],
+ "combatSequences": [
+  {
+   "id": "demo-seq-1",
+   "projectId": "demo-bridge-duel",
+   "sceneId": "demo-scene-1",
+   "title": "Bridge Duel — First Exchange",
+   "premise": "SPATIAL LAYOUT: A rope bridge over a gorge, deck 10m east-west by 4m north-south, planks underfoot, rope rails both sides, mist below. Grid origin (0,0) at the south-west corner post; +x east, +y north; facing 0=north, 90=east, 180=south, 270=west. CHARACTER POSITIONING & CHOREOGRAPHY BEATS: Mara Voss holds the west end at (-4,0) facing east; Captain Dren enters from the east end at (4,0) facing west. Beat 1 is guard only — Dren advances, no attacks. Beat 2: Mara lunges and thrusts; Dren parries and is pressed to the rail. STYLING NOTES: painterly dawn light, slate and gold, oil-painting standard.",
+   "location": "The rope bridge over the Kestrel Gorge",
+   "status": "approved",
+   "battlefield": {
+    "terrain": "Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+    "obstacles": [
+     "West bridge post at (-5,0)",
+     "East bridge post at (5,0)",
+     "Rope rails along both edges (y=-2 and y=2)"
+    ],
+    "escapeRoutes": [
+     "West bank behind Mara",
+     "East bank behind Dren"
+    ],
+    "lighting": "Dawn sun low from the east (behind Dren), mist below the deck",
+    "notes": ""
+   },
+   "validation": null,
+   "validationPass": true,
+   "beatCount": 2,
+   "createdAt": "2026-12-06T08:45:32.701Z",
+   "updatedAt": "2026-12-06T08:46:48.029Z",
+   "version": 1,
+   "gridW": 10,
+   "gridH": 4
+  }
+ ],
+ "combatBeats": [
+  {
+   "id": "demo-beat-1",
+   "sequenceId": "demo-seq-1",
+   "projectId": "demo-bridge-duel",
+   "beatNumber": 1,
+   "title": "Guard — Dren advances",
+   "attackerName": "Captain Dren",
+   "targetName": "Mara Voss",
+   "attack": "Captain Dren steps forward along the planks, longsword held in guard — no attack, guard only.",
+   "response": "Mara Voss holds her ground at the west post, rapier raised in guard.",
+   "contact": "",
+   "consequence": "The distance closes to two metres of plank.",
+   "recovery": "",
+   "explicitReason": "",
+   "durationSec": 10,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "east end of the bridge",
+     "x": 4,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "status": "draft",
+   "createdAt": "2026-12-06T08:45:51.510Z",
+   "updatedAt": "2026-12-06T08:46:26.923Z",
+   "moveId": null,
+   "moveName": "",
+   "moveSnapshot": {},
+   "stagingNotes": ""
+  },
+  {
+   "id": "demo-beat-2",
+   "sequenceId": "demo-seq-1",
+   "projectId": "demo-bridge-duel",
+   "beatNumber": 2,
+   "title": "Mara's lunge — Dren pressed to the rail",
+   "attackerName": "Mara Voss",
+   "targetName": "Captain Dren",
+   "attack": "Mara Voss lunges along the planks and thrusts her rapier at Captain Dren's chest.",
+   "response": "Captain Dren parries with the longsword's flat and gives ground against the rope rail.",
+   "contact": "Steel rings on steel; the rapier's point skids across the cuirass.",
+   "consequence": "Dren is pressed back to the rail, unhurt but yielding the deck.",
+   "recovery": "Mara recovers into guard, point still threatening him.",
+   "explicitReason": "",
+   "durationSec": 10,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "mid-bridge, advanced",
+     "x": -3,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, pressed to the north rail",
+     "x": -1,
+     "y": 1,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": "pressed against the rope rail"
+    }
+   },
+   "status": "draft",
+   "createdAt": "2026-12-06T08:45:51.510Z",
+   "updatedAt": "2026-12-06T08:46:26.923Z",
+   "moveId": null,
+   "moveName": "",
+   "moveSnapshot": {},
+   "stagingNotes": ""
+  }
+ ],
+ "shots": [
+  {
+   "id": "mxe2are3rox8h5",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-1",
+   "sourceType": "combat",
+   "shotNumber": 1,
+   "title": "Beat 1 · Establish — wide guard — Guard — Dren advances",
+   "shotType": "wide",
+   "cameraAngle": "Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot",
+   "cameraMovement": "Locked-off static",
+   "camX": 0,
+   "camY": -4,
+   "camHeight": "eye",
+   "camFacingDeg": 0,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established south side of the Captain Dren–Mara Voss axis; Captain Dren faces screen-left.",
+   "description": "Establish — wide guard — Guard — Dren advances. ",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: east end of the bridge [map x=4, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 2,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "east end of the bridge",
+     "x": 4,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "generationJobId": "mxe2are64o8mk6",
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.955Z",
+   "updatedAt": "2026-12-08T02:10:14.955Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are4uyw0sn",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-1",
+   "sourceType": "combat",
+   "shotNumber": 2,
+   "title": "Beat 1 · Positioning — Guard — Dren advances",
+   "shotType": "medium",
+   "cameraAngle": "Medium — fighters take their marks, weapons ready, no attack yet",
+   "cameraMovement": "Locked-off static",
+   "camX": 0,
+   "camY": -2.5,
+   "camHeight": "eye",
+   "camFacingDeg": 0,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established south side of the Captain Dren–Mara Voss axis; Captain Dren faces screen-left.",
+   "description": "Positioning — Guard — Dren advances. ",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: east end of the bridge [map x=4, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 2,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "east end of the bridge",
+     "x": 4,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are40os0fv",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-1",
+   "sourceType": "combat",
+   "shotNumber": 3,
+   "title": "Beat 1 · Action — single-subject close — Guard — Dren advances",
+   "shotType": "close",
+   "cameraAngle": "Close on the attacker ALONE as the attack lands — fight rule: every attack is a single-subject close shot",
+   "cameraMovement": "Locked-off static",
+   "camX": 4,
+   "camY": -1.2,
+   "camHeight": "eye",
+   "camFacingDeg": 0,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established south side of the Captain Dren–Mara Voss axis; Captain Dren faces screen-left.",
+   "description": "Action — single-subject close — Guard — Dren advances. Captain Dren steps forward along the planks, longsword held in guard — no attack, guard only.",
+   "subject": "Captain Dren",
+   "characterPositions": "Captain Dren: east end of the bridge [map x=4, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Captain Dren steps forward along the planks, longsword held in guard — no attack, guard only.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 3,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "east end of the bridge",
+     "x": 4,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are4bv2s6i",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-1",
+   "sourceType": "combat",
+   "shotNumber": 4,
+   "title": "Beat 1 · Reaction — Guard — Dren advances",
+   "shotType": "reaction",
+   "cameraAngle": "Close on the target's response",
+   "cameraMovement": "Locked-off static",
+   "camX": -4,
+   "camY": -1.2,
+   "camHeight": "low",
+   "camFacingDeg": 0,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established south side of the Captain Dren–Mara Voss axis; Captain Dren faces screen-left.",
+   "description": "Reaction — Guard — Dren advances. Mara Voss holds her ground at the west post, rapier raised in guard.",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 1,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "east end of the bridge",
+     "x": 4,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are48yir4h",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-1",
+   "sourceType": "combat",
+   "shotNumber": 5,
+   "title": "Beat 1 · Beat end — wide guard — Guard — Dren advances",
+   "shotType": "wide",
+   "cameraAngle": "Wide again, guard reset at the beat's end positions — no attack",
+   "cameraMovement": "Locked-off static",
+   "camX": -3,
+   "camY": -4,
+   "camHeight": "eye",
+   "camFacingDeg": 0,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established south side of the Captain Dren–Mara Voss axis; Captain Dren faces screen-left.",
+   "description": "Beat end — wide guard — Guard — Dren advances. ",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 2,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "east end of the bridge",
+     "x": 4,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "generationJobId": "mxe2are8z6k1pl",
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are4f4ux8h",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-2",
+   "sourceType": "combat",
+   "shotNumber": 6,
+   "title": "Beat 2 · Establish — wide guard — Mara's lunge — Dren pressed to the rail",
+   "shotType": "wide",
+   "cameraAngle": "Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot",
+   "cameraMovement": "Locked-off static",
+   "camX": -3,
+   "camY": 4,
+   "camHeight": "eye",
+   "camFacingDeg": 180,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established north side of the Mara Voss–Captain Dren axis; Mara Voss faces screen-left.",
+   "description": "Establish — wide guard — Mara's lunge — Dren pressed to the rail. ",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 2,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "mid-bridge, advanced",
+     "x": -3,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, pressed to the north rail",
+     "x": -1,
+     "y": 1,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": "pressed against the rope rail"
+    }
+   },
+   "generationJobId": "mxe2are9rqufgp",
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are46fuut2",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-2",
+   "sourceType": "combat",
+   "shotNumber": 7,
+   "title": "Beat 2 · Positioning — Mara's lunge — Dren pressed to the rail",
+   "shotType": "medium",
+   "cameraAngle": "Medium — fighters take their marks, weapons ready, no attack yet",
+   "cameraMovement": "Locked-off static",
+   "camX": -3,
+   "camY": 2.5,
+   "camHeight": "eye",
+   "camFacingDeg": 180,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established north side of the Mara Voss–Captain Dren axis; Mara Voss faces screen-left.",
+   "description": "Positioning — Mara's lunge — Dren pressed to the rail. ",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 2,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "mid-bridge, advanced",
+     "x": -3,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, pressed to the north rail",
+     "x": -1,
+     "y": 1,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": "pressed against the rope rail"
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are417fscu",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-2",
+   "sourceType": "combat",
+   "shotNumber": 8,
+   "title": "Beat 2 · Action — single-subject close — Mara's lunge — Dren pressed to the rail",
+   "shotType": "close",
+   "cameraAngle": "Close on the attacker ALONE as the attack lands — fight rule: every attack is a single-subject close shot",
+   "cameraMovement": "Locked-off static",
+   "camX": -4,
+   "camY": 1.2,
+   "camHeight": "eye",
+   "camFacingDeg": 180,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established north side of the Mara Voss–Captain Dren axis; Mara Voss faces screen-left.",
+   "description": "Action — single-subject close — Mara's lunge — Dren pressed to the rail. Mara Voss lunges along the planks and thrusts her rapier at Captain Dren's chest.",
+   "subject": "Mara Voss",
+   "characterPositions": "Captain Dren: mid-bridge, advancing [map x=-2, y=0], facing west, longsword in right hand; Mara Voss: west end of the bridge by the post [map x=-4, y=0], facing east, rapier in right hand",
+   "characterActions": "Mara Voss lunges along the planks and thrusts her rapier at Captain Dren's chest.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 3,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "mid-bridge, advanced",
+     "x": -3,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, pressed to the north rail",
+     "x": -1,
+     "y": 1,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": "pressed against the rope rail"
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are4guv8xv",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-2",
+   "sourceType": "combat",
+   "shotNumber": 9,
+   "title": "Beat 2 · Reaction — Mara's lunge — Dren pressed to the rail",
+   "shotType": "reaction",
+   "cameraAngle": "Close on the target's response",
+   "cameraMovement": "Locked-off static",
+   "camX": -1.54,
+   "camY": 2.07,
+   "camHeight": "low",
+   "camFacingDeg": 153,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established north side of the Mara Voss–Captain Dren axis; Mara Voss faces screen-left.",
+   "description": "Reaction — Mara's lunge — Dren pressed to the rail. Captain Dren parries with the longsword's flat and gives ground against the rope rail.",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: mid-bridge, pressed to the north rail [map x=-1, y=1], facing west, longsword in right hand; Mara Voss: mid-bridge, advanced [map x=-3, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 1,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "mid-bridge, advanced",
+     "x": -3,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, pressed to the north rail",
+     "x": -1,
+     "y": 1,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": "pressed against the rope rail"
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  },
+  {
+   "id": "mxe2are4e2mxdx",
+   "projectId": "demo-bridge-duel",
+   "sceneId": null,
+   "combatSequenceId": "demo-seq-1",
+   "combatBeatId": "demo-beat-2",
+   "sourceType": "combat",
+   "shotNumber": 10,
+   "title": "Beat 2 · Beat end — wide guard — Mara's lunge — Dren pressed to the rail",
+   "shotType": "wide",
+   "cameraAngle": "Wide again, guard reset at the beat's end positions — no attack",
+   "cameraMovement": "Locked-off static",
+   "camX": -3.79,
+   "camY": 4.08,
+   "camHeight": "eye",
+   "camFacingDeg": 153,
+   "screenDir": "faces screen-left",
+   "axisSide": 1,
+   "camOnAxis": false,
+   "axisNote": "Camera holds the established north side of the Mara Voss–Captain Dren axis; Mara Voss faces screen-left.",
+   "description": "Beat end — wide guard — Mara's lunge — Dren pressed to the rail. ",
+   "subject": "Combatants in guard",
+   "characterPositions": "Captain Dren: mid-bridge, pressed to the north rail [map x=-1, y=1], facing west, longsword in right hand; Mara Voss: mid-bridge, advanced [map x=-3, y=0], facing east, rapier in right hand",
+   "characterActions": "Guard — no attack in this shot.",
+   "environment": "The rope bridge over the Kestrel Gorge — Rope bridge deck, 10m x 4m, wooden planks over a gorge; grid origin (0,0) at the centre of the deck, +x east along the deck, +y north across the deck, metres, facing 0=north(+y), 90=east, 180=south, 270=west",
+   "durationSec": 2,
+   "startState": {
+    "Mara Voss": {
+     "position": "west end of the bridge by the post",
+     "x": -4,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, advancing",
+     "x": -2,
+     "y": 0,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    }
+   },
+   "endState": {
+    "Mara Voss": {
+     "position": "mid-bridge, advanced",
+     "x": -3,
+     "y": 0,
+     "facing": "east",
+     "facingDeg": 90,
+     "weapon": "rapier",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": ""
+    },
+    "Captain Dren": {
+     "position": "mid-bridge, pressed to the north rail",
+     "x": -1,
+     "y": 1,
+     "facing": "west",
+     "facingDeg": 270,
+     "weapon": "longsword",
+     "weaponHand": "right hand",
+     "health": "Unhurt",
+     "injuries": "",
+     "balance": "Steady",
+     "status": "pressed against the rope rail"
+    }
+   },
+   "generationJobId": null,
+   "status": "draft",
+   "createdAt": "2026-12-08T02:10:14.956Z",
+   "updatedAt": "2026-12-08T02:10:14.956Z",
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:10:14.956Z",
+    "styleId": "demo-style",
+    "styleVer": 1,
+    "seqId": "demo-seq-1",
+    "seqVer": 1
+   }
+  }
+ ],
+ "evaluations": [],
+ "timelineEntries": [],
+ "audioCues": [],
+ "productionExports": [],
+ "projectVersions": [],
+ "moves": [
+  {
+   "id": 18,
+   "name": "Backstab",
+   "category": "strike",
+   "description": "A strike delivered from behind an unaware or turned defender. Requires the facing advantage to already exist in the state.",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — one strike from behind reads clearly; the setup (getting behind) must already be true in the state, never invented by the beat.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": "Must be facing away from the attacker / unaware"
+   },
+   "pattern": {
+    "attack": "{attacker} strikes from directly behind {defender}, who never sees it coming.",
+    "response": "{defender} has no response — the blow arrives unguarded from the blind side.",
+    "contact": "The weapon drives home into {defender}'s back.",
+    "consequence": "{defender} crumples under the unseen blow.",
+    "recovery": "{attacker} withdraws the weapon and steps clear as {defender} falls."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "down",
+    "attackerStatus": "",
+    "defenderStatus": "on the ground",
+    "weaponHandEffect": "",
+    "injuryPotential": "Severe — usually fight-ending",
+    "defenderInjury": "stab wound to the back",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 12,
+   "name": "Block and Push",
+   "category": "defence",
+   "description": "The blocker catches the blow on shield or forearm and shoves the attacker back off it.",
+   "reliability": "reliable",
+   "reliabilityNote": "Shield or forearm block, then a shove — two simple actions in sequence. Broad contact (shield/forearm) renders far better than hands.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "shield, or any weapon with a forearm block",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} throws up a shield-or-arm block into the line of the blow.",
+    "response": "{defender}'s strike lands squarely on the block.",
+    "contact": "The blow thuds into the block and stops — then {attacker} drives forward off it.",
+    "consequence": "{defender} is shoved bodily backwards off the block, stumbling.",
+    "recovery": "{defender} recovers footing a few steps back; {attacker} holds the ground won."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 2,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (the blocker)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 1,
+   "name": "Charge Attack",
+   "category": "strike",
+   "description": "The attacker charges straight in from distance and strikes at full momentum.",
+   "reliability": "reliable",
+   "reliabilityNote": "The generator's most reliable attack: one fighter runs in and strikes — a single readable action with a clear silhouette.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 2.5,
+    "maxDistanceM": 8,
+    "attackerCondition": "Clear ground ahead — room to run",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} charges straight at {defender}, weapon raised, closing the distance at a run.",
+    "response": "{defender} braces in guard, feet set, watching the charge come in.",
+    "contact": "{attacker}'s weapon crashes into {defender}'s guard at full momentum.",
+    "consequence": "{defender} is driven back by the force of the charge, guard shuddering under the blow.",
+    "recovery": "{attacker} checks the momentum and resets into guard; {defender} recovers footing."
+   },
+   "stateChanges": {
+    "attackerShiftM": 3,
+    "attackerShiftDir": "toward_opponent",
+    "defenderShiftM": 1,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "Heavy momentum blow — wounds if the guard is beaten",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 6,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 22,
+   "name": "Disarm Attempt",
+   "category": "strike",
+   "description": "An attempt to strike or wrench the defender's weapon out of their hand.",
+   "reliability": "risky",
+   "reliabilityNote": "RISKY — fine hand contact on the defender's weapon renders poorly: hands tangle, grips smear and weapons duplicate. Use sparingly, stage it wide, and expect re-runs.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} strikes hard at {defender}'s weapon hand, aiming to tear the weapon loose.",
+    "response": "{defender} fights to keep their grip, twisting the weapon away.",
+    "contact": "Weapons clash at the grip in a tangle of steel and fingers.",
+    "consequence": "{defender}'s weapon is ripped from their hand and clatters to the ground.",
+    "recovery": "{defender} stands empty-handed; {attacker} covers them with the point."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "Defender's weapon is knocked from their hand and dropped",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": true
+   },
+   "durationSec": 6,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 7,
+   "name": "Dodge / Backstep",
+   "category": "movement",
+   "description": "The mover hops or steps straight back out of weapon range as the strike falls short. (The 'attacker' slot is the mover.)",
+   "reliability": "reliable",
+   "reliabilityNote": "A simple step back out of range — always renders. The classic reset beat.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} hops back out of range as the strike comes in.",
+    "response": "{defender}'s strike falls short, cutting the air in front of {attacker}.",
+    "contact": "No contact — the weapon passes through empty space.",
+    "consequence": "{defender}'s momentum carries them a half-step forward, committed.",
+    "recovery": "{attacker} lands balanced in guard at the new distance, ready to re-engage."
+   },
+   "stateChanges": {
+    "attackerShiftM": 2,
+    "attackerShiftDir": "away_from_opponent",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (the mover)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 3,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 20,
+   "name": "Dual Strike",
+   "category": "strike",
+   "description": "Both weapons strike together in a single combined arc (dual-wield only).",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — both weapons must move TOGETHER in one readable arc; independent complex paths for each hand tangle in generation.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "dual wield — two weapons",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "Weapon established in EACH hand (hand continuity is checked)",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} strikes with both weapons together in one combined arc.",
+    "response": "{defender} throws up a desperate two-line guard against both blades.",
+    "contact": "Both weapons crash into {defender}'s guard at the same instant.",
+    "consequence": "{defender}'s guard is overwhelmed by the double impact and gives ground.",
+    "recovery": "{attacker} recovers both weapons back into a matched guard."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 1,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "Two lines at once — a wound if either beats the guard",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 21,
+   "name": "Execute",
+   "category": "special",
+   "description": "A finishing blow delivered to a downed or incapacitated opponent. Only legal against a defender who is already down — and the ally rule still applies.",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — a single decisive blow on a downed opponent renders cleanly. Still subject to the ally hard rule: no executing an ally without an explicit story reason.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": "Downed or incapacitated ONLY"
+   },
+   "pattern": {
+    "attack": "{attacker} stands over the downed {defender} and delivers one decisive finishing blow.",
+    "response": "{defender}, down and helpless, cannot answer.",
+    "contact": "The finishing blow lands cleanly.",
+    "consequence": "{defender} lies still — the fight is over for them.",
+    "recovery": "{attacker} steps back from the body, weapon lowered, breathing hard."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "down",
+    "attackerStatus": "",
+    "defenderStatus": "dead",
+    "weaponHandEffect": "",
+    "injuryPotential": "Fatal by design",
+    "defenderInjury": "fatal finishing blow",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 9,
+   "name": "Fall to Ground",
+   "category": "special",
+   "description": "The fighter loses footing and goes down hard onto the ground.",
+   "reliability": "reliable",
+   "reliabilityNote": "Falling reads clearly as long as it's one body, one direction, nothing tangled. (The 'attacker' slot is the one who falls.)",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "Off balance, knocked back, tripped or overwhelmed",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} loses footing completely and goes down.",
+    "response": "{defender} checks their swing and watches {attacker} fall.",
+    "contact": "{attacker} hits the ground hard, weapon still in hand.",
+    "consequence": "{attacker} lies sprawled on the ground, winded and exposed.",
+    "recovery": "{attacker} stays down a moment, gathering breath, guard raised from the ground as best they can."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "down",
+    "defenderBalance": "",
+    "attackerStatus": "on the ground",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "defender",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 17,
+   "name": "Feint and Strike",
+   "category": "strike",
+   "description": "A big false attack draws the guard one way; the real strike lands on the other line.",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — two actions in one beat; keep the feint BIG and readable (a full false swing) or the model merges them into one blur.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} launches a big, obvious false swing at {defender}'s high line.",
+    "response": "{defender} bites on the feint, throwing their guard up to meet it.",
+    "contact": "The feint pulls short — and {attacker}'s real strike comes in low on the open line.",
+    "consequence": "{defender}'s guard is stranded high while the real blow lands low.",
+    "recovery": "{attacker} recovers through the strike into guard; {defender} stumbles back, stung."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 1,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "The real strike wounds an open line",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 6,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 23,
+   "name": "Grapple / Tackle",
+   "category": "grapple",
+   "description": "The attacker tackles the defender and they go down locked together.",
+   "reliability": "risky",
+   "reliabilityNote": "RISKY — intertwined bodies are the generator's weakest case: limbs merge and faces swap. Kept in the library for completeness; never a safe default.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any (weapons usually lost or trapped)",
+    "minDistanceM": 0,
+    "maxDistanceM": 3,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} tackles {defender} around the waist, driving them backwards.",
+    "response": "{defender} grabs at {attacker}, trying to stay upright as they collide.",
+    "contact": "The two bodies crash together and lock, arms tangled.",
+    "consequence": "Both go down in a heap, weapons trapped and useless.",
+    "recovery": "They lie grappled on the ground, struggling for position."
+   },
+   "stateChanges": {
+    "attackerShiftM": 2,
+    "attackerShiftDir": "toward_opponent",
+    "defenderShiftM": 1,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "down",
+    "defenderBalance": "down",
+    "attackerStatus": "grappled on the ground",
+    "defenderStatus": "grappled on the ground",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (on top)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 6,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 10,
+   "name": "Ground Recovery",
+   "category": "movement",
+   "description": "A downed fighter rolls to a knee and gets back up into guard.",
+   "reliability": "reliable",
+   "reliabilityNote": "Getting up is a clean single action — roll to a knee, then stand into guard. (The 'attacker' slot is the one recovering.)",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "Must be down or prone",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} rolls sideways to a knee, weapon up in a ground guard.",
+    "response": "{defender} circles, watching for the opening, weapon ready.",
+    "contact": "No contact — {defender} holds off while {attacker} rises.",
+    "consequence": "{attacker} gets a foot under them and stands, shaky but upright.",
+    "recovery": "{attacker} settles back into a proper guard, breathing hard."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "steady",
+    "defenderBalance": "",
+    "attackerStatus": "engaged",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "defender (the recovery costs time)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 3,
+   "name": "Horizontal Sweep",
+   "category": "strike",
+   "description": "A wide horizontal swing across the body line, forcing the defender to duck, block or give ground.",
+   "reliability": "reliable",
+   "reliabilityNote": "A wide level arc is easy for the model to track; keep both feet planted and the silhouette clean.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 2.5,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} swings the weapon in a wide horizontal arc across {defender}'s body line.",
+    "response": "{defender} ducks under the arc or throws up a guard against it.",
+    "contact": "The sweep whistles through at chest height and clips {defender}'s guard.",
+    "consequence": "{defender} is forced back a step by the arc's momentum.",
+    "recovery": "{attacker} rides the swing's momentum around and resets into guard."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 1,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "Slicing arc — wounds an unguarded torso",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 8,
+   "name": "Knockback / Stagger",
+   "category": "strike",
+   "description": "A heavy blow lands and knocks the defender staggering backwards, guard broken.",
+   "reliability": "reliable",
+   "reliabilityNote": "A big readable result: the defender reels backwards. The model does staggers well — keep the fall OUT of it unless it's a Fall beat.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 2.5,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} slams a heavy blow home into {defender}'s guard.",
+    "response": "{defender} tries to absorb it but the force is too much.",
+    "contact": "The blow connects with a crack and {defender}'s whole frame shudders.",
+    "consequence": "{defender} is knocked staggering backwards, arms windmilling, guard wide open.",
+    "recovery": "{defender} catches balance several steps back, shaken; {attacker} advances into the space."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 2.5,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "staggered",
+    "attackerStatus": "",
+    "defenderStatus": "staggered",
+    "weaponHandEffect": "",
+    "injuryPotential": "Bruising, possible wound through the guard",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 2,
+   "name": "Overhead Swing",
+   "category": "strike",
+   "description": "A committed overhead swing brought down with the attacker's full weight behind it.",
+   "reliability": "reliable",
+   "reliabilityNote": "One big vertical arc — the model holds it well, especially from a rear three-quarter. Big wind-up reads clearly.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 2.5,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} raises the weapon high overhead and brings it down in one committed arc.",
+    "response": "{defender} raises a guard or sidesteps to meet the falling blow.",
+    "contact": "The overhead swing comes down with full weight onto {defender}'s guard.",
+    "consequence": "{defender}'s guard is hammered down by the force; knees buckle under the impact.",
+    "recovery": "{attacker} hauls the weapon back up out of the swing — a real recovery window — and resets to guard."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "committed — open during the recovery",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "Crushing blow — serious wound if it lands clean",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker on a hit; defender on a miss",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 16,
+   "name": "Parry-Riposte",
+   "category": "defence",
+   "description": "Deflect the incoming blow aside, then answer immediately with a counter-strike (two beats: parry, then riposte).",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — two beats: a clean deflection, then a single counter-strike. The follow-up beat is generated automatically.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any blade or hafted weapon",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} meets the incoming blow and turns it aside with a clean parry.",
+    "response": "{defender}'s strike is deflected wide, opening their line.",
+    "contact": "Weapons glance off each other with a ringing clash as the blow is turned.",
+    "consequence": "{defender}'s weapon is carried out of line, leaving them exposed for a heartbeat.",
+    "recovery": "{attacker} keeps the weapon moving, flowing straight from parry into the counter."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (the parrier)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": {
+    "name": "Riposte",
+    "pattern": {
+     "attack": "{attacker} ripostes instantly — a fast counter-strike into the opening the parry made.",
+     "response": "{defender} scrambles to recover a guard that is already out of line.",
+     "contact": "The riposte lands before {defender}'s guard comes back.",
+     "consequence": "{defender} reels from the counter, hurt or driven back.",
+     "recovery": "Both reset to guard, {attacker} holding the initiative."
+    },
+    "stateChanges": {
+     "attackerShiftM": 0,
+     "attackerShiftDir": "",
+     "defenderShiftM": 1,
+     "defenderShiftDir": "away_from_opponent",
+     "facingChange": "",
+     "attackerBalance": "",
+     "defenderBalance": "off balance",
+     "attackerStatus": "",
+     "defenderStatus": "",
+     "weaponHandEffect": "",
+     "injuryPotential": "A clean riposte wounds",
+     "defenderInjury": "",
+     "attackerInjury": "",
+     "advantaged": "attacker",
+     "dropDefenderWeapon": false
+    },
+    "durationSec": 4
+   },
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 5,
+   "name": "Raised-Weapon Block",
+   "category": "defence",
+   "description": "The defender raises their weapon high and catches the incoming blow on it. (Here the 'attacker' slot is the blocker.)",
+   "reliability": "reliable",
+   "reliabilityNote": "Static and clear: weapon up, blow lands on it. One of the safest defensive beats the generator holds.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} raises their weapon high across the line of the incoming blow.",
+    "response": "{defender}'s strike comes down hard onto the raised weapon.",
+    "contact": "Steel meets steel above {attacker}'s head — the blow is caught and held.",
+    "consequence": "The strike's force is absorbed in the block; {defender}'s weapon is stopped dead.",
+    "recovery": "Both fighters reset to guard, weapons free and clear."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (the blocker)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 14,
+   "name": "Retreat Under Guard",
+   "category": "movement",
+   "description": "The fighter gives ground step by step, guard up and facing held on the opponent the whole way.",
+   "reliability": "reliable",
+   "reliabilityNote": "Stepping back in guard, facing kept — simple, readable, and it preserves facing continuity perfectly.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} gives ground, stepping back in good order with guard raised.",
+    "response": "{defender} presses forward carefully, probing but not overcommitting.",
+    "contact": "Weapons kiss once lightly as the distance is managed — no committed blow.",
+    "consequence": "{attacker} yields the ground but keeps the guard intact and the facing true.",
+    "recovery": "{attacker} halts at the new distance, guard set, ready to fight from there."
+   },
+   "stateChanges": {
+    "attackerShiftM": 3,
+    "attackerShiftDir": "away_from_opponent",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "turn_to_face_opponent",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "defender (wins the ground)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 13,
+   "name": "Running Advance",
+   "category": "movement",
+   "description": "The fighter advances at a run across open ground toward the opponent, weapon ready, without attacking yet.",
+   "reliability": "reliable",
+   "reliabilityNote": "Pure movement, no contact — the safest way to close distance on screen.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 3,
+    "maxDistanceM": 0,
+    "attackerCondition": "Open ground ahead",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} advances at a run toward {defender}, weapon ready, covering the open ground.",
+    "response": "{defender} sets in guard and waits for the arrival.",
+    "contact": "No contact — the advance closes the distance only.",
+    "consequence": "{attacker} arrives inside weapon range, momentum up, guard set.",
+    "recovery": "{attacker} checks the run into a fighting stance, ready to strike."
+   },
+   "stateChanges": {
+    "attackerShiftM": 4,
+    "attackerShiftDir": "toward_opponent",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 15,
+   "name": "Shoulder Charge / Shield Rush",
+   "category": "strike",
+   "description": "The attacker drives in shoulder-first (or behind a shield) and barges the defender backwards.",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — shoulder-led body contact reads well because it's one mass meeting another; keep faces apart and never let it become a grapple.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any (shield ideal)",
+    "minDistanceM": 1,
+    "maxDistanceM": 4,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} drops a shoulder and drives straight into {defender}.",
+    "response": "{defender} braces too late, caught square by the rush.",
+    "contact": "Shoulder (or shield) meets chest with a heavy thud — full body momentum behind it.",
+    "consequence": "{defender} is barged backwards, feet skidding, guard broken open.",
+    "recovery": "{defender} staggers to a halt; {attacker} presses in behind the rush, weapon ready."
+   },
+   "stateChanges": {
+    "attackerShiftM": 2,
+    "attackerShiftDir": "toward_opponent",
+    "defenderShiftM": 2,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "off balance",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "Bruising, winded — rarely a wound",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 6,
+   "name": "Sidestep",
+   "category": "defence",
+   "description": "The mover steps sharply sideways off the attack line as the strike comes in. (The 'attacker' slot is the mover.)",
+   "reliability": "reliable",
+   "reliabilityNote": "One clean lateral step off the line — the model renders it cleanly and it sets up counters.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} steps sharply sideways off the line of the incoming attack.",
+    "response": "{defender}'s committed strike swings through the space {attacker} just left.",
+    "contact": "The strike hits empty air where {attacker} stood a moment before.",
+    "consequence": "{defender} is overextended past the target line, guard open on the flank.",
+    "recovery": "{attacker} settles into guard at the new angle, facing {defender}, with the advantage."
+   },
+   "stateChanges": {
+    "attackerShiftM": 1.5,
+    "attackerShiftDir": "sideways",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "turn_to_face_opponent",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (the mover)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 25,
+   "name": "Throw Opponent",
+   "category": "grapple",
+   "description": "The attacker grips and throws the defender bodily to the ground.",
+   "reliability": "risky",
+   "reliabilityNote": "RISKY — a throw needs grips, a pivot and a flying body: three things the generator tangles. Expect re-runs; a Trip or Knockback usually tells the same story safely.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any (weapon hand must be free or the weapon dropped)",
+    "minDistanceM": 0,
+    "maxDistanceM": 1.5,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} grips {defender} by arm and clothing and pivots hard into a throw.",
+    "response": "{defender} claws for balance as their feet leave the ground.",
+    "contact": "{defender}'s body wheels through the air over {attacker}'s hip.",
+    "consequence": "{defender} slams into the ground, winded and sprawled.",
+    "recovery": "{defender} lies stunned on the ground; {attacker} stands over them, set."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 2,
+    "defenderShiftDir": "away_from_opponent",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "down",
+    "attackerStatus": "",
+    "defenderStatus": "on the ground",
+    "weaponHandEffect": "",
+    "injuryPotential": "Heavy fall — bruising, possible broken bones",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 6,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 4,
+   "name": "Thrust / Lunge",
+   "category": "strike",
+   "description": "A direct thrust or lunge at the defender's centre line.",
+   "reliability": "reliable",
+   "reliabilityNote": "A straight line in and out — very readable. Works for swords, spears and pointed weapons.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "pointed weapon (sword, spear, dagger) or any",
+    "minDistanceM": 0,
+    "maxDistanceM": 2.5,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} lunges in with a straight thrust at {defender}'s centre line.",
+    "response": "{defender} twists aside or beats the point away with a guard.",
+    "contact": "The thrust drives in and is turned aside at the last moment, point skidding off the guard.",
+    "consequence": "{defender} is forced half a step back by the lunge's reach.",
+    "recovery": "{attacker} withdraws the point and recovers back into guard, balanced."
+   },
+   "stateChanges": {
+    "attackerShiftM": 1.5,
+    "attackerShiftDir": "toward_opponent",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "Piercing — a clean thrust wounds",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 19,
+   "name": "Trip / Leg Sweep",
+   "category": "strike",
+   "description": "A low sweep at the legs takes the defender's feet out and puts them on the ground.",
+   "reliability": "usable",
+   "reliabilityNote": "Usable — reads when the sweep is low, wide and simple, and the fall is a clean one-direction drop.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any (hafted weapons and staffs ideal)",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} sweeps low and wide at {defender}'s legs.",
+    "response": "{defender} tries to hop the sweep but is caught at the ankle.",
+    "contact": "The sweep hooks {defender}'s legs out from under them.",
+    "consequence": "{defender} crashes to the ground, weapon arm flailing.",
+    "recovery": "{defender} lies on the ground, scrambling; {attacker} stands over them, advantaged."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "down",
+    "attackerStatus": "",
+    "defenderStatus": "on the ground",
+    "weaponHandEffect": "",
+    "injuryPotential": "Bruising from the fall",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 24,
+   "name": "Weapon Bind",
+   "category": "defence",
+   "description": "The fighters' weapons lock crossed against each other in a bind, each straining against the other.",
+   "reliability": "risky",
+   "reliabilityNote": "RISKY — weapons held in crossed contact smear and fuse in generation. If used, keep the bind to a single held frame, not a sustained push.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any bladed or hafted weapon",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} catches {defender}'s weapon and locks it in a crossed bind.",
+    "response": "{defender} pushes into the bind, refusing to yield the line.",
+    "contact": "The weapons grind together, crossed and locked at the hilts.",
+    "consequence": "Both fighters strain chest-to-chest over the locked steel, neither giving way.",
+    "recovery": "The bind breaks apart with a shove and both reset to guard."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "whoever is stronger on the day — contested",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 5,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  },
+  {
+   "id": 11,
+   "name": "Weapon Raise / Threaten",
+   "category": "special",
+   "description": "The attacker raises their weapon in a clear threat display, daring the defender to move.",
+   "reliability": "reliable",
+   "reliabilityNote": "No contact at all — pure posture. Extremely safe beat for tension between exchanges.",
+   "attackerRole": "Attacker",
+   "defenderRole": "Defender",
+   "thirdPartyRole": "",
+   "requirements": {
+    "weaponType": "any",
+    "minDistanceM": 0,
+    "maxDistanceM": 0,
+    "attackerCondition": "",
+    "defenderCondition": ""
+   },
+   "pattern": {
+    "attack": "{attacker} raises their weapon high in a clear, deliberate threat, eyes locked on {defender}.",
+    "response": "{defender} answers by settling deeper into guard, giving nothing away.",
+    "contact": "No contact — the threat hangs in the air between them.",
+    "consequence": "The tension stretches; both fighters read each other, neither committed.",
+    "recovery": "{attacker} holds the raised guard, ready to fall into the next attack."
+   },
+   "stateChanges": {
+    "attackerShiftM": 0,
+    "attackerShiftDir": "",
+    "defenderShiftM": 0,
+    "defenderShiftDir": "",
+    "facingChange": "",
+    "attackerBalance": "",
+    "defenderBalance": "",
+    "attackerStatus": "",
+    "defenderStatus": "",
+    "weaponHandEffect": "",
+    "injuryPotential": "",
+    "defenderInjury": "",
+    "attackerInjury": "",
+    "advantaged": "attacker (psychological)",
+    "dropDefenderWeapon": false
+   },
+   "durationSec": 4,
+   "stagingHints": "Stage it wide with a clear silhouette, rear three-quarter where it fits, locked-off camera. Per the fight-shot rule the wide frame is GUARD ONLY — the attack itself is a close single-subject shot on the attacker alone.",
+   "followUp": null,
+   "isBuiltin": true,
+   "createdAt": "2026-12-06T08:37:22.788Z",
+   "updatedAt": "2026-12-06T08:37:22.788Z"
+  }
+ ]
+}
