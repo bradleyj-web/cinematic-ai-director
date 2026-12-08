@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Cinematic AI Director — Standalone</title>
+<style>
+:root{
+  --bg:#0b0e13; --bg2:#11151d; --panel:#151a24; --panel2:#1b212e; --line:#2a3242;
+  --ink:#e8ecf3; --mut:#9aa6b8; --dim:#6b7688; --acc:#d8a24a; --acc2:#7fb069;
+  --bad:#e4572e; --warn:#e0b34c; --ok:#7fb069; --info:#5aa9e6;
+  --radius:10px; --tap:44px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:9px 14px;min-height:40px}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#14100a;font-weight:700}
+.btn.good{background:#22331f;border-color:var(--ok);color:#cfe8c6}
+.btn.danger{background:#331d16;border-color:var(--bad);color:#f3c4b4}
+.btn.small{padding:5px 10px;min-height:32px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:9px 10px;font:inherit;width:100%}
+textarea{min-height:64px;resize:vertical}
+label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+label:first-child{margin-top:0}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0d1017,#0b0e13);
+  border-bottom:1px solid var(--line);padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand .mark{width:34px;height:34px;flex:0 0 34px}
+.brand h1{font-size:18px;margin:0;letter-spacing:.02em}
+.brand .sub{color:var(--mut);font-size:12px}
+.brand .spacer{flex:1}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:1px solid transparent;border-bottom:none;color:var(--mut);
+  padding:9px 13px;border-radius:9px 9px 0 0;white-space:nowrap;min-height:40px}
+nav.tabs button.on{background:var(--panel);color:var(--ink);border-color:var(--line);font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 60px}
+section.page{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius) var(--radius);padding:16px}
+section.page.on{display:block}
+h2{margin:2px 0 10px;font-size:20px}
+h3{margin:18px 0 8px;font-size:16px}
+h4{margin:14px 0 6px;font-size:14px;color:var(--acc)}
+p.lede{color:var(--mut);margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.card h4{margin-top:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
+.pill.ok{color:#cfe8c6;border-color:var(--ok)} .pill.bad{color:#f3c4b4;border-color:var(--bad)}
+.pill.warn{color:#f0dc9e;border-color:var(--warn)} .pill.info{color:#c4def7;border-color:var(--info)}
+.pill.gold{color:#f0d9a8;border-color:var(--acc)}
+.mut{color:var(--mut)} .dim{color:var(--dim)} .small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+pre.snippet{background:#0d1017;border:1px solid var(--line);border-radius:8px;padding:10px;
+  white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:340px;overflow:auto}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg2)}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:13.5px}
+.kv dt{color:var(--mut)} .kv dd{margin:0}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--bg2)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.toolbar input[type=search]{max-width:280px}
+.modal{position:fixed;inset:0;background:rgba(4,6,10,.72);display:none;z-index:50;overflow:auto;padding:14px}
+.modal.on{display:block}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:860px;margin:20px auto;padding:16px}
+.modal .box.wide{max-width:1060px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:10px}
+legend{color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:0 6px}
+.stategrid{display:grid;gap:10px}
+@media(min-width:760px){.stategrid{grid-template-columns:1fr 1fr}}
+.mapwrap{background:#0d1017;border:1px solid var(--line);border-radius:10px;padding:8px;overflow:auto}
+.stillprev{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.notice{border:1px solid var(--warn);color:#f0dc9e;background:#2a2210;border-radius:8px;padding:9px 12px;margin:10px 0}
+.err{border:1px solid var(--bad);color:#f3c4b4;background:#2a130c;border-radius:8px;padding:9px 12px;margin:10px 0}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:18px}
+.pager{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+select.inline{width:auto}
+input.inline{width:auto}
+.wauto{width:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="5" fill="none" stroke="#d8a24a" stroke-width="3"/><path d="M3 17h42M12 8l5 9M24 8l5 9M36 8l5 9" stroke="#d8a24a" stroke-width="3" fill="none"/><path d="M20 24l10 6-10 6z" fill="#d8a24a"/></svg>
+    <div>
+      <h1>Cinematic AI Director</h1>
+      <div class="sub">Standalone edition — all the code in this one file. Still-first. Locks before motion.</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="row">
+      <span class="pill gold" id="hdrProject">No project</span>
+      <span class="pill" id="hdrCounts"></span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="main"></main>
+<footer>Cinematic AI Director — standalone build. Data lives in this browser (localStorage). Export a bundle to back up or move a project.</footer>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<input type="file" id="fileBundle" accept=".json,application/json" style="display:none">
+<input type="file" id="fileFeed" accept=".json,application/json" style="display:none">
+
+<script>
+"use strict";
+/* ================================================================
+   CINEMATIC AI DIRECTOR — STANDALONE
+   One file. Vanilla JS. State in localStorage ("cad-standalone-v1").
+   Doctrine: still-first generation, QC 1-5 keep <=3, fight rule
+   (wide = guard only, attacks are single-subject close shots),
+   combat prompts = layout -> positioning/beats -> styling.
+   ================================================================ */
+var LS_KEY = "cad-standalone-v1";
+var VISUAL_KEYS = ["face","eyes","hair","facialHair","skinTone","heightProportions","scarsMarkings","age","clothingArmor","accessories","weapons"];
+var BEHAV_KEYS  = ["personality","temperament","fightingStyle","movement","voice","allegiances"];
+var REF_TYPES   = ["front_portrait","side_profile","full_body","back_view","costume_detail","weapon_detail","expression_sheet"];
+var STATE_FIELDS= ["position","x","y","facing","facingDeg","weapon","weaponHand","health","injuries","balance","status"];
+var CHAIN_FIELDS= ["position","facingDeg","weapon","weaponHand","health","balance"];
+var MOVE_WORDS  = ["charges","steps","moves","advances","rushes","retreats","circles","leaps","charge","step","move","advance","rush","retreat","circle","leap","lunges","lunge","dives","dive","falls","fall","turns","turn","walks","walk","runs","run","splashes forward","surges","surge"];
+var QC_CATS     = [["characterConsistency","Character consistency"],["artConsistency","Art / style consistency"],["motionQuality","Motion quality"],["cinematography","Cinematography"]];
+var JOB_FLOW    = ["needs_still","still_pending","still_approved","generating","qc_pending","approved","needs_rerun"];
+var DB = null;
+var UI = { tab:"projects", charId:null, seqId:null, beatId:null, jobId:null,
+           jobPage:0, jobFilter:"all", jobSearch:"", studioIdx:0, studioEnd:false,
+           mapSeqId:null, stillPreview:{}, clipName:{} };
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+function nowISO(){ return new Date().toISOString(); }
+
+function emptyProject(title){
+  return { id:uid(), title:title||"Untitled project", genre:"", logline:"", aspectRatio:"16:9",
+    targetLength:"", status:"in_production", phase:1, version:1, createdAt:nowISO(), updatedAt:nowISO(),
+    characters:[], relationships:[], artStyles:[], providers:[], jobs:[], scenes:[],
+    storyImports:[], continuityEvents:[], combatSequences:[], combatBeats:[], shots:[],
+    evaluations:[], timeline:[], audioCues:[], productionExports:[], projectVersions:[], moves:[] };
+}
+function blankDB(){ return { projects:[], activeProjectId:null }; }
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
+  catch(e){ showNotice("Storage full — this browser refused to save (bundle is large). Export a bundle backup now.", true); }
+}
+function load(){
+  try{ var raw=localStorage.getItem(LS_KEY); if(raw){ DB=JSON.parse(raw); } }catch(e){ DB=null; }
+  if(!DB || !Array.isArray(DB.projects)) DB=blankDB();
+}
+function P(){ // active project
+  if(!DB.projects.length) return null;
+  var p=DB.projects.find(function(x){return x.id===DB.activeProjectId;}) || DB.projects[0];
+  DB.activeProjectId=p.id; return p;
+}
+function showNotice(msg,isErr){
+  var m=$("main"); var d=document.createElement("div");
+  d.className=isErr?"err":"notice"; d.textContent=msg;
+  m.insertBefore(d,m.firstChild); setTimeout(function(){ d.remove(); }, 9000);
+}
+function byId(arr,id){ return (arr||[]).find(function(x){return String(x.id)===String(id);}); }
+function fmtDur(sec){ sec=Math.round(sec||0); var m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0"); }
+
+/* ---------- tabs / shell ---------- */
+var TABS=[["projects","Projects"],["characters","Character DNA"],["style","Art Style Lock"],
+  ["scenes","Scenes"],["combat","Combat Choreographer"],["storyboard","Storyboard"],
+  ["queue","Generation Queue"],["studio","Production Studio"]];
+function renderShell(){
+  $("tabs").innerHTML = TABS.map(function(t){
+    return '<button class="'+(UI.tab===t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>';
+  }).join("");
+  var p=P();
+  $("hdrProject").textContent = p? p.title : "No project";
+  $("hdrCounts").textContent = p? (p.characters.length+" characters · "+p.jobs.length+" jobs · "+p.shots.length+" shots") : "";
+  var m=$("main");
+  m.innerHTML = TABS.map(function(t){ return '<section class="page'+(UI.tab===t[0]?" on":"")+'" id="page-'+t[0]+'"></section>'; }).join("");
+  ({projects:renderProjects, characters:renderCharacters, style:renderStyle, scenes:renderScenes,
+    combat:renderCombat, storyboard:renderStoryboard, queue:renderQueue, studio:renderStudio})[UI.tab]();
+}
+function go(tab){ UI.tab=tab; renderShell(); window.scrollTo(0,0); }
+function openModal(html,wide){ $("modalBox").className="box"+(wide?" wide":""); $("modalBox").innerHTML=html; $("modal").classList.add("on"); }
+function closeModal(){ $("modal").classList.remove("on"); $("modalBox").innerHTML=""; }
+$("modal").addEventListener("click",function(e){ if(e.target===$("modal")) closeModal(); });
+function field(label,inner){ return '<div><label>'+esc(label)+'</label>'+inner+'</div>'; }
+function inp(id,val,ph){ return '<input id="'+id+'" value="'+esc(val==null?"":val)+'" placeholder="'+esc(ph||"")+'">'; }
+function ta(id,val,ph,rows){ return '<textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"")+'">'+esc(val==null?"":val)+'</textarea>'; }
+function val(id){ var e=$(id); return e? e.value.trim() : ""; }
+function num(id,def){ var v=parseFloat(val(id)); return isNaN(v)?def:v; }
+</script>
+<script>
+/* ================= PROJECTS + BUNDLES ================= */
+function renderProjects(){
+  var el=$("page-projects"); var p=P();
+  var html='<h2>Projects</h2><p class="lede">Create a project, switch between projects, or load a full production bundle. '+
+    'The Ratslayer feed file loads the whole 345-clip production in the app\'s own format.</p>';
+  if(!DB.projects.length){
+    html+='<div class="card"><h4>Getting started</h4><p>This standalone Director starts empty. Either create a fresh project below, '+
+      'or press <b>Load Ratslayer feed</b> — it fetches <span class="pill">ratslayer-app-feed.json</span> sitting next to this file '+
+      '(or opens a file picker if it can\'t find it) and loads the complete Ratslayer production: 11 character DNA profiles, '+
+      '12 scenes, 350 still-first jobs, the validated sewer-ambush combat sequence and its 20 storyboard shots.</p></div>';
+  }
+  html+='<div class="toolbar">'+
+    '<button class="btn primary" onclick="loadFeed()">Load Ratslayer feed</button>'+
+    '<button class="btn" onclick="newProject()">New project</button>'+
+    '<button class="btn" onclick="$(\'fileBundle\').click()">Import bundle</button>'+
+    (p? '<button class="btn" onclick="exportBundle()">Export bundle</button>':'')+
+    '</div>';
+  html+='<div class="grid c2">';
+  DB.projects.forEach(function(pr){
+    html+='<div class="card"><h4>'+esc(pr.title)+(pr.id===DB.activeProjectId?' <span class="pill gold">active</span>':'')+'</h4>'+
+      '<div class="mut small">'+esc(pr.genre||"")+(pr.logline? ' — '+esc(pr.logline):'')+'</div>'+
+      '<div class="small" style="margin:8px 0">'+pr.characters.length+' characters · '+pr.scenes.length+' scenes · '+
+      pr.combatSequences.length+' combat sequences · '+pr.jobs.length+' jobs · '+pr.shots.length+' shots · status '+esc(pr.status||"")+'</div>'+
+      '<div class="row"><button class="btn small" onclick="switchProject(\''+pr.id+'\')">Open</button>'+
+      '<button class="btn small" onclick="renameProject(\''+pr.id+'\')">Rename</button>'+
+      '<button class="btn small danger" onclick="deleteProject(\''+pr.id+'\')">Delete</button></div></div>';
+  });
+  html+='</div>';
+  if(p){
+    html+='<h3>Active project</h3><div class="card"><dl class="kv">'+
+      '<dt>Title</dt><dd>'+esc(p.title)+'</dd><dt>Genre</dt><dd>'+esc(p.genre||"—")+'</dd>'+
+      '<dt>Logline</dt><dd>'+esc(p.logline||"—")+'</dd><dt>Aspect</dt><dd>'+esc(p.aspectRatio||"16:9")+'</dd>'+
+      '<dt>Target length</dt><dd>'+esc(p.targetLength||"—")+'</dd><dt>Status</dt><dd>'+esc(p.status||"")+'</dd></dl>'+
+      '<div class="toolbar"><button class="btn small" onclick="editProject()">Edit details</button></div></div>';
+  }
+  el.innerHTML=html;
+}
+function switchProject(id){ DB.activeProjectId=id; UI.charId=null; UI.seqId=null; UI.jobId=null; save(); renderShell(); }
+function newProject(){
+  openModal('<h3>New project</h3>'+field("Title",inp("np_title",""))+field("Genre",inp("np_genre",""))+
+    field("Logline",ta("np_log","", "",2))+
+    '<div class="toolbar"><button class="btn primary" onclick="createProject()">Create</button><button class="btn" onclick="closeModal()">Cancel</button></div>');
+}
+function createProject(){
+  var t=val("np_title"); if(!t){ alert("Give the project a title."); return; }
+  var pr=emptyProject(t); pr.genre=val("np_genre"); pr.logline=val("np_log");
+  DB.projects.push(pr); DB.activeProjectId=pr.id; save(); closeModal(); renderShell();
+}
+function renameProject(id){ var pr=byId(DB.projects,id); var t=prompt("Project title:",pr.title); if(t){ pr.title=t; pr.updatedAt=nowISO(); save(); renderShell(); } }
+function deleteProject(id){ var pr=byId(DB.projects,id); if(!confirm("Delete project \""+pr.title+"\" and all its data in this browser? Export a bundle first if you need it.")) return;
+  DB.projects=DB.projects.filter(function(x){return x.id!==id;}); if(DB.activeProjectId===id) DB.activeProjectId=DB.projects.length?DB.projects[0].id:null; save(); renderShell(); }
+function editProject(){
+  var p=P(); if(!p) return;
+  openModal('<h3>Edit project</h3>'+field("Title",inp("ep_title",p.title))+field("Genre",inp("ep_genre",p.genre))+
+    field("Logline",ta("ep_log",p.logline,"",2))+field("Target length",inp("ep_len",p.targetLength))+
+    field("Status",inp("ep_status",p.status))+
+    '<div class="toolbar"><button class="btn primary" onclick="saveProject()">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>');
+}
+function saveProject(){ var p=P(); p.title=val("ep_title")||p.title; p.genre=val("ep_genre"); p.logline=val("ep_log");
+  p.targetLength=val("ep_len"); p.status=val("ep_status"); p.updatedAt=nowISO(); save(); closeModal(); renderShell(); }
+
+/* ---------- bundle import / export (Muse app format v7) ---------- */
+function mapJobStatus(j){
+  if(j.status==="approved") return "approved";
+  if(j.status==="qc_pending") return "qc_pending";
+  if(j.status==="needs_rerun") return "needs_rerun";
+  if(j.stillStatus==="approved") return "still_approved";
+  if(j.stillStatus==="pending"||j.stillStatus==="generated") return "still_pending";
+  return "needs_still";
+}
+function importBundle(bundle,sourceLabel){
+  if(!bundle || bundle.format!=="cinematic-ai-director/project-bundle" || !bundle.project){
+    alert("That file is not a Cinematic AI Director bundle (format tag missing)."); return;
+  }
+  var pr=emptyProject(bundle.project.title||"Imported project");
+  ["genre","logline","aspectRatio","targetLength","status","phase","version","createdAt"].forEach(function(k){
+    if(bundle.project[k]!==undefined) pr[k]=bundle.project[k];
+  });
+  pr.srcId=bundle.project.id;
+  pr.characters=bundle.characters||[]; pr.relationships=bundle.relationships||[];
+  pr.artStyles=bundle.artStyles||[]; pr.providers=bundle.providers||[];
+  pr.scenes=bundle.scenes||[]; pr.storyImports=bundle.storyImports||[];
+  pr.continuityEvents=bundle.continuityEvents||[];
+  pr.combatSequences=bundle.combatSequences||[]; pr.combatBeats=bundle.combatBeats||[];
+  pr.shots=bundle.shots||[]; pr.evaluations=bundle.evaluations||[];
+  pr.audioCues=bundle.audioCues||[]; pr.productionExports=bundle.productionExports||[];
+  pr.projectVersions=bundle.projectVersions||[]; pr.moves=bundle.moves||[];
+  pr.jobs=(bundle.jobs||[]).map(function(j){
+    j.uiStatus=mapJobStatus(j);
+    j.shotId=j.shotId|| (j.context&&j.context.shotId) || null;
+    j.stillName=j.stillName|| (j.stillImageUrl? String(j.stillImageUrl).split("/").pop() : "");
+    j.clipName=j.clipName|| (j.clipUrl? String(j.clipUrl).split("/").pop() : "");
+    j.qcScores=j.qcScores||null; j.qcFindings=j.qcFindings||"";
+    if(j.qcRating!=null && !j.qcScores){ j.qcScores={overall:j.qcRating}; }
+    return j;
+  });
+  pr.timeline=(bundle.timelineEntries||[]).map(function(t){ return t.jobId; }).filter(Boolean);
+  if(!pr.timeline.length) pr.timeline=pr.jobs.filter(function(j){return j.uiStatus==="approved";}).map(function(j){return j.id;});
+  DB.projects.push(pr); DB.activeProjectId=pr.id;
+  UI.charId=pr.characters.length?pr.characters[0].id:null;
+  UI.seqId=pr.combatSequences.length?pr.combatSequences[0].id:null;
+  save(); renderShell();
+  showNotice("Loaded "+(sourceLabel||"bundle")+": \""+pr.title+"\" — "+pr.characters.length+" characters, "+pr.scenes.length+
+    " scenes, "+pr.jobs.length+" jobs, "+pr.combatSequences.length+" combat sequence(s), "+pr.shots.length+" shots.");
+}
+function exportBundle(){
+  var p=P(); if(!p) return;
+  var bundle={ format:"cinematic-ai-director/project-bundle", version:7, exportedAt:nowISO(),
+    project:{ id:p.srcId||p.id, title:p.title, genre:p.genre, logline:p.logline, aspectRatio:p.aspectRatio,
+      targetLength:p.targetLength, status:p.status, phase:p.phase, version:p.version, createdAt:p.createdAt, updatedAt:nowISO() },
+    characters:p.characters, relationships:p.relationships, artStyles:p.artStyles, providers:p.providers,
+    jobs:p.jobs.map(function(j){
+      var o={}; Object.keys(j).forEach(function(k){ if(["uiStatus","stillName","clipName","qcScores","qcFindings","shotId"].indexOf(k)<0) o[k]=j[k]; });
+      o.status = j.uiStatus==="approved"?"approved": j.uiStatus==="qc_pending"?"qc_pending": j.uiStatus==="needs_rerun"?"needs_rerun":"draft";
+      o.stillStatus = j.uiStatus==="still_approved"||j.uiStatus==="generating"||j.uiStatus==="qc_pending"||j.uiStatus==="approved" ? "approved"
+                    : j.uiStatus==="still_pending" ? "pending" : (j.stillStatus||"none");
+      o.qcRating = j.qcScores? j.qcScores.overall : (j.qcRating!=null? j.qcRating : null);
+      if(j.shotId) o.shotId=j.shotId;
+      return o;
+    }),
+    scenes:p.scenes, storyImports:p.storyImports, continuityEvents:p.continuityEvents,
+    combatSequences:p.combatSequences, combatBeats:p.combatBeats, shots:p.shots,
+    evaluations:p.evaluations,
+    timelineEntries:p.timeline.map(function(jid,i){ var j=byId(p.jobs,jid); return { id:uid(), projectId:p.srcId||p.id, jobId:jid, order:i+1, title:j?j.title:"", durationSec:10 }; }),
+    audioCues:p.audioCues, productionExports:p.productionExports, projectVersions:p.projectVersions, moves:p.moves };
+  var blob=new Blob([JSON.stringify(bundle,null,1)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=(p.title||"project").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+"-bundle.json"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+}
+function readFileJSON(file,cb){
+  var r=new FileReader();
+  r.onload=function(){ try{ cb(JSON.parse(r.result)); }catch(e){ alert("Could not parse that JSON file: "+e.message); } };
+  r.readAsText(file);
+}
+$("fileBundle").addEventListener("change",function(){ if(this.files[0]) readFileJSON(this.files[0],function(b){ importBundle(b,"bundle"); }); this.value=""; });
+$("fileFeed").addEventListener("change",function(){ if(this.files[0]) readFileJSON(this.files[0],function(b){ importBundle(b,"Ratslayer feed"); }); this.value=""; });
+function loadFeed(){
+  fetch("ratslayer-app-feed.json").then(function(r){ if(!r.ok) throw new Error("not found"); return r.json(); })
+    .then(function(b){ importBundle(b,"Ratslayer feed"); })
+    .catch(function(){ $("fileFeed").click(); showNotice("No ratslayer-app-feed.json next to this file — pick it from the file picker instead."); });
+}
+
+/* ================= CHARACTER DNA ================= */
+function lockSnippet(ch){
+  var lines=[];
+  Object.keys(ch.locks||{}).forEach(function(k){
+    var L=ch.locks[k]; if(L&&L.locked){ lines.push(k+": "+(L.value||(ch.visual||{})[k]||"")+(L.note? "  ["+L.note+"]":"")); }
+  });
+  return lines.join("\n");
+}
+function renderCharacters(){
+  var el=$("page-characters"); var p=P();
+  if(!p){ el.innerHTML='<h2>Character DNA</h2><p class="lede">Create or load a project first.</p>'; return; }
+  if(!UI.charId && p.characters.length) UI.charId=p.characters[0].id;
+  var ch=byId(p.characters,UI.charId);
+  var html='<h2>Character DNA</h2><p class="lede">Locked attributes are hard rules. They render into every prompt that uses the character — locks are checked against the still before anything animates.</p>';
+  html+='<div class="toolbar"><button class="btn primary" onclick="editCharacter(null)">Add character</button></div>';
+  html+='<div class="row" style="margin-bottom:12px">'+p.characters.map(function(c){
+    return '<button class="btn small'+(ch&&c.id===ch.id?" primary":"")+'" onclick="UI.charId=\''+c.id+'\';renderShell()">'+esc(c.name)+'</button>';
+  }).join("")+'</div>';
+  if(ch){
+    html+='<div class="grid c2"><div class="card"><h4>'+esc(ch.name)+' <span class="pill info">'+esc(ch.role||"")+'</span></h4>'+
+      '<dl class="kv"><dt>Species</dt><dd>'+esc(ch.species||"—")+'</dd><dt>Summary</dt><dd>'+esc(ch.summary||"—")+'</dd></dl>'+
+      '<h4>Visual</h4><dl class="kv">'+VISUAL_KEYS.map(function(k){ return '<dt>'+k+'</dt><dd>'+esc((ch.visual||{})[k]||"—")+((ch.locks||{})[k]&&(ch.locks[k]).locked?' <span class="pill gold">locked</span>':'')+'</dd>'; }).join("")+'</dl>'+
+      '<h4>Behaviour</h4><dl class="kv">'+BEHAV_KEYS.map(function(k){ return '<dt>'+k+'</dt><dd>'+esc((ch.behavioral||{})[k]||"—")+'</dd>'; }).join("")+'</dl>'+
+      '<div class="toolbar"><button class="btn small" onclick="editCharacter(\''+ch.id+'\')">Edit</button>'+
+      '<button class="btn small danger" onclick="deleteCharacter(\''+ch.id+'\')">Delete</button></div></div>';
+    html+='<div class="card"><h4>Lock snippet — pasted into prompts</h4><pre class="snippet">'+esc(lockSnippet(ch)||"No attributes locked yet. Edit the character and tick locks.")+'</pre>'+
+      '<h4>Reference slots (7)</h4><table><tr><th>Slot</th><th>Label</th><th>Status</th><th>Notes</th></tr>'+
+      (ch.references||[]).map(function(r){ return '<tr><td>'+esc(r.type||"")+'</td><td>'+esc(r.label||"")+'</td><td>'+esc(r.status||"")+'</td><td>'+esc(r.notes||"")+'</td></tr>'; }).join("")+
+      '</table></div></div>';
+  } else html+='<p class="mut">No characters yet.</p>';
+  el.innerHTML=html;
+}
+function blankCharacter(){
+  var v={},b={},l={},refs=REF_TYPES.map(function(t){ return {type:t,label:"",status:"empty",notes:""}; });
+  VISUAL_KEYS.forEach(function(k){ v[k]=""; l[k]={locked:false,note:"",value:""}; });
+  BEHAV_KEYS.forEach(function(k){ b[k]=""; });
+  return { id:uid(), name:"", role:"", species:"", summary:"", visual:v, behavioral:b, locks:l, references:refs, createdAt:nowISO(), updatedAt:nowISO() };
+}
+function editCharacter(id){
+  var p=P(); var ch=id? byId(p.characters,id) : blankCharacter();
+  var isNew=!id;
+  var html='<h3>'+(isNew?"Add character":"Edit character")+'</h3>'+
+    field("Name",inp("ch_name",ch.name))+field("Role",inp("ch_role",ch.role))+field("Species",inp("ch_species",ch.species))+
+    field("Summary",ta("ch_summary",ch.summary,"",2))+'<fieldset><legend>Visual attributes + locks</legend>';
+  VISUAL_KEYS.forEach(function(k){
+    var L=(ch.locks||{})[k]||{locked:false,note:"",value:""};
+    html+='<div class="grid c2" style="gap:6px;margin-bottom:6px"><div>'+field(k,inp("ch_v_"+k,(ch.visual||{})[k]))+'</div>'+
+      '<div><label>Lock</label><div class="row"><input type="checkbox" class="wauto" id="ch_lk_'+k+'" '+(L.locked?"checked":"")+'><span class="small">locked</span></div>'+
+      inp("ch_ln_"+k,L.note,"lock note")+'</div></div>';
+  });
+  html+='</fieldset><fieldset><legend>Behaviour</legend>'+BEHAV_KEYS.map(function(k){ return field(k,inp("ch_b_"+k,(ch.behavioral||{})[k])); }).join("")+'</fieldset>';
+  html+='<fieldset><legend>Reference slots</legend>'+(ch.references||[]).map(function(r,i){
+    return '<div class="grid c3" style="gap:6px;margin-bottom:6px"><div>'+field(r.type,inp("ch_r"+i+"_label",r.label))+'</div>'+
+      '<div>'+field("Status",inp("ch_r"+i+"_status",r.status))+'</div><div>'+field("Notes",inp("ch_r"+i+"_notes",r.notes))+'</div></div>';
+  }).join("")+'</fieldset>';
+  html+='<div class="toolbar"><button class="btn primary" onclick="saveCharacter(\''+(isNew?"":ch.id)+'\')">Save character</button><button class="btn" onclick="closeModal()">Cancel</button></div>';
+  openModal(html,true);
+}
+function saveCharacter(id){
+  var p=P(); var ch=id? byId(p.characters,id) : blankCharacter();
+  ch.name=val("ch_name"); if(!ch.name){ alert("Name required."); return; }
+  ch.role=val("ch_role"); ch.species=val("ch_species"); ch.summary=val("ch_summary");
+  VISUAL_KEYS.forEach(function(k){ ch.visual[k]=val("ch_v_"+k);
+    ch.locks[k]={ locked:$("ch_lk_"+k).checked, note:val("ch_ln_"+k), value:val("ch_v_"+k) }; });
+  BEHAV_KEYS.forEach(function(k){ ch.behavioral[k]=val("ch_b_"+k); });
+  (ch.references||[]).forEach(function(r,i){ r.label=val("ch_r"+i+"_label"); r.status=val("ch_r"+i+"_status"); r.notes=val("ch_r"+i+"_notes"); });
+  ch.updatedAt=nowISO();
+  if(!id) p.characters.push(ch);
+  UI.charId=ch.id; save(); closeModal(); renderShell();
+}
+function deleteCharacter(id){ var p=P(); var ch=byId(p.characters,id); if(!confirm("Delete "+ch.name+"?")) return;
+  p.characters=p.characters.filter(function(c){return c.id!==id;}); UI.charId=p.characters.length?p.characters[0].id:null; save(); renderShell(); }
+
+/* ================= ART STYLE LOCK ================= */
+function activeStyle(p){ return (p.artStyles||[]).find(function(s){return s.isLocked;}) || (p.artStyles||[])[0] || null; }
+function renderStyle(){
+  var el=$("page-style"); var p=P();
+  if(!p){ el.innerHTML='<h2>Art Style Lock</h2><p class="lede">Create or load a project first.</p>'; return; }
+  var html='<h2>Art Style Lock</h2><p class="lede">One enforced visual standard per project. The active (locked) style\'s prompt block is appended to every generation prompt.</p>';
+  html+='<div class="toolbar"><button class="btn primary" onclick="editStyle(null)">Add style</button></div>';
+  (p.artStyles||[]).forEach(function(s){
+    html+='<div class="card" style="margin-bottom:10px"><h4>'+esc(s.name)+' '+(s.isLocked?'<span class="pill gold">active lock</span>':'<span class="pill">inactive</span>')+'</h4>'+
+      '<dl class="kv">'+["style","rendering","palette","lighting","cameraLanguage","atmosphere","texture","realism","influences"].map(function(k){
+        return s[k]? '<dt>'+k+'</dt><dd>'+esc(s[k])+'</dd>':''; }).join("")+'</dl>'+
+      '<h4>Prompt block</h4><pre class="snippet">'+esc(s.promptBlock||"")+'</pre>'+
+      '<div class="toolbar"><button class="btn small" onclick="editStyle(\''+s.id+'\')">Edit</button>'+
+      (s.isLocked?'':'<button class="btn small good" onclick="activateStyle(\''+s.id+'\')">Make active</button>')+
+      '<button class="btn small danger" onclick="deleteStyle(\''+s.id+'\')">Delete</button></div></div>';
+  });
+  if(!p.artStyles.length) html+='<p class="mut">No style yet.</p>';
+  el.innerHTML=html;
+}
+function editStyle(id){
+  var p=P(); var s=id? byId(p.artStyles,id) : {id:uid(),name:"",style:"",rendering:"",palette:"",lighting:"",cameraLanguage:"",atmosphere:"",promptBlock:"",isLocked:p.artStyles.length===0};
+  openModal('<h3>'+(id?"Edit style":"Add style")+'</h3>'+field("Name",inp("st_name",s.name))+
+    ["style","rendering","palette","lighting","cameraLanguage","atmosphere"].map(function(k){ return field(k,ta("st_"+k,s[k],"",2)); }).join("")+
+    field("Prompt block (appended to every prompt)",ta("st_promptBlock",s.promptBlock,"",3))+
+    '<label>Active lock</label><input type="checkbox" class="wauto" id="st_locked" '+(s.isLocked?"checked":"")+'>'+
+    '<div class="toolbar"><button class="btn primary" onclick="saveStyle(\''+(id||"")+'\')">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>',true);
+}
+function saveStyle(id){
+  var p=P(); var s=id? byId(p.artStyles,id) : {id:uid()};
+  s.name=val("st_name")||"Untitled style";
+  ["style","rendering","palette","lighting","cameraLanguage","atmosphere","promptBlock"].forEach(function(k){ s[k]=val("st_"+k); });
+  s.isLocked=$("st_locked").checked;
+  if(s.isLocked) p.artStyles.forEach(function(x){ if(x.id!==s.id) x.isLocked=false; });
+  if(!id) p.artStyles.push(s);
+  save(); closeModal(); renderShell();
+}
+function activateStyle(id){ var p=P(); p.artStyles.forEach(function(x){ x.isLocked=(x.id===id); }); save(); renderShell(); }
+function deleteStyle(id){ var p=P(); if(!confirm("Delete this style?")) return; p.artStyles=p.artStyles.filter(function(x){return x.id!==id;}); save(); renderShell(); }
+
+/* ================= SCENES ================= */
+function renderScenes(){
+  var el=$("page-scenes"); var p=P();
+  if(!p){ el.innerHTML='<h2>Scenes</h2><p class="lede">Create or load a project first.</p>'; return; }
+  var html='<h2>Scenes</h2><p class="lede">The story, act by act. Each scene carries its beats; clip jobs in the queue trace back to these.</p>';
+  html+='<div class="toolbar"><button class="btn primary" onclick="editScene(null)">Add scene</button></div>';
+  var scenes=(p.scenes||[]).slice().sort(function(a,b){ return (a.sceneNumber||0)-(b.sceneNumber||0); });
+  scenes.forEach(function(s){
+    html+='<div class="card" style="margin-bottom:10px"><h4>'+esc(s.sceneNumber!=null? "#"+s.sceneNumber+" — ":"")+esc(s.title)+' <span class="pill">'+esc(s.status||"draft")+'</span></h4>'+
+      '<dl class="kv"><dt>Location</dt><dd>'+esc(s.location||"—")+'</dd>'+
+      (s.objective? '<dt>Objective</dt><dd>'+esc(s.objective)+'</dd>':'')+
+      (s.characters? '<dt>Characters</dt><dd>'+esc(Array.isArray(s.characters)? s.characters.join(", ") : s.characters)+'</dd>':'')+'</dl>'+
+      (s.actions? '<details><summary>Story beats / actions</summary><p class="small" style="white-space:pre-wrap">'+esc(s.actions)+'</p></details>':'')+
+      (s.dialogue? '<details><summary>Dialogue</summary><p class="small" style="white-space:pre-wrap">'+esc(s.dialogue)+'</p></details>':'')+
+      '<div class="toolbar"><button class="btn small" onclick="editScene(\''+s.id+'\')">Edit</button>'+
+      '<button class="btn small danger" onclick="deleteScene(\''+s.id+'\')">Delete</button></div></div>';
+  });
+  if(!scenes.length) html+='<p class="mut">No scenes yet.</p>';
+  el.innerHTML=html;
+}
+function editScene(id){
+  var p=P(); var s=id? byId(p.scenes,id) : {id:uid(),sceneNumber:(p.scenes.length+1),title:"",location:"",status:"draft",objective:"",actions:"",dialogue:"",characters:""};
+  openModal('<h3>'+(id?"Edit scene":"Add scene")+'</h3>'+
+    field("Scene number",inp("sc_num",s.sceneNumber))+field("Title",inp("sc_title",s.title))+
+    field("Location",inp("sc_loc",s.location))+field("Status",inp("sc_status",s.status))+
+    field("Objective / summary",ta("sc_obj",s.objective,"",2))+
+    field("Story beats / actions",ta("sc_actions",s.actions,"",5))+
+    field("Dialogue",ta("sc_dlg",s.dialogue,"",3))+
+    field("Characters (comma separated)",inp("sc_chars",Array.isArray(s.characters)? s.characters.join(", ") : (s.characters||"")))+
+    '<div class="toolbar"><button class="btn primary" onclick="saveScene(\''+(id||"")+'\')">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>',true);
+}
+function saveScene(id){
+  var p=P(); var s=id? byId(p.scenes,id) : {id:uid(),createdAt:nowISO()};
+  s.sceneNumber=num("sc_num",p.scenes.length+1); s.title=val("sc_title")||"Untitled scene"; s.location=val("sc_loc");
+  s.status=val("sc_status")||"draft"; s.objective=val("sc_obj"); s.actions=val("sc_actions"); s.dialogue=val("sc_dlg");
+  s.characters=val("sc_chars")? val("sc_chars").split(",").map(function(x){return x.trim();}).filter(Boolean) : [];
+  s.updatedAt=nowISO(); if(!id) p.scenes.push(s);
+  save(); closeModal(); renderShell();
+}
+function deleteScene(id){ var p=P(); if(!confirm("Delete this scene?")) return; p.scenes=p.scenes.filter(function(x){return x.id!==id;}); save(); renderShell(); }
+</script>
+<script>
+/* ================= COMBAT CHOREOGRAPHER ================= */
+function seqBeats(p,seqId){ return (p.combatBeats||[]).filter(function(b){return String(b.sequenceId)===String(seqId);})
+  .sort(function(a,b){ return (a.beatNumber||0)-(b.beatNumber||0); }); }
+function combatantsOf(beat){ var names={}; [beat.startState,beat.endState].forEach(function(st){ if(st) Object.keys(st).forEach(function(n){ names[n]=1; }); }); return Object.keys(names).sort(); }
+function blankState(){ return {position:"",x:0,y:0,facing:"",facingDeg:0,weapon:"",weaponHand:"",health:"Uninjured",injuries:"",balance:"",status:""}; }
+function gridOf(seq){ return { w:(seq&&seq.gridW)||12, h:(seq&&seq.gridH)||8 }; }
+function parseGridFromText(seq){
+  var t=((seq.battlefield&&seq.battlefield.terrain)||"")+" "+(seq.premise||"");
+  var m=t.match(/(\d+(?:\.\d+)?)\s*m?\s*(?:x|by|×)\s*(\d+(?:\.\d+)?)\s*m/i);
+  if(m){ seq.gridW=parseFloat(m[1]); seq.gridH=parseFloat(m[2]); }
+}
+function renderCombat(){
+  var el=$("page-combat"); var p=P();
+  if(!p){ el.innerHTML='<h2>Combat Choreographer</h2><p class="lede">Create or load a project first.</p>'; return; }
+  if(!UI.seqId && p.combatSequences.length) UI.seqId=p.combatSequences[0].id;
+  var seq=byId(p.combatSequences,UI.seqId);
+  var html='<h2>Combat Choreographer</h2><p class="lede">Fights are staged before they are generated. Every beat carries exact grid states; the validator must pass before a sequence can be approved and storyboarded. Fight rule: wide shots are guard only — every attack is a single-subject close shot.</p>';
+  html+='<div class="toolbar"><button class="btn primary" onclick="editSequence(null)">New sequence</button></div>';
+  html+='<div class="row" style="margin-bottom:12px">'+p.combatSequences.map(function(s){
+    return '<button class="btn small'+(seq&&s.id===seq.id?" primary":"")+'" onclick="UI.seqId=\''+s.id+'\';UI.beatId=null;renderShell()">'+esc(s.title)+'</button>'; }).join("")+'</div>';
+  if(!seq){ html+='<p class="mut">No combat sequences yet.</p>'; el.innerHTML=html; return; }
+  var beats=seqBeats(p,seq.id);
+  var v=validateSequence(p,seq);
+  html+='<div class="grid c2"><div class="card"><h4>'+esc(seq.title)+' <span class="pill '+(seq.status==="approved"?"ok":seq.status==="validated"?"info":"")+'">'+esc(seq.status||"draft")+'</span></h4>'+
+    '<dl class="kv"><dt>Location</dt><dd>'+esc(seq.location||"—")+'</dd><dt>Grid</dt><dd>'+gridOf(seq).w+'m × '+gridOf(seq).h+'m, origin at centre, facing 0=N(+y) 90=E 180=S 270=W</dd><dt>Beats</dt><dd>'+beats.length+'</dd></dl>'+
+    '<h4>Premise — part 1: spatial layout</h4><p class="small" style="white-space:pre-wrap">'+esc(seq.premiseLayout||seq.premise||"")+'</p>'+
+    (seq.premisePositioning? '<h4>Premise — part 2: positioning &amp; beats</h4><p class="small" style="white-space:pre-wrap">'+esc(seq.premisePositioning)+'</p>':'')+
+    (seq.premiseStyling? '<h4>Premise — part 3: styling notes</h4><p class="small" style="white-space:pre-wrap">'+esc(seq.premiseStyling)+'</p>':'')+
+    ((seq.battlefield&&seq.battlefield.obstacles)? '<h4>Obstacles</h4><p class="small">'+seq.battlefield.obstacles.map(esc).join(" · ")+'</p>':'')+
+    '<div class="toolbar"><button class="btn small" onclick="editSequence(\''+seq.id+'\')">Edit sequence</button>'+
+    '<button class="btn small danger" onclick="deleteSequence(\''+seq.id+'\')">Delete</button></div>'+
+    '<h4>Validator</h4><div class="row"><button class="btn small primary" onclick="runValidation()">Run validation</button>'+
+    '<button class="btn small good" '+(v.criticals.length?'disabled':'')+' onclick="approveSequence()">Approve sequence</button></div>'+
+    '<p class="small">'+v.criticals.length+' critical · '+v.warnings.length+' warning(s)</p>'+
+    (v.criticals.length? '<ul class="checks">'+v.criticals.map(function(c){return '<li><span class="pill bad">critical</span> '+esc(c)+'</li>';}).join("")+'</ul>':'')+
+    (v.warnings.length? '<ul class="checks">'+v.warnings.map(function(c){return '<li><span class="pill warn">warning</span> '+esc(c)+'</li>';}).join("")+'</ul>':'')+
+    (!v.criticals.length&&!v.warnings.length? '<p class="small"><span class="pill ok">clean</span> State chains hold across all beats.</p>':'')+
+    '</div>';
+  /* map + beats column */
+  var selBeat=byId(beats,UI.beatId)||beats[0];
+  html+='<div><div class="card"><h4>Battlefield map '+(selBeat? '— beat '+selBeat.beatNumber+' start states':'')+'</h4>'+
+    '<div class="mapwrap">'+(selBeat? svgMap(seq,selBeat.startState) : '<p class="mut small">No beats yet.</p>')+'</div>'+
+    '<p class="small dim">Tokens: start state of the selected beat. Arrow = facing. Dashed ring = weapon reach (2m).</p></div>'+
+    '<div class="card" style="margin-top:12px"><h4>Beats</h4>'+
+    '<div class="toolbar"><button class="btn small primary" onclick="editBeat(null)">Add beat</button></div>'+
+    beats.map(function(b){
+      return '<details '+(selBeat&&b.id===selBeat.id?"open":"")+'><summary>Beat '+b.beatNumber+' — '+esc(b.title||"")+' <span class="pill">'+(b.durationSec||10)+'s</span></summary>'+
+      '<p class="small"><b>Attack:</b> '+esc(b.attack||"")+'<br><b>Response:</b> '+esc(b.response||"")+'<br><b>Contact:</b> '+esc(b.contact||"")+
+      '<br><b>Consequence:</b> '+esc(b.consequence||"")+'<br><b>Recovery:</b> '+esc(b.recovery||"")+'</p>'+
+      stateTable(b)+
+      '<div class="toolbar"><button class="btn small" onclick="UI.beatId=\''+b.id+'\';renderShell()">Show on map</button>'+
+      '<button class="btn small" onclick="editBeat(\''+b.id+'\')">Edit beat</button>'+
+      '<button class="btn small danger" onclick="deleteBeat(\''+b.id+'\')">Delete</button></div></details>';
+    }).join("")+'</div></div></div>';
+  el.innerHTML=html;
+}
+function stateTable(b){
+  var names=combatantsOf(b); if(!names.length) return '<p class="small mut">No combatant states.</p>';
+  var rows='<table><tr><th>Combatant</th><th>Start</th><th>End</th></tr>';
+  names.forEach(function(n){
+    function fmt(st){ if(!st) return "—"; return esc(st.position||"")+'<br><span class="dim">x='+st.x+', y='+st.y+', facing '+st.facingDeg+'° · '+esc(st.weapon||"")+' ('+esc(st.weaponHand||"")+') · '+esc(st.health||"")+' · '+esc(st.balance||"")+'</span>'; }
+    rows+='<tr><td><b>'+esc(n)+'</b></td><td>'+fmt(b.startState&&b.startState[n])+'</td><td>'+fmt(b.endState&&b.endState[n])+'</td></tr>';
+  });
+  return rows+'</table>';
+}
+function svgMap(seq,stateMap,gridOverride){
+  var g=gridOverride||gridOf(seq); var W=560,H=Math.round(560*g.h/g.w); var cell=W/g.w;
+  var cx=W/2, cy=H/2;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Battlefield map">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#101623"/>';
+  for(var gx=0;gx<=g.w;gx++){ var x=gx*cell; s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="'+(gx===g.w/2?"#3d4a63":"#232c3f")+'" stroke-width="1"/>'; }
+  for(var gy=0;gy<=g.h;gy++){ var y=gy*cell; s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="'+(gy===g.h/2?"#3d4a63":"#232c3f")+'" stroke-width="1"/>'; }
+  s+='<text x="'+(cx+5)+'" y="14" fill="#6b7688" font-size="11">N (+y)</text>';
+  s+='<text x="'+(W-34)+'" y="'+(cy-6)+'" fill="#6b7688" font-size="11">E</text>';
+  s+='<text x="'+(cx+5)+'" y="'+(H-6)+'" fill="#6b7688" font-size="11">S</text>';
+  var colors=["#d8a24a","#5aa9e6","#e4572e","#7fb069","#b48ce0","#e06c9f","#4cc9c0","#f0dc9e"];
+  var names=Object.keys(stateMap||{});
+  names.forEach(function(n,i){
+    var st=stateMap[n]; if(!st||st.x==null) return;
+    var px=cx+st.x*cell, py=cy-st.y*cell; var col=colors[i%colors.length];
+    var rad=(parseFloat(st.facingDeg)||0)*Math.PI/180;
+    var ax=px+Math.sin(rad)*22, ay=py-Math.cos(rad)*22;
+    s+='<circle cx="'+px+'" cy="'+py+'" r="'+(2*cell)+'" fill="none" stroke="'+col+'" stroke-dasharray="4 4" opacity="0.35"/>';
+    s+='<line x1="'+px+'" y1="'+py+'" x2="'+ax+'" y2="'+ay+'" stroke="'+col+'" stroke-width="2.5"/>';
+    s+='<circle cx="'+px+'" cy="'+py+'" r="11" fill="'+col+'"/>';
+    s+='<text x="'+px+'" y="'+(py+4)+'" text-anchor="middle" fill="#0b0e13" font-size="11" font-weight="700">'+esc(n.slice(0,1))+'</text>';
+    s+='<text x="'+px+'" y="'+(py+26)+'" text-anchor="middle" fill="#e8ecf3" font-size="10.5">'+esc(n)+'</text>';
+    s+='<text x="'+px+'" y="'+(py+38)+'" text-anchor="middle" fill="#9aa6b8" font-size="9.5">('+st.x+','+st.y+') '+st.facingDeg+'°</text>';
+  });
+  return s+'</svg>';
+}
+/* ---------- validator ---------- */
+function validateSequence(p,seq){
+  var beats=seqBeats(p,seq.id); var crit=[], warn=[];
+  if(!beats.length){ crit.push("Sequence has no beats."); return {criticals:crit,warnings:warn}; }
+  var allNames={}; beats.forEach(function(b){ combatantsOf(b).forEach(function(n){ allNames[n]=1; }); });
+  beats.forEach(function(b,bi){
+    var names=combatantsOf(b);
+    Object.keys(allNames).forEach(function(n){ if(names.indexOf(n)<0) crit.push("Beat "+b.beatNumber+": combatant \""+n+"\" is missing — every combatant must carry through every beat."); });
+    names.forEach(function(n){
+      var ss=(b.startState||{})[n], es=(b.endState||{})[n];
+      if(!ss||!es){ crit.push("Beat "+b.beatNumber+": \""+n+"\" lacks a start or end state."); return; }
+      if(String(ss.weapon)!==String(es.weapon)) crit.push("Beat "+b.beatNumber+": \""+n+"\" weapon changes mid-beat (\""+ss.weapon+"\" -> \""+es.weapon+"\") — keep the weapon field identical and put losses in status.");
+      if(String(ss.position)!==String(es.position)){
+        var hay=((ss.position||"")+" "+(es.position||"")+" "+(b.attack||"")+" "+(b.response||"")).toLowerCase();
+        if(!MOVE_WORDS.some(function(w){ return hay.indexOf(w)>=0; }))
+          warn.push("Beat "+b.beatNumber+": \""+n+"\" position text changes with no recognised movement word (charges, steps, moves, advances, rushes, retreats, circles, leaps).");
+      }
+      if(bi>0){
+        var prev=beats[bi-1]; var pe=(prev.endState||{})[n];
+        if(pe){ CHAIN_FIELDS.forEach(function(f){
+          if(String(pe[f])!==String(ss[f])) crit.push("Beat "+b.beatNumber+": \""+n+"\" start "+f+" (\""+ss[f]+"\") does not equal beat "+prev.beatNumber+" end "+f+" (\""+pe[f]+"\") — state chains must be verbatim.");
+        }); }
+      }
+    });
+    if((b.durationSec||10)>10) crit.push("Beat "+b.beatNumber+": duration "+b.durationSec+"s exceeds the 10s clip limit.");
+  });
+  return {criticals:crit,warnings:warn};
+}
+function runValidation(){
+  var p=P(); var seq=byId(p.combatSequences,UI.seqId); var v=validateSequence(p,seq);
+  if(!v.criticals.length && seq.status!=="approved"){ seq.status="validated"; seq.validationPass=true; }
+  seq.validation={pass:!v.criticals.length, errors:v.criticals, warnings:v.warnings, checkedAt:nowISO()};
+  save(); renderShell();
+  showNotice(v.criticals.length? "Validator: "+v.criticals.length+" critical problem(s) — fix before approval." : "Validator passed — no criticals. Sequence marked validated.", !!v.criticals.length);
+}
+function approveSequence(){
+  var p=P(); var seq=byId(p.combatSequences,UI.seqId); var v=validateSequence(p,seq);
+  if(v.criticals.length){ alert("Cannot approve: "+v.criticals.length+" critical problem(s)."); return; }
+  seq.status="approved"; save(); renderShell(); showNotice("Sequence approved. It can now be storyboarded.");
+}
+function editSequence(id){
+  var p=P(); var s=id? byId(p.combatSequences,id) : {id:uid(),title:"",location:"",status:"draft",gridW:12,gridH:8,premiseLayout:"",premisePositioning:"",premiseStyling:"",premise:"",battlefield:{terrain:"",obstacles:[]}};
+  if(id&&!s.gridW) parseGridFromText(s);
+  openModal('<h3>'+(id?"Edit sequence":"New sequence")+'</h3>'+field("Title",inp("sq_title",s.title))+field("Location",inp("sq_loc",s.location))+
+    '<div class="grid c2">'+field("Grid width (m)",inp("sq_gw",(s.gridW||12)))+field("Grid height (m)",inp("sq_gh",(s.gridH||8)))+'</div>'+
+    field("Premise part 1 — SPATIAL LAYOUT (environment, grid, terrain, exits)",ta("sq_layout",s.premiseLayout||s.premise||"","",5))+
+    field("Premise part 2 — POSITIONING & CHOREOGRAPHY (who stands where, beats in sequence)",ta("sq_pos",s.premisePositioning||"","",4))+
+    field("Premise part 3 — STYLING NOTES (grimdark / oil-painting standard)",ta("sq_style",s.premiseStyling||"","",3))+
+    field("Obstacles (one per line)",ta("sq_obs",((s.battlefield||{}).obstacles||[]).join("\n"),"",3))+
+    '<div class="toolbar"><button class="btn primary" onclick="saveSequence(\''+(id||"")+'\')">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>',true);
+}
+function saveSequence(id){
+  var p=P(); var s=id? byId(p.combatSequences,id) : {id:uid(),projectId:p.srcId||p.id,status:"draft",createdAt:nowISO()};
+  s.title=val("sq_title")||"Untitled sequence"; s.location=val("sq_loc");
+  s.gridW=num("sq_gw",12); s.gridH=num("sq_gh",8);
+  s.premiseLayout=val("sq_layout"); s.premisePositioning=val("sq_pos"); s.premiseStyling=val("sq_style");
+  s.premise=[s.premiseLayout,s.premisePositioning,s.premiseStyling].filter(Boolean).join("\n");
+  s.battlefield=s.battlefield||{}; s.battlefield.terrain="Grid "+s.gridW+"m x "+s.gridH+"m, origin (0,0) centre, metres, facing 0=north(+y), 90=east, 180=south, 270=west";
+  s.battlefield.obstacles=val("sq_obs")? val("sq_obs").split("\n").map(function(x){return x.trim();}).filter(Boolean):[];
+  s.updatedAt=nowISO(); if(!id) p.combatSequences.push(s);
+  if(s.status==="approved"||s.status==="validated") s.status="draft";
+  UI.seqId=s.id; save(); closeModal(); renderShell();
+}
+function deleteSequence(id){ var p=P(); if(!confirm("Delete this sequence and its beats?")) return;
+  p.combatSequences=p.combatSequences.filter(function(x){return x.id!==id;});
+  p.combatBeats=p.combatBeats.filter(function(b){return String(b.sequenceId)!==String(id);});
+  UI.seqId=p.combatSequences.length?p.combatSequences[0].id:null; save(); renderShell(); }
+/* ---------- beat editor ---------- */
+var BEAT_EDIT=null; // working copy while modal open
+function editBeat(id){
+  var p=P(); var seq=byId(p.combatSequences,UI.seqId); var beats=seqBeats(p,seq.id);
+  var b;
+  if(id){ b=JSON.parse(JSON.stringify(byId(beats,id))); }
+  else{
+    b={ id:uid(), sequenceId:seq.id, projectId:p.srcId||p.id, beatNumber:beats.length+1, title:"", durationSec:10,
+        attackerName:"", targetName:"", attack:"", response:"", contact:"", consequence:"", recovery:"", startState:{}, endState:{}, status:"draft" };
+    var prev=beats[beats.length-1];
+    if(prev){ b.startState=JSON.parse(JSON.stringify(prev.endState||{})); b.endState=JSON.parse(JSON.stringify(prev.endState||{})); }
+  }
+  BEAT_EDIT=b; drawBeatForm();
+}
+function drawBeatForm(){
+  var b=BEAT_EDIT; var names=combatantsOf(b);
+  var html='<h3>Beat '+b.beatNumber+' — edit</h3>'+
+    field("Title",inp("bt_title",b.title))+
+    '<div class="grid c3">'+field("Beat number",inp("bt_num",b.beatNumber))+field("Duration (s, max 10)",inp("bt_dur",b.durationSec||10))+
+    field("Attacker",inp("bt_atk",b.attackerName))+'</div>'+
+    field("Target",inp("bt_tgt",b.targetName))+
+    field("Attack (ATTACK)",ta("bt_attack",b.attack,"",2))+field("Response (RESPONSE)",ta("bt_response",b.response,"",2))+
+    field("Contact (CONTACT)",ta("bt_contact",b.contact,"",2))+field("Consequence (CONSEQUENCE)",ta("bt_consequence",b.consequence,"",2))+
+    field("Recovery (RECOVERY)",ta("bt_recovery",b.recovery,"",2))+
+    '<div class="toolbar"><input class="inline" id="bt_newname" placeholder="Combatant name" style="max-width:220px"><button class="btn small" onclick="beatAddCombatant()">Add combatant</button></div>';
+  names.forEach(function(n,ni){
+    html+='<fieldset><legend>'+esc(n)+'</legend><div class="stategrid">'+
+      stateFields("s",ni,b.startState[n],"START state")+stateFields("e",ni,b.endState[n],"END state")+
+      '</div><button class="btn small danger" onclick="beatRemoveCombatant('+ni+')">Remove combatant</button></fieldset>';
+  });
+  html+='<div class="toolbar"><button class="btn primary" onclick="saveBeat()">Save beat</button><button class="btn" onclick="closeModal()">Cancel</button></div>';
+  openModal(html,true);
+  BEAT_EDIT._names=names;
+}
+function stateFields(side,ni,st,label){
+  st=st||blankState();
+  function f(k,lab){ return field(lab,'<input id="bt_'+side+ni+'_'+k+'" value="'+esc(st[k]==null?"":st[k])+'">'); }
+  return '<div><h4>'+label+'</h4>'+f("position","Position text")+ '<div class="grid c3" style="gap:6px">'+
+    f("x","x")+f("y","y")+f("facingDeg","Facing °")+'</div>'+f("facing","Facing (words)")+f("weapon","Weapon")+
+    f("weaponHand","Weapon hand")+f("health","Health")+f("injuries","Injuries")+f("balance","Balance")+f("status","Status")+'</div>';
+}
+function readBeatForm(){
+  var b=BEAT_EDIT; var names=b._names||combatantsOf(b);
+  b.title=val("bt_title"); b.beatNumber=num("bt_num",b.beatNumber); b.durationSec=num("bt_dur",10);
+  b.attackerName=val("bt_atk"); b.targetName=val("bt_tgt");
+  b.attack=val("bt_attack"); b.response=val("bt_response"); b.contact=val("bt_contact");
+  b.consequence=val("bt_consequence"); b.recovery=val("bt_recovery");
+  names.forEach(function(n,ni){
+    ["s","e"].forEach(function(side){
+      var st={}; STATE_FIELDS.forEach(function(k){ var e=$("bt_"+side+ni+"_"+k); st[k]=e? e.value.trim():""; });
+      st.x=parseFloat(st.x)||0; st.y=parseFloat(st.y)||0; st.facingDeg=parseFloat(st.facingDeg)||0;
+      if(side==="s") b.startState[n]=st; else b.endState[n]=st;
+    });
+  });
+  return b;
+}
+function beatAddCombatant(){ readBeatForm(); var n=val("bt_newname"); if(!n) return;
+  if(!BEAT_EDIT.startState[n]){ BEAT_EDIT.startState[n]=blankState(); BEAT_EDIT.endState[n]=blankState(); } drawBeatForm(); }
+function beatRemoveCombatant(ni){ readBeatForm(); var names=BEAT_EDIT._names; var n=names[ni];
+  delete BEAT_EDIT.startState[n]; delete BEAT_EDIT.endState[n]; drawBeatForm(); }
+function saveBeat(){
+  var p=P(); var b=readBeatForm(); b.updatedAt=nowISO();
+  var ix=p.combatBeats.findIndex(function(x){return String(x.id)===String(b.id);});
+  if(ix>=0) p.combatBeats[ix]=b; else { b.createdAt=nowISO(); p.combatBeats.push(b); }
+  var seq=byId(p.combatSequences,b.sequenceId); if(seq&&(seq.status==="approved"||seq.status==="validated")) seq.status="draft";
+  UI.beatId=b.id; BEAT_EDIT=null; save(); closeModal(); renderShell();
+}
+function deleteBeat(id){ var p=P(); if(!confirm("Delete this beat? Later beats' start states will no longer chain — re-run the validator.")) return;
+  p.combatBeats=p.combatBeats.filter(function(b){return String(b.id)!==String(id);}); UI.beatId=null; save(); renderShell(); }
+
+/* ================= STORYBOARD ================= */
+function positionsText(stateMap){
+  return Object.keys(stateMap||{}).sort().map(function(n){ var st=stateMap[n];
+    return n+": "+(st.position||"")+" [map x="+st.x+", y="+st.y+"], facing "+(st.facing||st.facingDeg+"°")+", "+(st.weapon||"")+" in "+(st.weaponHand||"");
+  }).join("; ");
+}
+function generateStoryboard(seqId){
+  var p=P(); var seq=byId(p.combatSequences,seqId); var beats=seqBeats(p,seq.id);
+  var v=validateSequence(p,seq);
+  if(seq.status!=="approved"&&v.criticals.length){ alert("Sequence must validate clean before storyboarding."); return; }
+  p.shots=p.shots.filter(function(s){ return String(s.combatSequenceId)!==String(seqId); });
+  var n=0;
+  var patterns=[
+    ["Establish — wide guard","wide","Wide, locked-off, headroom — GUARD ONLY: nobody attacks in a wide shot","Locked-off static",0,"startState"],
+    ["Positioning","medium","Medium — fighters take their marks, weapons ready, no attack yet","Locked-off static",0,"startState"],
+    ["Action — single-subject close","close","Close on the attacker ALONE as the attack lands — fight rule: every attack is a single-subject close shot","Locked-off static",0,"startState"],
+    ["Reaction","reaction","Close on the target's response","Locked-off static",0,"endState"],
+    ["Beat end — wide guard","wide","Wide again, guard reset at the beat's end positions — no attack","Locked-off static",0,"endState"]];
+  var durs=[2,2,3,1,2];
+  beats.forEach(function(b){
+    patterns.forEach(function(pat,pi){
+      n++;
+      var stMap=pat[5]==="startState"? b.startState : b.endState;
+      var pos=positionsText(stMap);
+      p.shots.push({ id:uid(), projectId:p.srcId||p.id, sceneId:null, combatSequenceId:seq.id, combatBeatId:b.id,
+        sourceType:"combat", shotNumber:n, title:"Beat "+b.beatNumber+" · "+pat[0]+" — "+(b.title||""),
+        shotType:pat[1], cameraAngle:pat[2], cameraMovement:pat[3],
+        description:"Storyboard of Combat Beat "+b.beatNumber+" ("+(b.title||"")+") — "+pat[0]+". Fight-shot rule: wide shots are guard only (no attacks wide); every attack is a single-subject close shot on the attacker alone. "+(pi===2? (b.attack||"") : pi===3? (b.response||"") : "")+" Positions: "+pos,
+        subject:(pi===2? (b.attackerName||"attacker") : "Combatants in guard"),
+        characterPositions:pos, characterActions: pi===2? (b.attack||"") : "Guard — no attack in this shot.",
+        environment:(seq.location||"")+" — "+((seq.battlefield||{}).terrain||""),
+        durationSec:durs[pi], startState:JSON.parse(JSON.stringify(b.startState||{})), endState:JSON.parse(JSON.stringify(b.endState||{})),
+        generationJobId:null, status:"draft", createdAt:nowISO(), updatedAt:nowISO() });
+    });
+  });
+  save(); renderShell(); showNotice("Storyboard generated: "+n+" shots from "+beats.length+" beats.");
+}
+function renderStoryboard(){
+  var el=$("page-storyboard"); var p=P();
+  if(!p){ el.innerHTML='<h2>Storyboard</h2><p class="lede">Create or load a project first.</p>'; return; }
+  var html='<h2>Storyboard</h2><p class="lede">Approved combat sequences become ordered shots — five per beat, none longer than one 10-second clip, grid positions locked into every shot verbatim. Spawn a generation job from any shot.</p>';
+  (p.combatSequences||[]).forEach(function(seq){
+    var shots=(p.shots||[]).filter(function(s){return String(s.combatSequenceId)===String(seq.id);})
+      .sort(function(a,b){return (a.shotNumber||0)-(b.shotNumber||0);});
+    html+='<div class="card" style="margin-bottom:12px"><h4>'+esc(seq.title)+' <span class="pill '+(seq.status==="approved"?"ok":"warn")+'">'+esc(seq.status||"draft")+'</span> <span class="pill">'+shots.length+' shots</span></h4>'+
+      '<div class="toolbar"><button class="btn small primary" '+(seq.status==="approved"?"":'disabled title="Approve the sequence first"')+' onclick="generateStoryboard(\''+seq.id+'\')">Generate / regenerate shots</button></div>';
+    shots.forEach(function(s){
+      var job=s.generationJobId? byId(p.jobs,s.generationJobId):null;
+      html+='<details><summary>Shot '+s.shotNumber+' — '+esc(s.title)+' <span class="pill info">'+esc(s.shotType||"")+'</span> <span class="pill">'+(s.durationSec||10)+'s</span>'+(job?' <span class="pill gold">job: '+esc(job.title)+'</span>':'')+'</summary>'+
+        '<p class="small"><b>Camera:</b> '+esc(s.cameraAngle||"")+' · '+esc(s.cameraMovement||"")+'<br><b>Description:</b> '+esc(s.description||"")+
+        '<br><b>Positions (locked):</b> '+esc(s.characterPositions||"")+'</p>'+
+        '<div class="toolbar"><button class="btn small" onclick="spawnJobFromShot(\''+s.id+'\')">'+(job?"Spawn another job":"Spawn generation job")+'</button>'+
+        '<button class="btn small danger" onclick="deleteShot(\''+s.id+'\')">Delete shot</button></div></details>';
+    });
+    html+='</div>';
+  });
+  var orphans=(p.shots||[]).filter(function(s){return !s.combatSequenceId;});
+  if(orphans.length) html+='<div class="card"><h4>Other shots</h4><p class="small">'+orphans.length+' shot(s) not tied to a combat sequence.</p></div>';
+  if(!p.combatSequences.length) html+='<p class="mut">No combat sequences yet — build one in the Combat Choreographer.</p>';
+  el.innerHTML=html;
+}
+function deleteShot(id){ var p=P(); p.shots=p.shots.filter(function(s){return String(s.id)!==String(id);}); save(); renderShell(); }
+function spawnJobFromShot(shotId){
+  var p=P(); var s=byId(p.shots,shotId); if(!s) return;
+  var names=Object.keys(s.startState||{});
+  var chars=p.characters.filter(function(c){ return names.some(function(n){ return c.name===n; }); });
+  var job=blankJob(p);
+  job.title=s.title; job.shotId=s.id; job.charIds=chars.map(function(c){return c.id;});
+  job.promptText=buildPrompt(p,job,s);
+  job.stillPromptText="STILL FIRST — generate the opening still for: "+s.title+". "+(s.description||"");
+  p.jobs.unshift(job); s.generationJobId=job.id;
+  UI.tab="queue"; UI.jobId=job.id; save(); renderShell();
+  showNotice("Job created from shot "+s.shotNumber+" — it starts at the still gate.");
+}
+</script>
+<script>
+/* ================= GENERATION QUEUE ================= */
+function blankJob(p){
+  return { id:uid(), projectId:p.srcId||p.id, providerSlug:"muse-video", title:"", uiStatus:"needs_still",
+    promptText:"", stillPromptText:"", clipSpec:{durationSec:10,width:1280,height:720,fps:24,aspectRatio:"16:9",startsWithStill:true,stillRequired:true,animationSource:"approved_opening_still"},
+    context:{workflow:"still_first"}, qc:{checkpoints:[1,5,9]}, qcRating:null, attempt:1, parentJobId:null,
+    locked:false, stillName:"", clipName:"", stillStatus:"none", qcScores:null, qcFindings:"",
+    charIds:[], shotId:null, createdAt:nowISO(), updatedAt:nowISO() };
+}
+function buildPrompt(p,job,shot){
+  shot=shot|| (job.shotId? byId(p.shots,job.shotId):null);
+  var parts=[];
+  parts.push("START FROM THE APPROVED OPENING STILL IMAGE as frame 1 — animate from that exact frame; keep its composition, positions, and every locked attribute, and do not redesign the opening frame.");
+  if(shot){ parts.push(shot.description||""); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
+  (job.charIds||[]).forEach(function(cid){ var ch=byId(p.characters,cid); if(ch){ var sn=lockSnippet(ch); if(sn) parts.push(ch.name+" — HARD LOCKS:\n"+sn); } });
+  var st=activeStyle(p); if(st&&st.promptBlock) parts.push(st.promptBlock);
+  parts.push("10 seconds, 1280x720, 24fps, 16:9. No text, no captions, no titles.");
+  return parts.filter(Boolean).join("\n");
+}
+function statusPill(st){
+  var cls={needs_still:"warn",still_pending:"warn",still_approved:"info",generating:"info",qc_pending:"warn",approved:"ok",needs_rerun:"bad"}[st]||"";
+  return '<span class="pill '+cls+'">'+esc(st)+'</span>';
+}
+function renderQueue(){
+  var el=$("page-queue"); var p=P();
+  if(!p){ el.innerHTML='<h2>Generation Queue</h2><p class="lede">Create or load a project first.</p>'; return; }
+  var counts={}; p.jobs.forEach(function(j){ counts[j.uiStatus]=(counts[j.uiStatus]||0)+1; });
+  var html='<h2>Generation Queue</h2><p class="lede">Still-first, always: a job cannot animate until its opening still is approved against the locks. QC rates the finished clip 1–5 — keep at 3 or better, re-run 4–5.</p>';
+  html+='<div class="row" style="margin-bottom:8px">'+JOB_FLOW.map(function(s){ return '<span class="pill">'+s+': '+(counts[s]||0)+'</span>'; }).join("")+'</div>';
+  html+='<div class="toolbar"><button class="btn primary" onclick="editJob(null)">New job</button>'+
+    '<input type="search" id="jobSearch" placeholder="Search jobs…" value="'+esc(UI.jobSearch)+'" oninput="UI.jobSearch=this.value;UI.jobPage=0;renderQueueSoft()">'+
+    '<select class="inline" onchange="UI.jobFilter=this.value;UI.jobPage=0;renderQueueSoft()"><option value="all">All statuses</option>'+
+    JOB_FLOW.map(function(s){ return '<option value="'+s+'" '+(UI.jobFilter===s?"selected":"")+'>'+s+'</option>'; }).join("")+'</select></div>';
+  var list=p.jobs.filter(function(j){
+    if(UI.jobFilter!=="all"&&j.uiStatus!==UI.jobFilter) return false;
+    if(UI.jobSearch && (j.title||"").toLowerCase().indexOf(UI.jobSearch.toLowerCase())<0) return false;
+    return true;
+  });
+  var PAGE=25, pages=Math.max(1,Math.ceil(list.length/PAGE));
+  if(UI.jobPage>=pages) UI.jobPage=pages-1; if(UI.jobPage<0) UI.jobPage=0;
+  var slice=list.slice(UI.jobPage*PAGE, UI.jobPage*PAGE+PAGE);
+  html+='<p class="small mut">'+list.length+' job(s) match · page '+(UI.jobPage+1)+' of '+pages+'</p>';
+  html+='<div id="jobList">';
+  slice.forEach(function(j){
+    var clip=(j.context&&j.context.clip)? j.context.clip+" · ":"";
+    html+='<details '+(UI.jobId===j.id?"open":"")+'><summary>'+esc(clip)+esc(j.title||"Untitled job")+' '+statusPill(j.uiStatus)+
+      (j.qcScores?' <span class="pill '+(j.qcScores.overall<=3?"ok":"bad")+'">QC '+j.qcScores.overall+'/5</span>':'')+
+      (j.locked?' <span class="pill gold">locked</span>':'')+'</summary>'+jobDetail(p,j)+'</details>';
+  });
+  html+='</div><div class="pager"><button class="btn small" '+(UI.jobPage===0?"disabled":"")+' onclick="UI.jobPage--;renderShell()">Prev</button>'+
+    '<button class="btn small" '+(UI.jobPage>=pages-1?"disabled":"")+' onclick="UI.jobPage++;renderShell()">Next</button>'+
+    '<span class="small mut">Showing '+slice.length+' of '+list.length+'</span></div>';
+  el.innerHTML=html;
+}
+function renderQueueSoft(){ renderQueue(); var s=$("jobSearch"); if(s){ s.focus(); try{ s.setSelectionRange(s.value.length,s.value.length); }catch(e){} } }
+function jobDetail(p,j){
+  var chars=(j.charIds||[]).map(function(cid){ var c=byId(p.characters,cid); return c?c.name:null; }).filter(Boolean);
+  var shot=j.shotId? byId(p.shots,j.shotId):null;
+  var h='<div class="small" style="margin-top:8px">';
+  h+='<dl class="kv"><dt>Status</dt><dd>'+j.uiStatus+(j.locked?' (locked — unlock to change)':'')+'</dd>'+
+    '<dt>Attempt</dt><dd>'+(j.attempt||1)+(j.parentJobId?' · re-run of an earlier job':'')+'</dd>'+
+    (shot? '<dt>Shot</dt><dd>'+esc(shot.title)+'</dd>':'')+
+    (chars.length? '<dt>Characters</dt><dd>'+chars.map(esc).join(", ")+'</dd>':'')+
+    '<dt>Still</dt><dd>'+(j.stillName? esc(j.stillName):'none attached')+'</dd>'+
+    '<dt>Clip</dt><dd>'+(j.clipName? esc(j.clipName):'none attached')+'</dd></dl>';
+  if(UI.stillPreview[j.id]) h+='<img class="stillprev" src="'+UI.stillPreview[j.id]+'" alt="Attached still preview">';
+  h+='<h4>Animation prompt</h4><pre class="snippet">'+esc(j.promptText||"")+'</pre>';
+  if(j.stillPromptText) h+='<details><summary>Still prompt</summary><pre class="snippet">'+esc(j.stillPromptText)+'</pre></details>';
+  /* --- still gate --- */
+  h+='<fieldset><legend>Gate 1 — the still</legend>';
+  if(j.uiStatus==="needs_still"||j.uiStatus==="still_pending"){
+    h+='<p class="small">Generate the opening still outside this file (your image tool), attach it here, check it against the locks, then approve or reject. Only the file name is stored.</p>'+
+      '<div class="toolbar"><label class="btn small" style="text-transform:none;letter-spacing:0">Attach still image<input type="file" accept="image/*" style="display:none" onchange="attachStill(\''+j.id+'\',this)"></label>'+
+      (j.stillName? '<button class="btn small good" '+(j.locked?"disabled":"")+' onclick="stillApprove(\''+j.id+'\')">Approve still</button>'+
+      '<button class="btn small danger" '+(j.locked?"disabled":"")+' onclick="stillReject(\''+j.id+'\')">Reject still</button>':'')+'</div>';
+  } else h+='<p class="small"><span class="pill ok">still approved</span> '+(j.stillName? esc(j.stillName):'')+'</p>';
+  h+='</fieldset>';
+  /* --- generation --- */
+  h+='<fieldset><legend>Gate 2 — animate</legend>';
+  if(j.uiStatus==="still_approved"){
+    h+='<p class="small">Still approved. Animate it with your video tool using the prompt above, then attach the clip.</p>'+
+      '<div class="toolbar"><button class="btn small primary" '+(j.locked?"disabled":"")+' onclick="jobSet(\''+j.id+'\',\'generating\')">Mark generating</button></div>';
+  } else if(j.uiStatus==="generating"){
+    h+='<div class="toolbar"><label class="btn small" style="text-transform:none;letter-spacing:0">Attach clip video<input type="file" accept="video/*" style="display:none" onchange="attachClip(\''+j.id+'\',this)"></label>'+
+      (j.clipName? '<button class="btn small primary" '+(j.locked?"disabled":"")+' onclick="jobSet(\''+j.id+'\',\'qc_pending\')">Send to QC</button>':'')+'</div>';
+  } else if(j.uiStatus==="needs_still"||j.uiStatus==="still_pending"){
+    h+='<p class="small mut">Locked until the still is approved — the still-first gate.</p>';
+  } else h+='<p class="small mut">Animation stage complete.</p>';
+  h+='</fieldset>';
+  /* --- QC --- */
+  h+='<fieldset><legend>Gate 3 — QC (frame-check 1s / 5s / 9s)</legend>';
+  if(j.uiStatus==="qc_pending"||j.qcScores){
+    h+='<div class="grid c2">'+QC_CATS.map(function(c){
+      var cur=j.qcScores? (j.qcScores[c[0]]||3):3;
+      return field(c[1]+' (flaw 1–5)','<select id="qc_'+j.id+'_'+c[0]+'">'+[1,2,3,4,5].map(function(n){ return '<option value="'+n+'" '+(cur===n?"selected":"")+'>'+n+'</option>'; }).join("")+'</select>');
+    }).join("")+'</div>'+
+    field("Findings",ta("qc_"+j.id+"_findings",j.qcFindings||"","frame notes at 1s / 5s / 9s",2))+
+    '<div class="toolbar"><button class="btn small primary" '+(j.locked?"disabled":"")+' onclick="saveQC(\''+j.id+'\')">Save QC verdict</button>'+
+    (j.qcScores? '<span class="pill '+(j.qcScores.overall<=3?"ok":"bad")+'">overall '+j.qcScores.overall+'/5 — '+(j.qcScores.overall<=3?"KEEP":"RE-RUN")+'</span>':'')+'</div>';
+  } else h+='<p class="small mut">Clip must reach QC before it can be rated.</p>';
+  h+='</fieldset>';
+  h+='<div class="toolbar"><button class="btn small" onclick="editJob(\''+j.id+'\')">Edit job</button>'+
+    '<button class="btn small" onclick="rebuildPrompt(\''+j.id+'\')">Rebuild prompt from locks</button>'+
+    (j.uiStatus==="needs_rerun"? '<button class="btn small primary" onclick="rerunJob(\''+j.id+'\')">Re-run (new attempt)</button>':'')+
+    (j.uiStatus==="approved"? '<button class="btn small" onclick="toggleLock(\''+j.id+'\')">'+(j.locked?"Unlock":"Lock")+' clip</button>'+
+      '<button class="btn small good" onclick="addToTimeline(\''+j.id+'\')">Add to timeline</button>':'')+
+    '<button class="btn small danger" onclick="deleteJob(\''+j.id+'\')">Delete</button></div>';
+  return h+'</div>';
+}
+function attachStill(id,input){
+  var f=input.files[0]; if(!f) return; var p=P(); var j=byId(p.jobs,id);
+  j.stillName=f.name; j.stillStatus="pending"; if(j.uiStatus==="needs_still") j.uiStatus="still_pending";
+  UI.stillPreview[id]=URL.createObjectURL(f); j.updatedAt=nowISO(); save(); renderShell();
+}
+function attachClip(id,input){
+  var f=input.files[0]; if(!f) return; var p=P(); var j=byId(p.jobs,id);
+  j.clipName=f.name; UI.clipName[id]=f.name; j.updatedAt=nowISO(); save(); renderShell();
+}
+function stillApprove(id){ var p=P(); var j=byId(p.jobs,id); j.stillStatus="approved"; j.uiStatus="still_approved"; j.updatedAt=nowISO(); save(); renderShell(); }
+function stillReject(id){ var p=P(); var j=byId(p.jobs,id); j.stillStatus="rejected"; j.uiStatus="needs_still"; j.stillName=""; delete UI.stillPreview[id]; j.updatedAt=nowISO(); save(); renderShell(); }
+function jobSet(id,st){ var p=P(); var j=byId(p.jobs,id); if(j.locked){ alert("Job is locked."); return; } j.uiStatus=st; j.updatedAt=nowISO(); save(); renderShell(); }
+function saveQC(id){
+  var p=P(); var j=byId(p.jobs,id); var scores={}; var worst=1;
+  QC_CATS.forEach(function(c){ var v=parseInt(val("qc_"+id+"_"+c[0]),10)||3; scores[c[0]]=v; if(v>worst) worst=v; });
+  scores.overall=worst; j.qcScores=scores; j.qcRating=worst; j.qcFindings=val("qc_"+id+"_findings");
+  j.uiStatus = worst<=3 ? "approved" : "needs_rerun";
+  p.evaluations.push({ id:uid(), projectId:p.srcId||p.id, jobId:j.id, targetType:"clip", scores:scores,
+    findings:j.qcFindings, verdict:worst<=3?"keep":"rerun", createdAt:nowISO() });
+  j.updatedAt=nowISO(); save(); renderShell();
+  showNotice("QC saved: overall "+worst+"/5 — "+(worst<=3?"KEEP. Job approved.":"RE-RUN. Job flagged needs_rerun."), worst>3);
+}
+function rerunJob(id){
+  var p=P(); var j=byId(p.jobs,id); var copy=JSON.parse(JSON.stringify(j));
+  copy.id=uid(); copy.attempt=(j.attempt||1)+1; copy.parentJobId=j.id; copy.uiStatus="needs_still";
+  copy.stillStatus="none"; copy.stillName=""; copy.clipName=""; copy.qcScores=null; copy.qcRating=null; copy.locked=false;
+  copy.title=j.title+" (attempt "+copy.attempt+")"; copy.createdAt=nowISO(); copy.updatedAt=nowISO();
+  p.jobs.unshift(copy); UI.jobId=copy.id; save(); renderShell(); showNotice("Re-run job created as attempt "+copy.attempt+" — back at the still gate.");
+}
+function toggleLock(id){ var p=P(); var j=byId(p.jobs,id); j.locked=!j.locked; save(); renderShell(); }
+function rebuildPrompt(id){ var p=P(); var j=byId(p.jobs,id); j.promptText=buildPrompt(p,j); j.updatedAt=nowISO(); save(); renderShell(); }
+function deleteJob(id){ var p=P(); if(!confirm("Delete this job?")) return;
+  p.jobs=p.jobs.filter(function(j){return String(j.id)!==String(id);});
+  p.timeline=p.timeline.filter(function(x){return String(x)!==String(id);}); save(); renderShell(); }
+function editJob(id){
+  var p=P(); var j=id? byId(p.jobs,id) : blankJob(p);
+  var html='<h3>'+(id?"Edit job":"New job")+'</h3>'+field("Title",inp("jb_title",j.title))+
+    field("Clip id (e.g. R042)",inp("jb_clip",(j.context&&j.context.clip)||""))+
+    '<fieldset><legend>Characters in this clip (locks go into the prompt)</legend><div class="row">'+
+    p.characters.map(function(c){ return '<label style="text-transform:none;letter-spacing:0" class="row"><input type="checkbox" class="wauto" id="jb_ch_'+c.id+'" '+(((j.charIds||[]).indexOf(c.id)>=0)?"checked":"")+'> '+esc(c.name)+'</label>'; }).join("")+
+    '</div></fieldset>'+
+    field("Shot (optional link)",'<select id="jb_shot"><option value="">— none —</option>'+p.shots.map(function(s){ return '<option value="'+s.id+'" '+(String(j.shotId)===String(s.id)?"selected":"")+'>'+esc(s.title)+'</option>'; }).join("")+'</select>')+
+    field("Animation prompt",ta("jb_prompt",j.promptText,"",6))+
+    field("Still prompt",ta("jb_stillprompt",j.stillPromptText,"",3))+
+    '<div class="toolbar"><button class="btn primary" onclick="saveJob(\''+(id||"")+'\')">Save job</button>'+
+    '<button class="btn" onclick="closeModal()">Cancel</button>'+
+    (id?'':'<span class="small mut">Tip: leave the prompt blank and it is built from the shot + locks + style.</span>')+'</div>';
+  openModal(html,true);
+}
+function saveJob(id){
+  var p=P(); var j=id? byId(p.jobs,id) : blankJob(p);
+  j.title=val("jb_title")||"Untitled job";
+  j.context=j.context||{}; var clip=val("jb_clip"); if(clip) j.context.clip=clip;
+  j.charIds=p.characters.filter(function(c){ return $("jb_ch_"+c.id)&&$("jb_ch_"+c.id).checked; }).map(function(c){return c.id;});
+  j.shotId=val("jb_shot")||null;
+  j.promptText=val("jb_prompt"); j.stillPromptText=val("jb_stillprompt");
+  if(!j.promptText) j.promptText=buildPrompt(p,j);
+  j.updatedAt=nowISO(); if(!id) p.jobs.unshift(j);
+  UI.jobId=j.id; save(); closeModal(); renderShell();
+}
+</script>
+<script>
+/* ================= PRODUCTION STUDIO ================= */
+function addToTimeline(id){ var p=P(); if(p.timeline.indexOf(id)<0){ p.timeline.push(id); save(); } UI.tab="studio"; renderShell(); }
+function timelineJobs(p){ return (p.timeline||[]).map(function(id){ return byId(p.jobs,id); }).filter(Boolean); }
+function exportCheck(p){
+  var tl=timelineJobs(p); var gates=[];
+  function gate(name,pass,note){ gates.push({name:name,pass:!!pass,note:note||""}); }
+  gate("Timeline is not empty", tl.length>0, tl.length+" clip(s) on the timeline");
+  gate("Every timeline clip is approved", tl.length>0&&tl.every(function(j){return j.uiStatus==="approved";}), "");
+  gate("Still-first respected (every clip started from an approved still)", tl.length>0&&tl.every(function(j){return j.stillStatus==="approved"||j.uiStatus==="approved";}), "the still gate was passed for every clip");
+  gate("Every timeline clip QC-rated 3 or better", tl.length>0&&tl.every(function(j){return j.qcScores&&j.qcScores.overall<=3;}), "");
+  /* blocking continuity across consecutive linked shots */
+  var linked=tl.map(function(j){ return j.shotId? byId(p.shots,j.shotId):null; }).filter(Boolean);
+  var blockOK=true, blockNote=linked.length<2? "fewer than 2 shot-linked clips — nothing to chain" : "";
+  for(var i=1;i<linked.length;i++){
+    var prevEnd=linked[i-1].endState||{}, curStart=linked[i].startState||{};
+    Object.keys(curStart).forEach(function(n){
+      var a=prevEnd[n], b=curStart[n]; if(a&&b){ CHAIN_FIELDS.forEach(function(f){ if(String(a[f])!==String(b[f])){ blockOK=false; blockNote="break: "+n+" "+f+" changes between shots "+(linked[i-1].shotNumber)+" and "+(linked[i].shotNumber); } }); }
+    });
+  }
+  gate("Blocking continuity (shot end states chain into next start states)", blockOK, blockNote);
+  var seqsOK=(p.combatSequences||[]).every(function(s){ return s.status==="approved"||validateSequence(p,s).criticals.length===0; });
+  gate("All combat sequences validate clean / are approved", seqsOK, (p.combatSequences||[]).length+" sequence(s)");
+  var st=activeStyle(p);
+  gate("Art Style Lock is set and locked", !!(st&&st.isLocked), st? st.name : "no style");
+  var noChars=tl.every(function(j){ return !(j.charIds&&j.charIds.length); });
+  var dnaOK=noChars || tl.every(function(j){ return (j.charIds||[]).every(function(cid){ var c=byId(p.characters,cid); return c && Object.keys(c.locks||{}).some(function(k){return c.locks[k].locked;}); }); });
+  gate("Character DNA locks present for every character used", dnaOK, "");
+  gate("House spec: every clip 10.0s", tl.length>0&&tl.every(function(j){ return !j.clipSpec||(j.clipSpec.durationSec||10)===10; }), "1280x720 · 24fps · 10.0s");
+  var critTotal=(p.combatSequences||[]).reduce(function(acc,s){ return acc+validateSequence(p,s).criticals.length; },0);
+  gate("No unresolved validator criticals anywhere", critTotal===0, critTotal+" critical(s)");
+  return gates;
+}
+function buildManifest(p){
+  var tl=timelineJobs(p); var t=0;
+  var lines=[];
+  lines.push("ASSEMBLY MANIFEST — "+p.title);
+  lines.push("House spec: video h264 1280x720, 24fps, 16:9 · clips exactly 10.0s each · audio AAC mono 24000 Hz");
+  lines.push("Generated: "+nowISO()+" · clips: "+tl.length+" · total runtime: "+fmtDur(tl.length*10)+" ("+(tl.length*10)+"s)");
+  lines.push("");
+  tl.forEach(function(j,i){
+    var shot=j.shotId? byId(p.shots,j.shotId):null;
+    lines.push(String(i+1).padStart(3,"0")+"  ["+fmtDur(t)+"–"+fmtDur(t+10)+"]  "+(j.context&&j.context.clip? j.context.clip+" — ":"")+j.title+
+      "  | QC "+(j.qcScores? j.qcScores.overall+"/5":"—")+" | still: "+(j.stillName||"approved")+" | clip file: "+(j.clipName||"(attach before assembly)"));
+    if(shot&&shot.characterPositions) lines.push("      blocking: "+shot.characterPositions);
+    t+=10;
+  });
+  lines.push("");
+  lines.push("Audio plan: narration/dialogue cut at measured silence centres — never halfway through a word. Body audio is rebuilt from standalone clip files, never taken from a copy-concatenated mp4.");
+  return lines.join("\n");
+}
+function renderStudio(){
+  var el=$("page-studio"); var p=P();
+  if(!p){ el.innerHTML='<h2>Production Studio</h2><p class="lede">Create or load a project first.</p>'; return; }
+  var tl=timelineJobs(p);
+  var approved=p.jobs.filter(function(j){ return j.uiStatus==="approved" && p.timeline.indexOf(j.id)<0; });
+  var html='<h2>Production Studio</h2><p class="lede">The final timeline — approved clips only, in episode order. Step the blocking clip by clip, run the 10-gate export check, and take the assembly manifest.</p>';
+  html+='<div class="card"><h4>Final timeline · '+tl.length+' clips · runtime '+fmtDur(tl.length*10)+'</h4>';
+  if(approved.length) html+='<div class="toolbar"><span class="small mut">Approved, not yet placed:</span>'+approved.slice(0,12).map(function(j){
+    return '<button class="btn small" onclick="addToTimeline(\''+j.id+'\')">+ '+esc((j.context&&j.context.clip)||j.title)+'</button>'; }).join("")+'</div>';
+  tl.forEach(function(j,i){
+    html+='<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span class="pill">'+(i+1)+'</span>'+
+      '<span style="flex:1 1 200px">'+esc(j.title)+' <span class="dim small">'+fmtDur(i*10)+'–'+fmtDur(i*10+10)+'</span></span>'+statusPill(j.uiStatus)+
+      '<button class="btn small" '+(i===0?"disabled":"")+' onclick="moveTl('+i+',-1)">Up</button>'+
+      '<button class="btn small" '+(i===tl.length-1?"disabled":"")+' onclick="moveTl('+i+',1)">Down</button>'+
+      '<button class="btn small" onclick="UI.studioIdx='+i+';renderShell()">Blocking</button>'+
+      '<button class="btn small danger" onclick="removeTl('+i+')">Remove</button></div>';
+  });
+  if(!tl.length) html+='<p class="mut small">No clips placed yet. Approve clips in the Generation Queue, then add them here.</p>';
+  html+='</div>';
+  /* blocking stepper */
+  if(UI.studioIdx>=tl.length) UI.studioIdx=Math.max(0,tl.length-1);
+  var cur=tl[UI.studioIdx];
+  html+='<div class="card" style="margin-top:12px"><h4>Visual blocking — the episode, staged</h4>';
+  if(cur){
+    var shot=cur.shotId? byId(p.shots,cur.shotId):null;
+    var seq=shot? byId(p.combatSequences,shot.combatSequenceId):null;
+    html+='<div class="row"><button class="btn small" '+(UI.studioIdx===0?"disabled":"")+' onclick="UI.studioIdx--;renderShell()">Prev clip</button>'+
+      '<span class="pill gold">Clip '+(UI.studioIdx+1)+' of '+tl.length+'</span>'+
+      '<button class="btn small" '+(UI.studioIdx>=tl.length-1?"disabled":"")+' onclick="UI.studioIdx++;renderShell()">Next clip</button>'+
+      '<button class="btn small" onclick="UI.studioEnd=!UI.studioEnd;renderShell()">Show: '+(UI.studioEnd?"END":"START")+' states</button></div>'+
+      '<p class="small"><b>'+esc(cur.title)+'</b>'+(shot? ' — shot: '+esc(shot.title):' — no linked shot (positions unavailable)')+'</p>';
+    if(shot){
+      var stateMap=UI.studioEnd? shot.endState : shot.startState;
+      html+='<div class="mapwrap">'+svgMap(seq||{gridW:12,gridH:8},stateMap)+'</div>'+stateTable({startState:shot.startState,endState:shot.endState});
+    }
+  } else html+='<p class="mut small">Place clips on the timeline to step their blocking.</p>';
+  html+='</div>';
+  /* export check */
+  var gates=exportCheck(p); var passed=gates.filter(function(g){return g.pass;}).length;
+  html+='<div class="card" style="margin-top:12px"><h4>Export check — '+passed+'/10 gates pass</h4><ul class="checks">'+
+    gates.map(function(g,i){ return '<li><span class="pill '+(g.pass?"ok":"bad")+'">Gate '+(i+1)+' '+(g.pass?"PASS":"FAIL")+'</span> '+esc(g.name)+(g.note?' <span class="dim small">— '+esc(g.note)+'</span>':'')+'</li>'; }).join("")+'</ul>'+
+    (passed<10? '<div class="notice">Export is BLOCKED until all 10 gates pass — a blocked export is recorded as blocked, never faked.</div>':'<p><span class="pill ok">EXPORT READY</span></p>')+'</div>';
+  /* manifest */
+  html+='<div class="card" style="margin-top:12px"><h4>Assembly manifest</h4><pre class="snippet" id="manifestText">'+esc(buildManifest(p))+'</pre>'+
+    '<div class="toolbar"><button class="btn small" onclick="copyManifest()">Copy manifest</button>'+
+    '<button class="btn small" onclick="recordExport()">Record export check</button></div>'+
+    (p.productionExports.length? '<p class="small mut">Recorded exports: '+p.productionExports.map(function(e){ return esc(e.createdAt||"")+" ("+(e.passed)+"/10 gates)"; }).join(" · ")+'</p>':'')+'</div>';
+  el.innerHTML=html;
+}
+function moveTl(i,d){ var p=P(); var t=p.timeline; var j=t[i]; t.splice(i,1); t.splice(i+d,0,j); save(); renderShell(); }
+function removeTl(i){ var p=P(); p.timeline.splice(i,1); if(UI.studioIdx>=p.timeline.length) UI.studioIdx=Math.max(0,p.timeline.length-1); save(); renderShell(); }
+function copyManifest(){ var t=$("manifestText"); var txt=t? t.textContent:"";
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ showNotice("Manifest copied."); });
+  else { var r=document.createRange(); r.selectNode(t); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); showNotice("Manifest copied."); } }
+function recordExport(){ var p=P(); var gates=exportCheck(p); var passed=gates.filter(function(g){return g.pass;}).length;
+  p.productionExports.push({ id:uid(), projectId:p.srcId||p.id, passed:passed, gates:gates, blocked:passed<10, createdAt:nowISO() });
+  save(); renderShell(); showNotice(passed===10? "Export check recorded: READY (10/10)." : "Export check recorded as BLOCKED ("+passed+"/10 gates).", passed<10); }
+
+/* ================= INIT ================= */
+load();
+renderShell();
+</script>
+</body>
+</html>
