@@ -111,7 +111,7 @@ input.inline{width:auto}
   <nav class="tabs" id="tabs"></nav>
 </header>
 <main id="main"></main>
-<footer>Cinematic AI Director — standalone build, patched 2026-12-07 (rounds 1–5 + Phase 7 dependency stale-marking). Data lives in this browser (IndexedDB). Export a bundle to back up or move a project.</footer>
+<footer>Cinematic AI Director — standalone build, patched 2026-12-07 (rounds 1–5 + Phase 7 items 1–4). Data lives in this browser (IndexedDB). Export a bundle to back up or move a project.</footer>
 
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <input type="file" id="fileBundle" accept=".json,application/json" style="display:none">
@@ -134,6 +134,16 @@ var STATE_FIELDS= ["position","x","y","facing","facingDeg","weapon","weaponHand"
 var CHAIN_FIELDS= ["position","facingDeg","weapon","weaponHand","health","balance"];
 var MOVE_WORDS  = ["charges","steps","moves","advances","rushes","retreats","circles","leaps","charge","step","move","advance","rush","retreat","circle","leap","lunges","lunge","dives","dive","falls","fall","turns","turn","walks","walk","runs","run","splashes forward","surges","surge"];
 var QC_CATS     = [["characterConsistency","Character consistency"],["artConsistency","Art / style consistency"],["motionQuality","Motion quality"],["cinematography","Cinematography"]];
+var QC_DEFECTS  = [["eyepatch","Wrong eyepatch side"],["weapon_count","Wrong weapon count (extra or missing weapon)"],["weapon_form","Wrong weapon form (e.g. axe reads single-bladed)"],["height_lock","Height-lock break"],["text_in_frame","Text / captions burned into the frame"]];
+var DEFECT_FIX  = { eyepatch:"DEFECT FIX — eyepatch: LARGE SOLID BLACK LEATHER EYEPATCH completely covering his LEFT eye, right eye open and visible.",
+  weapon_count:"DEFECT FIX — weapon count: ONE double-headed rune axe only in the whole scene, no second axe anywhere, no extra weapons.",
+  weapon_form:"DEFECT FIX — weapon form: the axe is DOUBLE-HEADED, two crescent blades, one up and one down, both clearly visible.",
+  height_lock:"DEFECT FIX — height lock: Felix's full standing figure is TWICE as tall as Gotrek's whole figure; Gotrek's mohawk crest aligns with Felix's WAIST and never rises above his chest.",
+  text_in_frame:"DEFECT FIX — no text: absolutely no text, no captions, no titles, no lettering anywhere in the frame." };
+function defectLabel(k){ var d=QC_DEFECTS.find(function(x){return x[0]===k;}); return d? d[1] : k; }
+function baseTitle(t){ return (t||"").replace(/(\s\(attempt \d+\))+$/,""); }
+function jobFamily(p,j){ var base=baseTitle(j.title);
+  return p.jobs.filter(function(x){ if(j.shotId&&x.shotId) return String(x.shotId)===String(j.shotId); return baseTitle(x.title)===base; }); }
 var JOB_FLOW    = ["needs_still","still_pending","still_approved","generating","qc_pending","approved","needs_rerun"];
 var DB = null;
 var UI = { tab:"projects", charId:null, seqId:null, beatId:null, jobId:null,
@@ -244,10 +254,11 @@ function renderShell(){
 }
 function go(tab){ UI.tab=tab; renderShell(); window.scrollTo(0,0); }
 function openModal(html,wide){ $("modalBox").className="box"+(wide?" wide":""); $("modalBox").innerHTML=html; $("modal").classList.add("on"); }
-function closeModal(){ $("modal").classList.remove("on"); $("modalBox").innerHTML=""; }
-var DIALOG_CB=null;
-function confirmDialog(msg,cb){ DIALOG_CB=cb||null; openModal('<h3>Are you sure?</h3><p class="small">'+esc(msg)+'</p><div class="toolbar"><button class="btn primary" onclick="dialogYes()">Yes, do it</button><button class="btn" onclick="closeModal()">Cancel</button></div>'); }
-function dialogYes(){ var cb=DIALOG_CB; DIALOG_CB=null; closeModal(); if(cb) cb(); }
+function closeModal(){ $("modal").classList.remove("on"); $("modalBox").innerHTML=""; DIALOG_CB=null; DIALOG_CANCEL=null; }
+var DIALOG_CB=null, DIALOG_CANCEL=null;
+function confirmDialog(msg,cb,onCancel){ DIALOG_CB=cb||null; DIALOG_CANCEL=onCancel||null; openModal('<h3>Are you sure?</h3><p class="small">'+esc(msg)+'</p><div class="toolbar"><button class="btn primary" onclick="dialogYes()">Yes, do it</button><button class="btn" onclick="dialogCancel()">Cancel</button></div>'); }
+function dialogYes(){ var cb=DIALOG_CB; DIALOG_CB=null; DIALOG_CANCEL=null; closeModal(); if(cb) cb(); }
+function dialogCancel(){ var c=DIALOG_CANCEL; DIALOG_CB=null; DIALOG_CANCEL=null; closeModal(); if(c) c(); }
 function inputDialog(title,label,initial,cb){ DIALOG_CB=cb||null; openModal('<h3>'+esc(title)+'</h3>'+field(label,inp("dlg_input",initial||""))+'<div class="toolbar"><button class="btn primary" onclick="dialogInputSave()">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>'); }
 function dialogInputSave(){ var cb=DIALOG_CB; DIALOG_CB=null; var v=val("dlg_input"); closeModal(); if(cb) cb(v); }
 function modalAlert(msg){ var b=$("modalBox"); var d=document.createElement("div"); d.className="err"; d.textContent=msg; b.insertBefore(d,b.firstChild); }
@@ -757,6 +768,7 @@ function approveSequence(){
 }
 function editSequence(id){
   var p=P(); var s=id? byId(p.combatSequences,id) : {id:uid(),title:"",location:"",status:"draft",gridW:12,gridH:8,premiseLayout:"",premisePositioning:"",premiseStyling:"",premise:"",battlefield:{terrain:"",obstacles:[]}};
+  if(id&&SEQ_FORM_STASH){ var f=SEQ_FORM_STASH; SEQ_FORM_STASH=null; s=Object.assign({}, s, f); s.battlefield={ terrain:(s.battlefield||{}).terrain||"", obstacles:f.obstacles||[] }; }
   if(id&&!s.gridW) parseGridFromText(s);
   openModal('<h3>'+(id?"Edit sequence":"New sequence")+'</h3>'+field("Title",inp("sq_title",s.title))+field("Location",inp("sq_loc",s.location))+
     '<div class="grid c2">'+field("Grid width (m)",inp("sq_gw",(s.gridW||12)))+field("Grid height (m)",inp("sq_gh",(s.gridH||8)))+'</div>'+
@@ -766,16 +778,32 @@ function editSequence(id){
     field("Obstacles (one per line)",ta("sq_obs",((s.battlefield||{}).obstacles||[]).join("\n"),"",3))+
     '<div class="toolbar"><button class="btn primary" onclick="saveSequence(\''+(id||"")+'\')">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>',true);
 }
+var PENDING_SEQ=null, SEQ_FORM_STASH=null;
+function seqGeoChanged(s,f){ return !!s&&(s.gridW!==f.gridW||s.gridH!==f.gridH||(s.premiseLayout||"")!==f.premiseLayout||(s.premisePositioning||"")!==f.premisePositioning||JSON.stringify(((s.battlefield||{}).obstacles)||[])!==JSON.stringify(f.obstacles)); }
 function saveSequence(id){
+  var p=P(); var old=id? byId(p.combatSequences,id):null;
+  var f={ title:val("sq_title")||"Untitled sequence", location:val("sq_loc"), gridW:num("sq_gw",12), gridH:num("sq_gh",8),
+    premiseLayout:val("sq_layout"), premisePositioning:val("sq_pos"), premiseStyling:val("sq_style"),
+    obstacles:val("sq_obs")? val("sq_obs").split("\n").map(function(x){return x.trim();}).filter(Boolean):[] };
+  var affected=(id&&seqGeoChanged(old,f))? affectedBySequence(p,id) : [];
+  if(affected.length){ PENDING_SEQ={id:id,f:f};
+    confirmDialog("This sequence edit changes the battlefield for "+affected.length+" approved timeline clip(s): "+affected.map(function(j){ return j.title; }).join(", ")+". They will be flagged for continuity review. Save the edit?",
+      function(){ var ps=PENDING_SEQ; PENDING_SEQ=null; applySequence(ps.id,ps.f); },
+      function(){ SEQ_FORM_STASH=PENDING_SEQ.f; PENDING_SEQ=null; editSequence(id); });
+    return; }
+  applySequence(id,f);
+}
+function applySequence(id,f){
   var p=P(); var s=id? byId(p.combatSequences,id) : {id:uid(),projectId:p.srcId||p.id,status:"draft",createdAt:nowISO()};
-  s.title=val("sq_title")||"Untitled sequence"; s.location=val("sq_loc");
-  s.gridW=num("sq_gw",12); s.gridH=num("sq_gh",8);
-  s.premiseLayout=val("sq_layout"); s.premisePositioning=val("sq_pos"); s.premiseStyling=val("sq_style");
+  var geo=id? seqGeoChanged(s,f) : false;
+  s.title=f.title; s.location=f.location; s.gridW=f.gridW; s.gridH=f.gridH;
+  s.premiseLayout=f.premiseLayout; s.premisePositioning=f.premisePositioning; s.premiseStyling=f.premiseStyling;
   s.premise=[s.premiseLayout,s.premisePositioning,s.premiseStyling].filter(Boolean).join("\n");
   s.battlefield=s.battlefield||{}; s.battlefield.terrain="Grid "+s.gridW+"m x "+s.gridH+"m, origin (0,0) centre, metres, facing 0=north(+y), 90=east, 180=south, 270=west";
-  s.battlefield.obstacles=val("sq_obs")? val("sq_obs").split("\n").map(function(x){return x.trim();}).filter(Boolean):[];
+  s.battlefield.obstacles=f.obstacles;
   s.updatedAt=nowISO(); if(id) s.version=(s.version||1)+1; else s.version=s.version||1; if(!id) p.combatSequences.push(s);
   if(s.status==="approved"||s.status==="validated") s.status="draft";
+  if(geo) flagContinuity(p,id,"The sequence battlefield changed after this clip was approved.");
   UI.seqId=s.id; save(); closeModal(); renderShell();
 }
 function deleteSequence(id){ var p=P(); confirmDialog("Delete this sequence and its beats?", function(){
@@ -848,15 +876,30 @@ function beatAddCombatant(){ readBeatForm(); var n=val("bt_newname"); if(!n) ret
   if(!BEAT_EDIT.startState[n]){ BEAT_EDIT.startState[n]=blankState(); BEAT_EDIT.endState[n]=blankState(); } drawBeatForm(); }
 function beatRemoveCombatant(ni){ readBeatForm(); var names=BEAT_EDIT._names; var n=names[ni];
   delete BEAT_EDIT.startState[n]; delete BEAT_EDIT.endState[n]; drawBeatForm(); }
+var PENDING_BEAT=null;
+function beatStatesChanged(p,b){ var old=byId(p.combatBeats,b.id); if(!old) return false;
+  return JSON.stringify(old.startState||{})!==JSON.stringify(b.startState||{})||JSON.stringify(old.endState||{})!==JSON.stringify(b.endState||{}); }
 function saveBeat(){
   var p=P(); var b=readBeatForm(); b.updatedAt=nowISO();
+  var affected=beatStatesChanged(p,b)? affectedBySequence(p,b.sequenceId) : [];
+  if(affected.length){ PENDING_BEAT=b;
+    confirmDialog("This beat edit changes blocking for "+affected.length+" approved timeline clip(s): "+affected.map(function(j){ return j.title; }).join(", ")+". They will be flagged for continuity review. Save the edit?",
+      function(){ var pb=PENDING_BEAT; PENDING_BEAT=null; applyBeat(pb); },
+      function(){ BEAT_EDIT=PENDING_BEAT; PENDING_BEAT=null; drawBeatForm(); });
+    return; }
+  applyBeat(b);
+}
+function applyBeat(b){
+  var p=P(); var changed=beatStatesChanged(p,b);
   var ix=p.combatBeats.findIndex(function(x){return String(x.id)===String(b.id);});
   if(ix>=0) p.combatBeats[ix]=b; else { b.createdAt=nowISO(); p.combatBeats.push(b); }
   var seq=byId(p.combatSequences,b.sequenceId); if(seq){ seq.version=(seq.version||1)+1; if(seq.status==="approved"||seq.status==="validated") seq.status="draft"; }
+  if(changed) flagContinuity(p,b.sequenceId,"Beat "+b.beatNumber+" blocking changed after this clip was approved.");
   UI.beatId=b.id; BEAT_EDIT=null; save(); closeModal(); renderShell();
 }
 function deleteBeat(id){ var p=P(); confirmDialog("Delete this beat? Later beats' start states will no longer chain — re-run the validator.", function(){
   var b=byId(p.combatBeats,id); var seq=b? byId(p.combatSequences,b.sequenceId):null; if(seq) seq.version=(seq.version||1)+1;
+  if(b) flagContinuity(p,b.sequenceId,"A beat was deleted from this clip's sequence — the blocking chain changed.");
   p.combatBeats=p.combatBeats.filter(function(b){return String(b.id)!==String(id);}); UI.beatId=null; save(); renderShell(); }); }
 
 /* ================= STORYBOARD ================= */
@@ -864,6 +907,38 @@ function positionsText(stateMap){
   return Object.keys(stateMap||{}).sort().map(function(n){ var st=stateMap[n];
     return n+": "+(st.position||"")+" [map x="+st.x+", y="+st.y+"], facing "+(st.facing||st.facingDeg+"°")+", "+(st.weapon||"")+" in "+(st.weaponHand||"");
   }).join("; ");
+}
+/* ---------- Phase 7 item 4: camera continuity ---------- */
+function camFor(b,stMap,pi,side){
+  function st(n){ var s=stMap&&stMap[n]; return (s&&s.x!=null)? s : null; }
+  var A=st(b.attackerName), T=st(b.targetName);
+  if(!A){ var ks=Object.keys(stMap||{}).filter(function(k){ return stMap[k]&&stMap[k].x!=null; }); if(ks.length) A=stMap[ks[0]]; if(ks.length>1) T=stMap[ks[1]]; }
+  if(!A) return null;
+  var ax=+A.x||0, ay=+A.y||0, tx=T? (+T.x||0):ax, ty=T? (+T.y||0):ay;
+  var cx=(ax+tx)/2, cy=(ay+ty)/2;
+  var vx=tx-ax, vy=ty-ay, len=Math.sqrt(vx*vx+vy*vy)||1;
+  var px=(-vy/len)*side, py=(vx/len)*side;
+  var dist=[4,2.5,1.2,1.2,4][pi], anchor=[[cx,cy],[cx,cy],[ax,ay],[tx,ty],[cx,cy]][pi];
+  var camX=Math.round((anchor[0]+px*dist)*100)/100, camY=Math.round((anchor[1]+py*dist)*100)/100;
+  var subj=[[cx,cy],[cx,cy],[ax,ay],[tx,ty],[cx,cy]][pi];
+  var facing=Math.round(((Math.atan2(subj[0]-camX,subj[1]-camY)*180/Math.PI)+360)%360);
+  var fDeg=(+A.facingDeg)||0, uf=[Math.sin(fDeg*Math.PI/180),Math.cos(fDeg*Math.PI/180)];
+  var rb=(facing+90)*Math.PI/180, ur=[Math.sin(rb),Math.cos(rb)];
+  var dot=uf[0]*ur[0]+uf[1]*ur[1];
+  var diff=Math.abs(((fDeg-facing)%360+540)%360-180);
+  var screenDir= dot>=0.25? "faces screen-right" : dot<=-0.25? "faces screen-left" : (diff<45? "faces away from camera" : diff>135? "faces camera" : "in profile to camera");
+  var compass=Math.abs(px)>Math.abs(py)? (px>0?"east":"west") : (py>0?"north":"south");
+  return { camX:camX, camY:camY, camHeight:(pi===3? "low":"eye"), camFacingDeg:facing, screenDir:screenDir, axisSide:side, camOnAxis:false,
+    axisNote:"Camera holds the established "+compass+" side of the "+(b.attackerName||"attacker")+"–"+(b.targetName||"target")+" axis; "+(b.attackerName||"the attacker")+" "+screenDir+"." };
+}
+function validateCameraContinuity(p,seqId){
+  var shots=(p.shots||[]).filter(function(s){ return String(s.combatSequenceId)===String(seqId); }).sort(function(a,b){ return (a.shotNumber||0)-(b.shotNumber||0); });
+  function moving(s){ return /track|dolly|pan|push|pull|follow|move/i.test(s.cameraMovement||""); }
+  var warns=[];
+  for(var i=1;i<shots.length;i++){ var a=shots[i-1], b=shots[i];
+    if(a.axisSide!=null&&b.axisSide!=null&&a.axisSide!==b.axisSide&&!a.camOnAxis&&!b.camOnAxis&&!moving(a)&&!moving(b))
+      warns.push("Shots "+a.shotNumber+" → "+b.shotNumber+" cross the axis without a neutral or moving shot — screen direction will flip."); }
+  return warns;
 }
 function generateStoryboard(seqId){
   var p=P(); var seq=byId(p.combatSequences,seqId); var beats=seqBeats(p,seq.id);
@@ -878,14 +953,18 @@ function generateStoryboard(seqId){
     ["Reaction","reaction","Close on the target's response","Locked-off static",0,"endState"],
     ["Beat end — wide guard","wide","Wide again, guard reset at the beat's end positions — no attack","Locked-off static",0,"endState"]];
   var durs=[2,2,3,1,2];
+  var camSide=1; /* the first beat establishes the side of the axis; generated boards never cross it */
   beats.forEach(function(b){
     patterns.forEach(function(pat,pi){
       n++;
       var stMap=pat[5]==="startState"? b.startState : b.endState;
       var pos=positionsText(stMap);
+      var cam=camFor(b,stMap,pi,camSide)||{};
       p.shots.push({ id:uid(), projectId:p.srcId||p.id, sceneId:null, combatSequenceId:seq.id, combatBeatId:b.id,
         sourceType:"combat", shotNumber:n, title:"Beat "+b.beatNumber+" · "+pat[0]+" — "+(b.title||""),
         shotType:pat[1], cameraAngle:pat[2], cameraMovement:pat[3],
+        camX:(cam.camX!=null? cam.camX : null), camY:(cam.camY!=null? cam.camY : null), camHeight:cam.camHeight||null, camFacingDeg:(cam.camFacingDeg!=null? cam.camFacingDeg : null),
+        screenDir:cam.screenDir||null, axisSide:(cam.axisSide!=null? cam.axisSide : null), camOnAxis:!!cam.camOnAxis, axisNote:cam.axisNote||null,
         description:pat[0]+" — "+(b.title||"Combat Beat "+b.beatNumber)+". "+(pi===2? (b.attack||"") : pi===3? (b.response||"") : ""),
         subject:(pi===2? (b.attackerName||"attacker") : "Combatants in guard"),
         characterPositions:pos, characterActions: pi===2? (b.attack||"") : "Guard — no attack in this shot.",
@@ -906,10 +985,13 @@ function renderStoryboard(){
       .sort(function(a,b){return (a.shotNumber||0)-(b.shotNumber||0);});
     html+='<div class="card" style="margin-bottom:12px"><h4>'+esc(seq.title)+' <span class="pill '+(seq.status==="approved"?"ok":"warn")+'">'+esc(seq.status||"draft")+'</span> <span class="pill">'+shots.length+' shots</span></h4>'+
       '<div class="toolbar"><button class="btn small primary" '+(seq.status==="approved"?"":'disabled title="Approve the sequence first"')+' onclick="generateStoryboard(\''+seq.id+'\')">Generate / regenerate shots</button></div>';
+    var camWarns=validateCameraContinuity(p,seq.id);
+    if(camWarns.length) html+='<div class="notice">Camera continuity: '+camWarns.map(esc).join(" ")+'</div>';
+    else if(shots.length) html+='<p class="small mut">Camera continuity: axis held across all '+shots.length+' shots.</p>';
     shots.forEach(function(s){
       var job=s.generationJobId? byId(p.jobs,s.generationJobId):null;
       html+='<details><summary>Shot '+s.shotNumber+' — '+esc(s.title)+' <span class="pill info">'+esc(s.shotType||"")+'</span> <span class="pill">'+(s.durationSec||10)+'s</span>'+(job?' <span class="pill gold">job: '+esc(job.title)+'</span>':'')+(isStale(p,s)?' <span class="pill bad">STALE</span>':'')+'</summary>'+
-        '<p class="small"><b>Camera:</b> '+esc(s.cameraAngle||"")+' · '+esc(s.cameraMovement||"")+'<br><b>Description:</b> '+esc(s.description||"")+
+        '<p class="small"><b>Camera:</b> '+esc(s.cameraAngle||"")+' · '+esc(s.cameraMovement||"")+(s.camX!=null? '<br><b>Camera continuity:</b> map ('+s.camX+', '+s.camY+'), '+esc(s.camHeight||"eye")+' height, facing '+s.camFacingDeg+'° · '+esc(s.screenDir||"")+'<br><span class="dim">'+esc(s.axisNote||"")+'</span>' : '')+'<br><b>Description:</b> '+esc(s.description||"")+
         '<br><b>Positions (locked):</b> '+esc(s.characterPositions||"")+'</p>'+
         '<div class="toolbar"><button class="btn small" onclick="spawnJobFromShot(\''+s.id+'\')">'+(job?"Spawn another job":"Spawn generation job")+'</button>'+
         '<button class="btn small danger" onclick="deleteShot(\''+s.id+'\')">Delete shot</button></div></details>';
@@ -949,7 +1031,7 @@ function buildStillPrompt(p,job,shot){
   shot=shot|| (job.shotId? byId(p.shots,job.shotId):null);
   var parts=[];
   parts.push("OPENING STILL — a single frozen frame, the first frame of the shot. Generate this image only; it will be checked against the locks and then animated.");
-  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")); if(shot.characterActions&&(shot.description||"").indexOf(shot.characterActions)<0) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
+  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")+(shot.camX!=null? " [camera at map x="+shot.camX+", y="+shot.camY+", facing "+shot.camFacingDeg+"°]" : "")); if(shot.characterActions&&(shot.description||"").indexOf(shot.characterActions)<0) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
   else if(job.title) parts.push(job.title);
   (job.charIds||[]).forEach(function(cid){ var ch=byId(p.characters,cid); if(ch){ var sn=lockSnippet(ch); if(sn) parts.push(ch.name+" — HARD LOCKS:\n"+sn); } });
   var st=activeStyle(p); if(st&&st.promptBlock) parts.push(st.promptBlock);
@@ -960,7 +1042,7 @@ function buildPrompt(p,job,shot){
   shot=shot|| (job.shotId? byId(p.shots,job.shotId):null);
   var parts=[];
   parts.push("START FROM THE APPROVED OPENING STILL IMAGE as frame 1 — animate from that exact frame; keep its composition, positions, and every locked attribute, and do not redesign the opening frame.");
-  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")); if(shot.characterActions&&(shot.description||"").indexOf(shot.characterActions)<0) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
+  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")+(shot.camX!=null? " [camera at map x="+shot.camX+", y="+shot.camY+", facing "+shot.camFacingDeg+"°]" : "")); if(shot.characterActions&&(shot.description||"").indexOf(shot.characterActions)<0) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
   (job.charIds||[]).forEach(function(cid){ var ch=byId(p.characters,cid); if(ch){ var sn=lockSnippet(ch); if(sn) parts.push(ch.name+" — HARD LOCKS:\n"+sn); } });
   var st=activeStyle(p); if(st&&st.promptBlock) parts.push(st.promptBlock);
   parts.push("10 seconds, 1280x720, 24fps, 16:9. No text, no captions, no titles.");
@@ -995,7 +1077,7 @@ function renderQueue(){
     var clip=(j.context&&j.context.clip)? j.context.clip+" · ":"";
     html+='<details id="jobcard-'+esc(j.id)+'" '+((UI.jobId===j.id||UI.openJobs[j.id])?"open":"")+' ontoggle="jobToggle(\''+j.id+'\',this.open)"><summary>'+esc(clip)+esc(j.title||"Untitled job")+' '+statusPill(j.uiStatus)+
       (j.qcScores?' <span class="pill '+(j.qcScores.overall<=3?"ok":"bad")+'">QC '+j.qcScores.overall+'/5</span>':'')+
-      (j.locked?' <span class="pill gold">locked</span>':'')+(isStale(p,j)?' <span class="pill bad">STALE</span>':'')+'</summary>'+jobDetail(p,j)+'</details>';
+      (j.locked?' <span class="pill gold">locked</span>':'')+(isStale(p,j)?' <span class="pill bad">STALE</span>':'')+(j.continuityReview?' <span class="pill bad">CONTINUITY REVIEW</span>':'')+(j.defectAlert?' <span class="pill bad">DEFECT ×3</span>':'')+'</summary>'+jobDetail(p,j)+'</details>';
   });
   html+='</div><div class="pager"><button class="btn small" '+(UI.jobPage===0?"disabled":"")+' onclick="UI.jobPage--;renderShell()">Prev</button>'+
     '<button class="btn small" '+(UI.jobPage>=pages-1?"disabled":"")+' onclick="UI.jobPage++;renderShell()">Next</button>'+
@@ -1035,6 +1117,7 @@ function jobDetail(p,j){
     (j.clipMeta? '<dt>Measured</dt><dd>'+j.clipMeta.durationSec+'s · '+j.clipMeta.width+'x'+j.clipMeta.height+'</dd>':'')+'</dl>';
   var drift=depsDrift(p,j.deps);
   if(drift.length) h+='<p class="small"><span class="pill bad">STALE</span> '+drift.map(esc).join(" · ")+' <button class="btn small" onclick="revalidateRec(\'job\',\''+j.id+'\')">Revalidate</button></p>';
+  if(j.continuityReview) h+='<p class="small"><span class="pill bad">CONTINUITY REVIEW</span> '+esc(j.continuityReview.reason)+' <button class="btn small" onclick="clearContinuity(\''+j.id+'\')">Mark reviewed</button></p>';
   if(UI.stillPreview[j.id]) h+='<img class="stillprev" src="'+UI.stillPreview[j.id]+'" alt="Attached still preview">';
   h+='<h4>Animation prompt <button class="btn small" onclick="copyEl(\'prompt_'+j.id+'\')">Copy</button></h4><pre class="snippet" id="prompt_'+j.id+'">'+esc(j.promptText||"")+'</pre>';
   if(j.stillPromptText) h+='<details><summary>Still prompt</summary><pre class="snippet" id="stillprompt_'+j.id+'">'+esc(j.stillPromptText)+'</pre><button class="btn small" onclick="copyEl(\'stillprompt_'+j.id+'\')">Copy still prompt</button></details>';
@@ -1067,6 +1150,10 @@ function jobDetail(p,j){
       var cur=j.qcScores? j.qcScores[c[0]] : "";
       return field(c[1]+' (flaw 1–5)','<select id="qc_'+j.id+'_'+c[0]+'"><option value=""'+(cur===""?" selected":"")+'>— rate —</option>'+[1,2,3,4,5].map(function(n){ return '<option value="'+n+'" '+(cur===n?"selected":"")+'>'+n+'</option>'; }).join("")+'</select>');
     }).join("")+'</div>'+
+    '<div class="field"><label>Hard-fail defects — any one forces a re-run, whatever the scores say</label><div>'+
+    QC_DEFECTS.map(function(d){ return '<label style="display:inline-block;margin:2px 10px 2px 0;font-weight:400;text-transform:none;letter-spacing:0"><input type="checkbox" id="qcd_'+j.id+'_'+d[0]+'" '+((j.qcDefects||[]).indexOf(d[0])>=0?"checked":"")+' style="width:auto"> '+esc(d[1])+'</label>'; }).join("")+
+    '</div></div>'+
+    (j.defectAlert? '<p class="small"><span class="pill bad">DEFECT ×3</span> '+esc(j.defectAlert)+'</p>':'')+
     field("Findings",ta("qc_"+j.id+"_findings",j.qcFindings||"","frame notes at 1s / 5s / 9s",2))+
     '<div class="toolbar"><button class="btn small primary" '+(j.locked?"disabled":"")+' onclick="saveQC(\''+j.id+'\')">Save QC verdict</button>'+
     (j.qcScores? '<span class="pill '+(j.qcScores.overall<=3?"ok":"bad")+'">overall '+j.qcScores.overall+'/5 — '+(j.qcScores.overall<=3?"KEEP":"RE-RUN")+'</span>':'')+'</div>';
@@ -1144,18 +1231,29 @@ function saveQC(id){
   var missing=[];
   QC_CATS.forEach(function(c){ var v=parseInt(val("qc_"+id+"_"+c[0]),10); if(!(v>=1&&v<=5)){ missing.push(c[1]); } else { scores[c[0]]=v; if(v>worst) worst=v; } });
   if(missing.length){ showNotice("Rate every QC category first — unrated: "+missing.join(", ")+". An unrated clip cannot be approved.", true); return; }
+  var defects=QC_DEFECTS.filter(function(d){ var el=$("qcd_"+id+"_"+d[0]); return el&&el.checked; }).map(function(d){ return d[0]; });
+  var hardFail=defects.length>0;
   scores.overall=worst; j.qcScores=scores; j.qcRating=worst; j.qcFindings=val("qc_"+id+"_findings");
-  j.uiStatus = worst<=3 ? "approved" : "needs_rerun";
-  p.evaluations.push({ id:uid(), projectId:p.srcId||p.id, jobId:j.id, targetType:"clip", scores:scores,
-    findings:j.qcFindings, verdict:worst<=3?"keep":"rerun", createdAt:nowISO() });
+  j.qcDefects=defects;
+  j.uiStatus = (!hardFail&&worst<=3) ? "approved" : "needs_rerun";
+  /* Three strikes: the same defect across this shot's attempts gets flagged for Brad. */
+  j.defectAlert=null;
+  if(hardFail){ var fam=jobFamily(p,j); defects.forEach(function(k){ var n=0; fam.forEach(function(x){ if((x.qcDefects||[]).indexOf(k)>=0) n++; });
+    if(n>=3) j.defectAlert=defectLabel(k)+" has now failed "+n+" times across this shot's attempts — flagged for Brad before another re-run."; }); }
+  p.evaluations.push({ id:uid(), projectId:p.srcId||p.id, jobId:j.id, targetType:"clip", scores:scores, defects:defects,
+    findings:j.qcFindings, verdict:hardFail? "rerun (hard-fail)" : (worst<=3?"keep":"rerun"), createdAt:nowISO() });
   j.updatedAt=nowISO(); save(); renderShell();
-  showNotice("QC saved: overall "+worst+"/5 — "+(worst<=3?"KEEP. Job approved.":"RE-RUN. Job flagged needs_rerun."), worst>3);
+  showNotice(hardFail? "QC saved: HARD FAIL — "+defects.map(defectLabel).join(", ")+". Re-run forced whatever the scores say ("+worst+"/5). The re-run prompt will carry the defect fix."
+    : "QC saved: overall "+worst+"/5 — "+(worst<=3?"KEEP. Job approved.":"RE-RUN. Job flagged needs_rerun."), hardFail||worst>3);
 }
 function rerunJob(id){
   var p=P(); var j=byId(p.jobs,id); var copy=JSON.parse(JSON.stringify(j));
   copy.id=uid(); copy.attempt=(j.attempt||1)+1; copy.parentJobId=j.id; copy.uiStatus="needs_still";
   copy.stillStatus="none"; copy.stillName=""; copy.clipName=""; copy.qcScores=null; copy.qcRating=null; copy.locked=false; copy.clipMeta=null;
-  copy.title=j.title+" (attempt "+copy.attempt+")"; copy.createdAt=nowISO(); copy.updatedAt=nowISO();
+  copy.title=baseTitle(j.title)+" (attempt "+copy.attempt+")"; copy.createdAt=nowISO(); copy.updatedAt=nowISO();
+  if(j.qcDefects&&j.qcDefects.length){ var fix=j.qcDefects.map(function(k){ return DEFECT_FIX[k]; }).filter(Boolean).join(" ");
+    if(fix){ copy.promptText=(copy.promptText? copy.promptText+" ":"")+fix; if(copy.stillPromptText) copy.stillPromptText=copy.stillPromptText+" "+fix; } }
+  copy.qcDefects=null; copy.defectAlert=null;
   stampJob(p,copy);
   p.jobs.unshift(copy); UI.jobId=copy.id; save(); renderShell(); showNotice("Re-run job created as attempt "+copy.attempt+" — back at the still gate.");
 }
@@ -1197,6 +1295,21 @@ function saveJob(id){
 /* ================= PRODUCTION STUDIO ================= */
 function addToTimeline(id){ var p=P(); if(p.timeline.indexOf(id)<0){ p.timeline.push(id); save(); } UI.tab="studio"; renderShell(); }
 function timelineJobs(p){ return (p.timeline||[]).map(function(id){ return byId(p.jobs,id); }).filter(Boolean); }
+
+/* ---------- Phase 7 item 2: blocking invalidation ---------- */
+function seqShotIds(p,seqId){ var m={}; (p.shots||[]).forEach(function(s){ if(String(s.combatSequenceId)===String(seqId)) m[s.id]=1; }); return m; }
+function affectedBySequence(p,seqId){
+  var m=seqShotIds(p,seqId), out=[];
+  (p.timeline||[]).forEach(function(jid,ix){ var j=byId(p.jobs,jid);
+    if(j&&j.shotId&&m[j.shotId]){ out.push(j); var nx=byId(p.jobs,(p.timeline||[])[ix+1]); if(nx&&out.indexOf(nx)<0) out.push(nx); } });
+  return out;
+}
+function flagContinuity(p,seqId,reason){
+  var m=seqShotIds(p,seqId), tl=p.timeline||[];
+  tl.forEach(function(jid){ var j=byId(p.jobs,jid); if(j&&j.shotId&&m[j.shotId]&&!j.continuityReview) j.continuityReview={ reason:reason, at:nowISO() }; });
+  tl.forEach(function(jid,ix){ var j=byId(p.jobs,jid); if(j&&j.shotId&&m[j.shotId]){ var nx=byId(p.jobs,tl[ix+1]); if(nx&&!nx.continuityReview) nx.continuityReview={ reason:"Successor of a clip whose blocking changed — check the cut into this clip.", at:nowISO() }; } });
+}
+function clearContinuity(id){ var p=P(); var j=byId(p.jobs,id); if(j){ j.continuityReview=null; j.updatedAt=nowISO(); save(); renderShell(); showNotice("Continuity review cleared for "+j.title+"."); } }
 
 /* ================= PHASE 7 — DEPENDENCY STALE-MARKING ================= */
 function currentDeps(p,opts){
@@ -1242,6 +1355,12 @@ function renderIntegrity(){
     staleShots.forEach(function(s){ html+=row("shot",s,depsDrift(p,s.deps)); });
     html+='</div>'; }
   else html+='<div class="card" style="margin-top:12px"><p><span class="pill ok">ALL CURRENT</span> <span class="small">No stale jobs or shots — every record matches the current locks.</span></p></div>';
+  var flagged=p.jobs.filter(function(j){ return j.continuityReview; });
+  if(flagged.length){ html+='<div class="card" style="margin-top:12px"><h4>Continuity review — blocking changed after approval</h4>';
+    flagged.forEach(function(j){ html+='<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span style="flex:1 1 240px"><b>job</b> '+esc(j.title)+'<br><span class="dim small">'+esc(j.continuityReview.reason)+'</span></span><button class="btn small" onclick="clearContinuity(\''+j.id+'\')">Mark reviewed</button></div>'; });
+    html+='</div>'; }
+  var defected=p.jobs.filter(function(j){ return j.defectAlert; });
+  if(defected.length){ html+='<div class="card" style="margin-top:12px"><h4>Repeat defects — flagged for Brad</h4>'+defected.map(function(j){ return '<p class="small"><b>'+esc(j.title)+'</b> — '+esc(j.defectAlert)+'</p>'; }).join("")+'</div>'; }
   el.innerHTML=html;
 }
 function exportCheck(p){
@@ -1282,6 +1401,8 @@ function exportCheck(p){
   gate("No unresolved validator criticals anywhere", critTotal===0, critTotal+" critical(s)");
   var staleTl=tl.filter(function(j){ return isStale(p,j); });
   gate("Phase 7: no stale approved clips (dependency versions match)", staleTl.length===0, staleTl.length? staleTl.length+" stale: "+staleTl.map(function(j){ return (j.context&&j.context.clip)||j.title; }).join(", ") : "all timeline clips match the current DNA / style / sequence versions");
+  var crTl=tl.filter(function(j){ return j.continuityReview; });
+  gate("Phase 7: continuity review clear (no blocking-invalidated clips)", crTl.length===0, crTl.length? crTl.length+" flagged: "+crTl.map(function(j){ return (j.context&&j.context.clip)||j.title; }).join(", ") : "no approved clip is waiting on a blocking continuity review");
   return gates;
 }
 function clipDur(j){ return (j.clipMeta&&j.clipMeta.durationSec)? j.clipMeta.durationSec : ((j.clipSpec&&j.clipSpec.durationSec)||10); }
@@ -1316,7 +1437,7 @@ function renderStudio(){
   if(!p){ el.innerHTML='<h2>Production Studio</h2><p class="lede">Create or load a project first.</p>'; return; }
   var tl=timelineJobs(p);
   var approved=p.jobs.filter(function(j){ return j.uiStatus==="approved" && p.timeline.indexOf(j.id)<0; });
-  var html='<h2>Production Studio</h2><p class="lede">The final timeline — approved clips only, in episode order. Step the blocking clip by clip, run the 11-gate export check, and take the assembly manifest.</p>';
+  var html='<h2>Production Studio</h2><p class="lede">The final timeline — approved clips only, in episode order. Step the blocking clip by clip, run the 12-gate export check, and take the assembly manifest.</p>';
   var offs=[]; var acc=0; tl.forEach(function(j){ offs.push(acc); acc+=clipDur(j); });
   var rt=timelineRuntime(p);
   html+='<div class="card"><h4>Final timeline · '+tl.length+' clips · runtime '+fmtDur(rt.total)+(Math.abs(rt.plan-rt.total)>0.01? ' · planned '+fmtDur(rt.plan)+' after shot trims':'')+'</h4>';
@@ -1343,7 +1464,8 @@ function renderStudio(){
       '<span class="pill gold">Clip '+(UI.studioIdx+1)+' of '+tl.length+'</span>'+
       '<button class="btn small" '+(UI.studioIdx>=tl.length-1?"disabled":"")+' onclick="UI.studioIdx++;renderShell()">Next clip</button>'+
       '<button class="btn small" onclick="UI.studioEnd=!UI.studioEnd;renderShell()">Show: '+(UI.studioEnd?"END":"START")+' states</button></div>'+
-      '<p class="small"><b>'+esc(cur.title)+'</b>'+(shot? ' — shot: '+esc(shot.title):' — no linked shot (positions unavailable)')+'</p>';
+      '<p class="small"><b>'+esc(cur.title)+'</b>'+(shot? ' — shot: '+esc(shot.title):' — no linked shot (positions unavailable)')+'</p>'+
+      (cur.continuityReview? '<p class="small"><span class="pill bad">CONTINUITY REVIEW</span> '+esc(cur.continuityReview.reason)+' <button class="btn small" onclick="clearContinuity(\''+cur.id+'\')">Mark reviewed</button></p>':'');
     if(shot){
       var stateMap=UI.studioEnd? shot.endState : shot.startState;
       html+='<div class="mapwrap">'+svgMap(seq||{gridW:12,gridH:8},stateMap)+'</div>'+stateTable({startState:shot.startState,endState:shot.endState});
