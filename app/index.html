@@ -111,7 +111,7 @@ input.inline{width:auto}
   <nav class="tabs" id="tabs"></nav>
 </header>
 <main id="main"></main>
-<footer>Cinematic AI Director — standalone build, patched 2026-12-07 (export gates, still prompts, QC ratings, geometric validator). Data lives in this browser (localStorage). Export a bundle to back up or move a project.</footer>
+<footer>Cinematic AI Director — standalone build, patched 2026-12-07 (rounds 1–3: export gates, still prompts, QC ratings, geometric validator, measured clips). Data lives in this browser (localStorage). Export a bundle to back up or move a project.</footer>
 
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <input type="file" id="fileBundle" accept=".json,application/json" style="display:none">
@@ -193,7 +193,7 @@ function renderShell(){
 function go(tab){ UI.tab=tab; renderShell(); window.scrollTo(0,0); }
 function openModal(html,wide){ $("modalBox").className="box"+(wide?" wide":""); $("modalBox").innerHTML=html; $("modal").classList.add("on"); }
 function closeModal(){ $("modal").classList.remove("on"); $("modalBox").innerHTML=""; }
-$("modal").addEventListener("click",function(e){ if(e.target===$("modal")) closeModal(); });
+$("modal").addEventListener("click",function(e){ if(e.target===$("modal")&&!$("modalBox").querySelector("input,textarea,select")) closeModal(); }); /* backdrop click never discards a half-filled form */
 function field(label,inner){ return '<div><label>'+esc(label)+'</label>'+inner+'</div>'; }
 function inp(id,val,ph){ return '<input id="'+id+'" value="'+esc(val==null?"":val)+'" placeholder="'+esc(ph||"")+'">'; }
 function ta(id,val,ph,rows){ return '<textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"")+'">'+esc(val==null?"":val)+'</textarea>'; }
@@ -297,7 +297,7 @@ function importBundle(bundle,sourceLabel){
     if(j.qcRating!=null && !j.qcScores){ j.qcScores={overall:j.qcRating}; }
     return j;
   });
-  pr.timeline=(bundle.timelineEntries||[]).map(function(t){ return t.jobId; }).filter(Boolean);
+  pr.timeline=(bundle.timelineEntries||[]).slice().sort(function(a,b){ return (a.order||0)-(b.order||0); }).map(function(t){ return t.jobId; }).filter(Boolean);
   if(!pr.timeline.length) pr.timeline=pr.jobs.filter(function(j){return j.uiStatus==="approved";}).map(function(j){return j.id;});
   DB.projects.push(pr); DB.activeProjectId=pr.id;
   UI.charId=pr.characters.length?pr.characters[0].id:null;
@@ -315,9 +315,7 @@ function exportBundle(){
     jobs:p.jobs.map(function(j){
       var o={}; Object.keys(j).forEach(function(k){ if(["uiStatus","stillName","clipName","qcScores","qcFindings","shotId"].indexOf(k)<0) o[k]=j[k]; });
       o.status = j.uiStatus==="approved"?"approved": j.uiStatus==="qc_pending"?"qc_pending": j.uiStatus==="needs_rerun"?"needs_rerun":"draft";
-      o.stillStatus = (j.stillStatus!=null? j.stillStatus
-                    : j.uiStatus==="still_approved"||j.uiStatus==="generating"||j.uiStatus==="qc_pending"||j.uiStatus==="approved" ? "approved"
-                    : j.uiStatus==="still_pending" ? "pending" : "none"); /* export the real still record — never launder it from the clip status */
+      o.stillStatus = (j.stillStatus!=null? j.stillStatus : "none"); /* export the real still record — a missing record exports as "none", never derived from the clip status */
       o.qcRating = j.qcScores? j.qcScores.overall : (j.qcRating!=null? j.qcRating : null);
       if(j.shotId) o.shotId=j.shotId;
       return o;
@@ -621,7 +619,7 @@ function validateSequence(p,seq){
       for(var i=0;i<names.length;i++) for(var k=i+1;k<names.length;k++){
         var A=sm[names[i]], B=sm[names[k]]; if(!A||!B) continue;
         var dd=Math.hypot((+A.x||0)-(+B.x||0),(+A.y||0)-(+B.y||0));
-        var exOverlap=/mount|rider|grappl|pinned|astraddle/i.test(((A.status||"")+" "+(A.position||"")+" "+(B.status||"")+" "+(B.position||"")))||A.balance==="Mounted"||B.balance==="Mounted"||A.balance==="Prone"||B.balance==="Prone"||A.health==="Down"||B.health==="Down";
+        var exOverlap=/\b(mount|mounted|rider|grapple|grappled|grappling|pinned|astraddle)\b/i.test(((A.status||"")+" "+(A.position||"")+" "+(B.status||"")+" "+(B.position||"")))||A.balance==="Mounted"||B.balance==="Mounted"||A.balance==="Prone"||B.balance==="Prone"||A.health==="Down"||B.health==="Down";
         if(dd<0.3){ if(exOverlap) warn.push("Beat "+b.beatNumber+" ("+which+"): \""+names[i]+"\" and \""+names[k]+"\" share a map position — allowed for mounted/down/grapple staging, but check it is intended."); else crit.push("Beat "+b.beatNumber+" ("+which+"): \""+names[i]+"\" and \""+names[k]+"\" overlap on the map (distance "+dd.toFixed(2)+"m)."); }
       }
     });
@@ -636,9 +634,6 @@ function validateSequence(p,seq){
         var bearing=(Math.atan2((+tE.x||0)-(+aE.x||0),(+tE.y||0)-(+aE.y||0))*180/Math.PI+360)%360;
         var fdiff=Math.abs(((+aE.facingDeg||0)-bearing+540)%360-180);
         if(fdiff>75) warn.push("Beat "+b.beatNumber+": attacker \""+b.attackerName+"\" ends facing "+Math.round(+aE.facingDeg||0)+"° but \""+b.targetName+"\" bears "+Math.round(bearing)+"° — the attack is not aimed at the target.");
-        var bearingS=(Math.atan2((+tS.x||0)-(+aS.x||0),(+tS.y||0)-(+aS.y||0))*180/Math.PI+360)%360;
-        var fdiffS=Math.abs(((+aS.facingDeg||0)-bearingS+540)%360-180);
-        if(fdiffS>75) warn.push("Beat "+b.beatNumber+": attacker \""+b.attackerName+"\" starts facing "+Math.round(+aS.facingDeg||0)+"° but \""+b.targetName+"\" bears "+Math.round(bearingS)+"°.");
       }
     }
     if((b.durationSec||10)>10) crit.push("Beat "+b.beatNumber+": duration "+b.durationSec+"s exceeds the 10s clip limit.");
@@ -848,7 +843,7 @@ function buildStillPrompt(p,job,shot){
   shot=shot|| (job.shotId? byId(p.shots,job.shotId):null);
   var parts=[];
   parts.push("OPENING STILL — a single frozen frame, the first frame of the shot. Generate this image only; it will be checked against the locks and then animated.");
-  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")); if(shot.characterActions) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
+  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")); if(shot.characterActions&&(shot.description||"").indexOf(shot.characterActions)<0) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
   else if(job.title) parts.push(job.title);
   (job.charIds||[]).forEach(function(cid){ var ch=byId(p.characters,cid); if(ch){ var sn=lockSnippet(ch); if(sn) parts.push(ch.name+" — HARD LOCKS:\n"+sn); } });
   var st=activeStyle(p); if(st&&st.promptBlock) parts.push(st.promptBlock);
@@ -859,7 +854,7 @@ function buildPrompt(p,job,shot){
   shot=shot|| (job.shotId? byId(p.shots,job.shotId):null);
   var parts=[];
   parts.push("START FROM THE APPROVED OPENING STILL IMAGE as frame 1 — animate from that exact frame; keep its composition, positions, and every locked attribute, and do not redesign the opening frame.");
-  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")); if(shot.characterActions) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
+  if(shot){ parts.push(shot.description||""); if(shot.cameraAngle) parts.push("Camera: "+shot.cameraAngle+(shot.cameraMovement? " · "+shot.cameraMovement : "")); if(shot.characterActions&&(shot.description||"").indexOf(shot.characterActions)<0) parts.push("Action: "+shot.characterActions); if(shot.characterPositions) parts.push("Positions (locked): "+shot.characterPositions); }
   (job.charIds||[]).forEach(function(cid){ var ch=byId(p.characters,cid); if(ch){ var sn=lockSnippet(ch); if(sn) parts.push(ch.name+" — HARD LOCKS:\n"+sn); } });
   var st=activeStyle(p); if(st&&st.promptBlock) parts.push(st.promptBlock);
   parts.push("10 seconds, 1280x720, 24fps, 16:9. No text, no captions, no titles.");
@@ -966,15 +961,29 @@ function attachStill(id,input){
   j.stillName=f.name; j.stillStatus="pending"; if(j.uiStatus==="needs_still") j.uiStatus="still_pending";
   UI.stillPreview[id]=URL.createObjectURL(f); j.updatedAt=nowISO(); save(); renderShell();
 }
+function readClipMeta(file,cb){
+  try{
+    var url=URL.createObjectURL(file); var v=document.createElement("video"); v.preload="metadata";
+    v.onloadedmetadata=function(){ var m={durationSec:Math.round((v.duration||0)*100)/100, width:v.videoWidth||0, height:v.videoHeight||0}; URL.revokeObjectURL(url); cb(m); };
+    v.onerror=function(){ URL.revokeObjectURL(url); cb(null); };
+    v.src=url;
+  }catch(e){ cb(null); }
+}
 function attachClip(id,input){
   var f=input.files[0]; if(!f) return; var p=P(); var j=byId(p.jobs,id);
   j.clipName=f.name; UI.clipName[id]=f.name; j.updatedAt=nowISO(); save(); renderShell();
-  try{
-    var url=URL.createObjectURL(f); var v=document.createElement("video"); v.preload="metadata";
-    v.onloadedmetadata=function(){ j.clipMeta={durationSec:Math.round((v.duration||0)*100)/100, width:v.videoWidth||0, height:v.videoHeight||0}; URL.revokeObjectURL(url); j.updatedAt=nowISO(); save(); renderShell(); showNotice("Clip measured from the file: "+j.clipMeta.durationSec+"s · "+j.clipMeta.width+"x"+j.clipMeta.height+"."); };
-    v.onerror=function(){ URL.revokeObjectURL(url); };
-    v.src=url;
-  }catch(e){}
+  readClipMeta(f,function(m){ if(m){ j.clipMeta=m; j.updatedAt=nowISO(); save(); renderShell(); showNotice("Clip measured from the file: "+m.durationSec+"s · "+m.width+"x"+m.height+"."); } });
+}
+function measureClips(input){
+  var p=P(); if(!p||!input.files||!input.files.length) return;
+  var files=Array.prototype.slice.call(input.files), done=0, matched=0, missed=[];
+  function step(){ done++; if(done===files.length){ save(); renderShell(); showNotice("Measured "+matched+" clip(s)."+(missed.length? " No job's clip name matched: "+missed.join(", "):""), missed.length>0); } }
+  files.forEach(function(f){
+    var j=p.jobs.find(function(x){ return x.clipName&&x.clipName===f.name; });
+    if(!j){ missed.push(f.name); step(); return; }
+    readClipMeta(f,function(m){ if(m){ j.clipMeta=m; j.updatedAt=nowISO(); matched++; } else missed.push(f.name+" (unreadable)"); step(); });
+  });
+  input.value="";
 }
 function lockGroups(p,j){
   var groups=[];
@@ -1088,11 +1097,12 @@ function exportCheck(p){
   var noChars=tl.every(function(j){ return !(j.charIds&&j.charIds.length); });
   var dnaOK=noChars || tl.every(function(j){ return (j.charIds||[]).every(function(cid){ var c=byId(p.characters,cid); return c && Object.keys(c.locks||{}).some(function(k){return c.locks[k].locked;}); }); });
   gate("Character DNA locks present for every character used", dnaOK, "");
-  var hsBad=[], hsUnmeasured=0;
+  var hsBad=[], hsNamed=0, hsNoFile=0;
   tl.forEach(function(j){ var nm=(j.context&&j.context.clip)||j.title;
     if(j.clipMeta&&j.clipMeta.durationSec){ if(Math.abs(j.clipMeta.durationSec-10)>0.15||j.clipMeta.width!==1280||j.clipMeta.height!==720) hsBad.push(nm); }
-    else { hsUnmeasured++; if(j.clipSpec&&(j.clipSpec.durationSec||10)!==10) hsBad.push(nm); } });
-  gate("House spec: every clip 10.0s at 1280x720", tl.length>0&&hsBad.length===0, (hsBad.length? "off-spec: "+hsBad.join(", ")+" · " : "")+(hsUnmeasured? hsUnmeasured+" clip(s) unmeasured — duration/resolution assumed from spec" : "all clips measured from file")+" · 24fps");
+    else if(j.clipName){ hsNamed++; hsBad.push(nm+" (named but unmeasured — use Measure clips)"); }
+    else { hsNoFile++; if(j.clipSpec&&(j.clipSpec.durationSec||10)!==10) hsBad.push(nm); } });
+  gate("House spec: every clip 10.0s at 1280x720", tl.length>0&&hsBad.length===0, (hsBad.length? "off-spec/unmeasured: "+hsBad.join(", ")+" · " : "")+(hsNoFile? hsNoFile+" clip(s) with no file attached — assumed from spec · " : "")+(!hsBad.length&&!hsNoFile? "all clips measured from file · " : "")+"24fps");
   var critTotal=(p.combatSequences||[]).reduce(function(acc,s){ return acc+validateSequence(p,s).criticals.length; },0);
   gate("No unresolved validator criticals anywhere", critTotal===0, critTotal+" critical(s)");
   return gates;
@@ -1171,7 +1181,10 @@ function renderStudio(){
   /* manifest */
   html+='<div class="card" style="margin-top:12px"><h4>Assembly manifest</h4><pre class="snippet" id="manifestText">'+esc(buildManifest(p))+'</pre>'+
     '<div class="toolbar"><button class="btn small" onclick="copyManifest()">Copy manifest</button>'+
+    '<button class="btn small" onclick="$(\'measureFiles\').click()">Measure clips</button>'+
+    '<input type="file" id="measureFiles" accept="video/*" multiple style="display:none" onchange="measureClips(this)">'+
     '<button class="btn small" onclick="recordExport()">Record export check</button></div>'+
+    '<p class="small mut">Measure clips: pick the clip files (as many as you like) — each is matched to a job by its file name and its real duration and resolution are recorded for the house-spec gate.</p>'+
     (p.productionExports.length? '<p class="small mut">Recorded exports: '+p.productionExports.map(function(e){ return esc(e.createdAt||"")+" ("+(e.passed)+"/10 gates)"; }).join(" · ")+'</p>':'')+'</div>';
   el.innerHTML=html;
 }
