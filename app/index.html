@@ -253,7 +253,10 @@ function renderShell(){
     combat:renderCombat, storyboard:renderStoryboard, queue:renderQueue, studio:renderStudio, integrity:renderIntegrity})[UI.tab]();
 }
 function go(tab){ UI.tab=tab; renderShell(); window.scrollTo(0,0); }
-function openModal(html,wide){ $("modalBox").className="box"+(wide?" wide":""); $("modalBox").innerHTML=html; $("modal").classList.add("on"); }
+var MODAL_DIRTY=false;
+function openModal(html,wide){ MODAL_DIRTY=false; $("modalBox").className="box"+(wide?" wide":""); $("modalBox").innerHTML=html; $("modal").classList.add("on"); }
+document.addEventListener("input",function(e){ if(e.target&&$("modalBox").contains&&$("modalBox").contains(e.target)) MODAL_DIRTY=true; },true);
+document.addEventListener("change",function(e){ if(e.target&&$("modalBox").contains&&$("modalBox").contains(e.target)) MODAL_DIRTY=true; },true);
 function closeModal(){ $("modal").classList.remove("on"); $("modalBox").innerHTML=""; DIALOG_CB=null; DIALOG_CANCEL=null; }
 var DIALOG_CB=null, DIALOG_CANCEL=null;
 function confirmDialog(msg,cb,onCancel){ DIALOG_CB=cb||null; DIALOG_CANCEL=onCancel||null; openModal('<h3>Are you sure?</h3><p class="small">'+esc(msg)+'</p><div class="toolbar"><button class="btn primary" onclick="dialogYes()">Yes, do it</button><button class="btn" onclick="dialogCancel()">Cancel</button></div>'); }
@@ -262,8 +265,8 @@ function dialogCancel(){ var c=DIALOG_CANCEL; DIALOG_CB=null; DIALOG_CANCEL=null
 function inputDialog(title,label,initial,cb){ DIALOG_CB=cb||null; openModal('<h3>'+esc(title)+'</h3>'+field(label,inp("dlg_input",initial||""))+'<div class="toolbar"><button class="btn primary" onclick="dialogInputSave()">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>'); }
 function dialogInputSave(){ var cb=DIALOG_CB; DIALOG_CB=null; var v=val("dlg_input"); closeModal(); if(cb) cb(v); }
 function modalAlert(msg){ var b=$("modalBox"); var d=document.createElement("div"); d.className="err"; d.textContent=msg; b.insertBefore(d,b.firstChild); }
-$("modal").addEventListener("click",function(e){ if(e.target===$("modal")&&!$("modalBox").querySelector("input,textarea,select")) closeModal(); }); /* backdrop click never discards a half-filled form */
-document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&$("modal").classList.contains("on")&&!$("modalBox").querySelector("input,textarea,select")) closeModal(); }); /* Escape follows the same rule */
+$("modal").addEventListener("click",function(e){ if(e.target===$("modal")&&!MODAL_DIRTY) closeModal(); }); /* backdrop click never discards a form the user has actually typed in */
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&$("modal").classList.contains("on")&&!MODAL_DIRTY) closeModal(); }); /* Escape follows the same rule */
 function field(label,inner){ return '<div><label>'+esc(label)+'</label>'+inner+'</div>'; }
 function inp(id,val,ph){ return '<input id="'+id+'" value="'+esc(val==null?"":val)+'" placeholder="'+esc(ph||"")+'">'; }
 function ta(id,val,ph,rows){ return '<textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"")+'">'+esc(val==null?"":val)+'</textarea>'; }
@@ -710,11 +713,13 @@ function validateSequence(p,seq){
   beats.forEach(function(b,bi){
     var names=combatantsOf(b);
     Object.keys(allNames).forEach(function(n){ if(names.indexOf(n)<0) crit.push("Beat "+b.beatNumber+": combatant \""+n+"\" is missing — every combatant must carry through every beat."); });
+    var anyMoved=false;
     names.forEach(function(n){
       var ss=(b.startState||{})[n], es=(b.endState||{})[n];
       if(!ss||!es){ crit.push("Beat "+b.beatNumber+": \""+n+"\" lacks a start or end state."); return; }
       if(String(ss.weapon)!==String(es.weapon)) crit.push("Beat "+b.beatNumber+": \""+n+"\" weapon changes mid-beat (\""+ss.weapon+"\" -> \""+es.weapon+"\") — keep the weapon field identical and put losses in status.");
       var moved=Math.abs((+es.x||0)-(+ss.x||0))>0.01||Math.abs((+es.y||0)-(+ss.y||0))>0.01;
+      if(moved) anyMoved=true;
       if(String(ss.position)!==String(es.position)&&!moved)
         warn.push("Beat "+b.beatNumber+": \""+n+"\" position text changes but the map coordinates do not move — update x/y or fix the text.");
       [[ss,"start"],[es,"end"]].forEach(function(pair){ var st=pair[0];
@@ -728,6 +733,9 @@ function validateSequence(p,seq){
         }); }
       }
     });
+    var actTxt=(" "+(b.attack||"")+" "+(b.response||"")+" ").toLowerCase().replace(/[^a-z ]/g," ");
+    var moveHits=MOVE_WORDS.filter(function(w){ return w.indexOf(" ")>=0? actTxt.indexOf(" "+w+" ")>=0 : actTxt.split(" ").indexOf(w)>=0; });
+    if(moveHits.length&&!anyMoved) warn.push("Beat "+b.beatNumber+": the action text describes movement ("+moveHits.slice(0,2).join(", ")+") but no combatant's coordinates change — move a token on the map or soften the text.");
     ["startState","endState"].forEach(function(which){
       var sm=b[which]||{};
       for(var i=0;i<names.length;i++) for(var k=i+1;k<names.length;k++){
@@ -1060,6 +1068,10 @@ function renderQueue(){
   html+='<div class="row" style="margin-bottom:8px">'+JOB_FLOW.map(function(s){ return '<span class="pill">'+s+': '+(counts[s]||0)+'</span>'; }).join("")+'</div>';
   html+='<div class="toolbar"><button class="btn primary" onclick="editJob(null)">New job</button>'+
     '<button class="btn" onclick="reviewNext()">Review next job</button>'+
+    '<button class="btn" onclick="exportPrompts()">Export pending prompts</button>'+
+    '<label class="btn" style="text-transform:none;letter-spacing:0">Attach batch stills<input type="file" accept="image/*" multiple style="display:none" onchange="attachBatchStills(this)"></label>'+
+    '<button class="btn" onclick="exportPrompts()">Export pending prompts</button>'+
+    '<label class="btn" style="text-transform:none;letter-spacing:0">Attach batch stills<input type="file" accept="image/*" multiple style="display:none" onchange="attachBatchStills(this)"></label>'+
     '<input type="search" id="jobSearch" placeholder="Search jobs…" value="'+esc(UI.jobSearch)+'" oninput="UI.jobSearch=this.value;UI.jobPage=0;renderQueueSoft()">'+
     '<select class="inline" onchange="UI.jobFilter=this.value;UI.jobPage=0;renderQueueSoft()"><option value="all">All statuses</option>'+
     JOB_FLOW.map(function(s){ return '<option value="'+s+'" '+(UI.jobFilter===s?"selected":"")+'>'+s+'</option>'; }).join("")+'</select></div>';
@@ -1167,6 +1179,36 @@ function jobDetail(p,j){
     '<button class="btn small danger" onclick="deleteJob(\''+j.id+'\')">Delete</button></div>';
   return h+'</div>';
 }
+function exportPrompts(){
+  var p=P(); if(!p) return;
+  var still=[], anim=[];
+  p.jobs.forEach(function(j){
+    if(j.uiStatus==="needs_still"||j.uiStatus==="still_pending") still.push(j);
+    else if(j.uiStatus==="still_approved"||j.uiStatus==="generating") anim.push(j);
+  });
+  if(!still.length&&!anim.length){ showNotice("No pending prompts — nothing is waiting on a still or an animation."); return; }
+  var lines=["PENDING PROMPTS — "+p.title+" — exported "+nowISO(),""];
+  function block(kind,j,text){ lines.push("=== "+((j.context&&j.context.clip)? j.context.clip+" — ":"")+j.title+" ["+kind+"] ==="); lines.push(text||""); lines.push(""); }
+  still.forEach(function(j){ block("STILL",j,j.stillPromptText); });
+  anim.forEach(function(j){ block("ANIMATE",j,j.promptText); });
+  downloadText("pending-prompts.txt",lines.join("\n"));
+  showNotice("Exported "+still.length+" still prompt(s) and "+anim.length+" animation prompt(s) to pending-prompts.txt.");
+}
+function attachBatchStills(input){
+  var p=P(); if(!p||!input.files||!input.files.length) return;
+  var matched=0, missed=[];
+  Array.prototype.slice.call(input.files).forEach(function(f){
+    var base=f.name.replace(/\.[^.]+$/,"").toUpperCase();
+    var j=p.jobs.find(function(x){ var c=((x.context&&x.context.clip)||"").toUpperCase(); if(!c) return false;
+      return (x.uiStatus==="needs_still"||x.uiStatus==="still_pending")&&(base===c||base.indexOf(c+"-")===0||base.indexOf(c+"_")===0||base.indexOf(c+" ")===0); });
+    if(!j){ missed.push(f.name); return; }
+    j.stillName=f.name; j.stillStatus="pending"; j.uiStatus="still_pending"; j.updatedAt=nowISO();
+    try{ UI.stillPreview[j.id]=URL.createObjectURL(f); }catch(e){}
+    matched++;
+  });
+  input.value=""; save(); renderShell();
+  showNotice("Attached "+matched+" still(s) by clip ID."+(missed.length? " No waiting job matched: "+missed.join(", "):""), missed.length>0);
+}
 function attachStill(id,input){
   var f=input.files[0]; if(!f) return; var p=P(); var j=byId(p.jobs,id);
   j.stillName=f.name; j.stillStatus="pending"; if(j.uiStatus==="needs_still") j.uiStatus="still_pending";
@@ -1251,8 +1293,9 @@ function rerunJob(id){
   copy.id=uid(); copy.attempt=(j.attempt||1)+1; copy.parentJobId=j.id; copy.uiStatus="needs_still";
   copy.stillStatus="none"; copy.stillName=""; copy.clipName=""; copy.qcScores=null; copy.qcRating=null; copy.locked=false; copy.clipMeta=null;
   copy.title=baseTitle(j.title)+" (attempt "+copy.attempt+")"; copy.createdAt=nowISO(); copy.updatedAt=nowISO();
-  if(j.qcDefects&&j.qcDefects.length){ var fix=j.qcDefects.map(function(k){ return DEFECT_FIX[k]; }).filter(Boolean).join(" ");
-    if(fix){ copy.promptText=(copy.promptText? copy.promptText+" ":"")+fix; if(copy.stillPromptText) copy.stillPromptText=copy.stillPromptText+" "+fix; } }
+  if(j.qcDefects&&j.qcDefects.length){ j.qcDefects.forEach(function(k){ var t=DEFECT_FIX[k]; if(!t) return;
+    if((copy.promptText||"").indexOf(t)<0) copy.promptText=(copy.promptText? copy.promptText+" ":"")+t;
+    if(copy.stillPromptText&&copy.stillPromptText.indexOf(t)<0) copy.stillPromptText=copy.stillPromptText+" "+t; }); }
   copy.qcDefects=null; copy.defectAlert=null;
   stampJob(p,copy);
   p.jobs.unshift(copy); UI.jobId=copy.id; save(); renderShell(); showNotice("Re-run job created as attempt "+copy.attempt+" — back at the still gate.");
@@ -1389,8 +1432,12 @@ function exportCheck(p){
   var st=activeStyle(p);
   gate("Art Style Lock is set and locked", !!(st&&st.isLocked), st? st.name : "no style");
   var noChars=tl.every(function(j){ return !(j.charIds&&j.charIds.length); });
-  var dnaOK=noChars || tl.every(function(j){ return (j.charIds||[]).every(function(cid){ var c=byId(p.characters,cid); return c && Object.keys(c.locks||{}).some(function(k){return c.locks[k].locked;}); }); });
-  gate("Character DNA locks present for every character used", dnaOK, "");
+  var dnaThin=[];
+  var dnaOK=noChars || tl.every(function(j){ return (j.charIds||[]).every(function(cid){ var c=byId(p.characters,cid); if(!c) return false;
+    var nLocks=Object.keys(c.locks||{}).filter(function(k){ return c.locks[k].locked; }).length;
+    if(nLocks===1&&dnaThin.indexOf(c.name)<0) dnaThin.push(c.name);
+    return nLocks>=1; }); });
+  gate("Character DNA locks present for every character used", dnaOK, dnaThin.length? "thin lock sets (only 1 lock engaged): "+dnaThin.join(", ") : "");
   var hsBad=[];
   tl.forEach(function(j){ var nm=(j.context&&j.context.clip)||j.title;
     if(j.clipMeta&&j.clipMeta.durationSec){ if(Math.abs(j.clipMeta.durationSec-10)>0.15||j.clipMeta.width!==1280||j.clipMeta.height!==720) hsBad.push(nm); }
@@ -1407,6 +1454,17 @@ function exportCheck(p){
 }
 function clipDur(j){ return (j.clipMeta&&j.clipMeta.durationSec)? j.clipMeta.durationSec : ((j.clipSpec&&j.clipSpec.durationSec)||10); }
 function timelineRuntime(p){ var tl=timelineJobs(p); var t=0, plan=0; tl.forEach(function(j){ var dur=clipDur(j); var shot=j.shotId? byId(p.shots,j.shotId):null; var trim=(shot&&shot.durationSec&&shot.durationSec<dur)? shot.durationSec:dur; t+=dur; plan+=trim; }); return {total:t, plan:plan, count:tl.length}; }
+function timelineStarts(p){ var m={}, t=0; timelineJobs(p).forEach(function(j){ var dur=clipDur(j); var shot=j.shotId? byId(p.shots,j.shotId):null; var trim=(shot&&shot.durationSec&&shot.durationSec<dur)? shot.durationSec:dur; m[j.id]={start:t, dur:dur, trim:trim}; t+=dur; }); return m; }
+function cueTime(p,starts,c){ if(typeof c.startSec==="number") return c.startSec; var s=c.jobId? starts[c.jobId] : null; return (s? s.start : 0)+(+c.offsetSec||0); }
+function sortedCues(p){ var starts=timelineStarts(p); return (p.audioCues||[]).slice().sort(function(a,b){ return cueTime(p,starts,a)-cueTime(p,starts,b); }); }
+function addCue(){
+  var p=P(); if(!p) return;
+  var text=val("ac_text"); if(!text){ showNotice("Write the cue text first.", true); return; }
+  p.audioCues=p.audioCues||[];
+  p.audioCues.push({ id:uid(), projectId:p.srcId||p.id, jobId:val("ac_job")||null, offsetSec:parseFloat(val("ac_off"))||0, kind:val("ac_kind")||"narration", text:text, createdAt:nowISO() });
+  save(); renderShell(); showNotice("Cue added to the audio plan.");
+}
+function deleteCue(id){ var p=P(); p.audioCues=(p.audioCues||[]).filter(function(c){ return String(c.id)!==String(id); }); save(); renderShell(); }
 function buildManifest(p){
   var tl=timelineJobs(p); var t=0, plan=0;
   var lines=[];
@@ -1430,6 +1488,10 @@ function buildManifest(p){
   lines=lines.concat(body);
   lines.push("");
   lines.push("Audio plan: narration/dialogue cut at measured silence centres — never halfway through a word. Body audio is rebuilt from standalone clip files, never taken from a copy-concatenated mp4.");
+  var cues=sortedCues(p);
+  if(cues.length){ var starts=timelineStarts(p); lines.push(""); lines.push("AUDIO CUES (against the visual cut):");
+    cues.forEach(function(c){ var t0=cueTime(p,starts,c); var j=c.jobId? byId(p.jobs,c.jobId):null;
+      lines.push("  ["+fmtDur(t0)+"] "+(c.kind||"cue")+" — "+(c.text||c.label||"")+(j? "  (clip: "+((j.context&&j.context.clip)||j.title)+")" : "")); }); }
   return lines.join("\n");
 }
 function renderStudio(){
@@ -1478,6 +1540,16 @@ function renderStudio(){
     gates.map(function(g,i){ return '<li><span class="pill '+(g.pass?"ok":"bad")+'">Gate '+(i+1)+' '+(g.pass?"PASS":"FAIL")+'</span> '+esc(g.name)+(g.note?' <span class="dim small">— '+esc(g.note)+'</span>':'')+'</li>'; }).join("")+'</ul>'+
     (passed<gates.length? '<div class="notice">Export is BLOCKED until all '+gates.length+' gates pass — a blocked export is recorded as blocked, never faked.</div>':'<p><span class="pill ok">EXPORT READY</span></p>')+'</div>';
   /* manifest */
+  var startsA=timelineStarts(p); var cuesA=sortedCues(p);
+  html+='<div class="card" style="margin-top:12px"><h4>Audio & narration cues</h4>'+
+    (cuesA.length? '<table><tr><th>Time</th><th>Kind</th><th>Cue</th><th>Clip</th><th></th></tr>'+cuesA.map(function(c){ var t0=cueTime(p,startsA,c); var cj=c.jobId? byId(p.jobs,c.jobId):null;
+      return '<tr><td>'+fmtDur(t0)+'</td><td><span class="pill info">'+esc(c.kind||"cue")+'</span></td><td>'+esc(c.text||c.label||"")+'</td><td>'+(cj? esc((cj.context&&cj.context.clip)||cj.title) : "—")+'</td><td><button class="btn small danger" onclick="deleteCue(\''+c.id+'\')">Delete</button></td></tr>'; }).join("")+'</table>'
+      : '<p class="small mut">No cues yet — align ElevenLabs narration and music cues against the visual cut here.</p>')+
+    '<div class="grid c3">'+field("On clip",'<select id="ac_job">'+tl.map(function(j){ return '<option value="'+j.id+'">'+esc((j.context&&j.context.clip)? j.context.clip+" — ":"")+esc(j.title)+'</option>'; }).join("")+'</select>')+
+    field("Offset into clip (sec)",inp("ac_off","0"))+
+    field("Kind",'<select id="ac_kind"><option value="narration">narration</option><option value="dialogue">dialogue</option><option value="music">music</option><option value="sfx">sfx</option></select>')+'</div>'+
+    field("Cue text",inp("ac_text","","e.g. Felix (VO): “Nuln. Richest city in the Empire.”"))+
+    '<div class="toolbar"><button class="btn small primary" onclick="addCue()">Add cue</button></div></div>';
   html+='<div class="card" style="margin-top:12px"><h4>Assembly manifest</h4><pre class="snippet" id="manifestText">'+esc(buildManifest(p))+'</pre>'+
     '<div class="toolbar"><button class="btn small" onclick="copyManifest()">Copy manifest</button>'+
     '<button class="btn small" onclick="dlManifest()">Download manifest</button>'+
@@ -1486,7 +1558,7 @@ function renderStudio(){
     '<input type="file" id="measureFiles" accept="video/*" multiple style="display:none" onchange="measureClips(this)">'+
     '<button class="btn small" onclick="recordExport()">Record export check</button></div>'+
     '<p class="small mut">Measure clips: pick the clip files (as many as you like) — each is matched to a job by its file name and its real duration and resolution are recorded for the house-spec gate.</p>'+
-    (p.productionExports.length? '<p class="small mut">Recorded exports: '+p.productionExports.map(function(e){ return esc(e.createdAt||"")+" ("+(e.passed)+"/"+(e.total||10)+" gates)"; }).join(" · ")+'</p>':'')+'</div>';
+    (p.productionExports.length? '<p class="small mut">Recorded exports: '+p.productionExports.map(function(e){ return esc(e.createdAt||"")+" ("+(e.passed)+(e.total? "/"+e.total : "")+" gates)"; }).join(" · ")+'</p>':'')+'</div>';
   el.innerHTML=html;
 }
 function moveTl(i,d){ var p=P(); var t=p.timeline; var j=t[i]; t.splice(i,1); t.splice(i+d,0,j); save(); renderShell(); }
