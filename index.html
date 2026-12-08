@@ -169,7 +169,7 @@
     <div class="statusline">
       <span class="badge"><span class="dot"></span> Phases 1–6 built</span>
       <span class="badge"><span class="dot"></span> Spatial reasoning: LIVE</span>
-      <span class="badge amber"><span class="dot"></span> Not yet on GitHub / Vercel / Netlify — see §1</span>
+      <span class="badge"><span class="dot"></span> GitHub repo + Pages: LIVE</span>
     </div>
   </div>
 </header>
@@ -194,10 +194,10 @@
     <p class="sub">Hosting, whether it's finished, and how to put it in front of ChatGPT right now.</p>
     <div class="answers">
       <article class="ans">
-        <span class="verdict v-live">● Not set up yet — plain status</span>
+        <span class="verdict v-yes">✓ Live — GitHub + Pages</span>
         <h3>“Host it on GitHub / Vercel / Netlify”</h3>
-        <p><strong>None of the three has been set up yet.</strong> A static showcase page can't push itself to GitHub, Vercel or Netlify — that deploy needs your account on one of those platforms. What exists today is this page, hosted as a Muse Space: that's the shareable link you can use right now.</p>
-        <p>Section 7 gives the exact deploy steps for all three (about five minutes, no code changes) so the same page can live on <code>github.io</code>, <code>vercel.app</code> or <code>netlify.app</code> under your account. The Director app itself is an interactive Muse Space with agent actions behind it, so it stays in Muse either way — this page is its public face.</p>
+        <p><strong>Done — on GitHub.</strong> The repo is public at <a href="https://github.com/bradleyj-web/cinematic-ai-director">github.com/bradleyj-web/cinematic-ai-director</a>, with this page as <code>index.html</code> and the full README on <code>main</code>. GitHub Pages serves the same page as a public website at <a href="https://bradleyj-web.github.io/cinematic-ai-director/">bradleyj-web.github.io/cinematic-ai-director</a> — verified live.</p>
+        <p>Vercel and Netlify aren't set up, and don't need to be: Pages already gives the showcase a public home under your account. Section 7 keeps the steps if you ever want a mirror there. The Director app itself is an interactive Muse Space with agent actions behind it, so it stays in Muse either way — GitHub is its public face.</p>
       </article>
       <article class="ans">
         <span class="verdict v-yes">✓ Yes — it's in</span>
@@ -349,7 +349,7 @@
   <section id="chatgpt">
     <h2><span class="num">06 — SHOW IT TO CHATGPT</span>Three steps, about two minutes</h2>
     <ol class="steps">
-      <li><div><strong>Share this page</strong><p>Use the Share control in the Muse shell to get this showcase's link, and paste it into ChatGPT. This page is the hosted, readable copy of the software's current state — ChatGPT can open and read it.</p></div></li>
+      <li><div><strong>Share this page</strong><p>Paste the public GitHub Pages link into ChatGPT: <a href="https://bradleyj-web.github.io/cinematic-ai-director/">bradleyj-web.github.io/cinematic-ai-director</a>. That's the hosted, readable copy of the software's current state — ChatGPT can open and read it. (The Muse Share link works too.)</p></div></li>
       <li><div><strong>Paste the review brief below</strong><p>It tells ChatGPT what the app is, what's actually built, and what kind of review you want — so you get a real critique instead of a summary.</p></div></li>
       <li><div><strong>Optionally, attach the JSON</strong><p>Upload <code>ratslayer-app-feed.json</code> in the same ChatGPT conversation. That's the app's real production data — characters, scenes, jobs, and the staged combat sequence — in its native format.</p></div></li>
     </ol>
@@ -385,16 +385,16 @@ WHAT I WANT FROM YOU
 
   <!-- HOSTING -->
   <section id="hosting">
-    <h2><span class="num">07 — HOST IT YOURSELF</span>GitHub, Vercel, or Netlify</h2>
-    <p class="sub">This showcase is a single self-contained page, so it deploys anywhere static. Export this Space's <code>index.html</code>, then pick one:</p>
+    <h2><span class="num">07 — HOSTING</span>GitHub Pages is live; Vercel &amp; Netlify stay open</h2>
+    <p class="sub">This showcase is a single self-contained page, so it deploys anywhere static. GitHub is done — repo public, Pages serving. The other two remain options if you ever want a mirror:</p>
     <div class="hostgrid">
       <div class="host">
-        <h4>GitHub Pages</h4>
+        <h4>GitHub Pages — live ✓</h4>
         <ol>
-          <li>Create a repo, e.g. <code>cinematic-ai-director</code></li>
-          <li>Add the exported <code>index.html</code> at the root</li>
-          <li>Settings → Pages → deploy from <code>main</code> branch</li>
-          <li>Live at <code>yourname.github.io/cinematic-ai-director</code></li>
+          <li>Repo created: <code>bradleyj-web/cinematic-ai-director</code> (public)</li>
+          <li><code>index.html</code> + full README pushed to <code>main</code></li>
+          <li>Settings → Pages → deploy from <code>main</code> branch, root folder</li>
+          <li>Live at <a href="https://bradleyj-web.github.io/cinematic-ai-director/">bradleyj-web.github.io/cinematic-ai-director</a></li>
         </ol>
       </div>
       <div class="host">
@@ -422,16 +422,17 @@ WHAT I WANT FROM YOU
 git add index.html
 git commit -m "Cinematic AI Director — showcase"
 git branch -M main
-git remote add origin https://github.com/YOUR-NAME/cinematic-ai-director.git
+git remote add origin https://github.com/bradleyj-web/cinematic-ai-director.git
 git push -u origin main
-# then: repo Settings → Pages → Source: Deploy from a branch → main / (root)</pre>
+# done: repo Settings → Pages → Source: Deploy from a branch → main / (root)
+# live: https://bradleyj-web.github.io/cinematic-ai-director/</pre>
     </div>
     <div style="height:14px"></div>
     <div class="note"><strong>Straight talk on scope:</strong> GitHub / Vercel / Netlify host <em>pages and files</em> — they'd host this showcase, the spec, and the JSON feed file for download. The Director app itself is an interactive Muse Space with agent actions and a database behind it, so it stays in Muse; this page is its public face, and the JSON is how other tools (including ChatGPT) inspect the real data.</div>
   </section>
 
   <footer>
-    Cinematic AI Director — built for Grimdark Codex productions. Seed project: Gotrek &amp; Felix. Status as of the Production Studio blocking-layer release: Phases 1–6 built and verified; Ratslayer in production.
+    Cinematic AI Director — built for Grimdark Codex productions. Seed project: Gotrek &amp; Felix. Status as of the Production Studio blocking-layer release: Phases 1–6 built and verified; Ratslayer in production. Public site: <a href="https://bradleyj-web.github.io/cinematic-ai-director/">bradleyj-web.github.io/cinematic-ai-director</a> · Repo: <a href="https://github.com/bradleyj-web/cinematic-ai-director">github.com/bradleyj-web/cinematic-ai-director</a>.
   </footer>
 </main>
 
