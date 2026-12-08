@@ -1070,8 +1070,6 @@ function renderQueue(){
     '<button class="btn" onclick="reviewNext()">Review next job</button>'+
     '<button class="btn" onclick="exportPrompts()">Export pending prompts</button>'+
     '<label class="btn" style="text-transform:none;letter-spacing:0">Attach batch stills<input type="file" accept="image/*" multiple style="display:none" onchange="attachBatchStills(this)"></label>'+
-    '<button class="btn" onclick="exportPrompts()">Export pending prompts</button>'+
-    '<label class="btn" style="text-transform:none;letter-spacing:0">Attach batch stills<input type="file" accept="image/*" multiple style="display:none" onchange="attachBatchStills(this)"></label>'+
     '<input type="search" id="jobSearch" placeholder="Search jobs…" value="'+esc(UI.jobSearch)+'" oninput="UI.jobSearch=this.value;UI.jobPage=0;renderQueueSoft()">'+
     '<select class="inline" onchange="UI.jobFilter=this.value;UI.jobPage=0;renderQueueSoft()"><option value="all">All statuses</option>'+
     JOB_FLOW.map(function(s){ return '<option value="'+s+'" '+(UI.jobFilter===s?"selected":"")+'>'+s+'</option>'; }).join("")+'</select></div>';
@@ -1545,7 +1543,7 @@ function renderStudio(){
     (cuesA.length? '<table><tr><th>Time</th><th>Kind</th><th>Cue</th><th>Clip</th><th></th></tr>'+cuesA.map(function(c){ var t0=cueTime(p,startsA,c); var cj=c.jobId? byId(p.jobs,c.jobId):null;
       return '<tr><td>'+fmtDur(t0)+'</td><td><span class="pill info">'+esc(c.kind||"cue")+'</span></td><td>'+esc(c.text||c.label||"")+'</td><td>'+(cj? esc((cj.context&&cj.context.clip)||cj.title) : "—")+'</td><td><button class="btn small danger" onclick="deleteCue(\''+c.id+'\')">Delete</button></td></tr>'; }).join("")+'</table>'
       : '<p class="small mut">No cues yet — align ElevenLabs narration and music cues against the visual cut here.</p>')+
-    '<div class="grid c3">'+field("On clip",'<select id="ac_job">'+tl.map(function(j){ return '<option value="'+j.id+'">'+esc((j.context&&j.context.clip)? j.context.clip+" — ":"")+esc(j.title)+'</option>'; }).join("")+'</select>')+
+    '<div class="grid c3">'+field("On clip",'<select id="ac_job"><option value="">— timeline start (0:00) —</option>'+tl.map(function(j){ return '<option value="'+j.id+'">'+esc((j.context&&j.context.clip)? j.context.clip+" — ":"")+esc(j.title)+'</option>'; }).join("")+'</select>')+
     field("Offset into clip (sec)",inp("ac_off","0"))+
     field("Kind",'<select id="ac_kind"><option value="narration">narration</option><option value="dialogue">dialogue</option><option value="music">music</option><option value="sfx">sfx</option></select>')+'</div>'+
     field("Cue text",inp("ac_text","","e.g. Felix (VO): “Nuln. Richest city in the Empire.”"))+
