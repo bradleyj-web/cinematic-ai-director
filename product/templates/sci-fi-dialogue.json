@@ -1,0 +1,461 @@
+{
+ "format": "cinematic-ai-director/project-bundle",
+ "version": 8,
+ "exportedAt": "2026-12-08T02:15:58.880Z",
+ "project": {
+  "id": "tpl-scifi-dialogue",
+  "title": "Template — Sci-Fi Dialogue Scene",
+  "genre": "Sci-fi short",
+  "logline": "Two people, one airlock, and a decision that cannot be unmade. Duplicate this project and make it yours.",
+  "aspectRatio": "16:9",
+  "targetLength": "Episodic — ~22 min per part",
+  "status": "in_production",
+  "phase": 1,
+  "version": 1,
+  "createdAt": "2026-12-05T15:56:53.756Z",
+  "updatedAt": "2026-12-08T02:15:58.880Z"
+ },
+ "characters": [
+  {
+   "id": "tpl-ilya",
+   "projectId": "tpl-scifi-dialogue",
+   "name": "Commander Ilya Sorin",
+   "role": "Protagonist — station commander",
+   "species": "Human",
+   "summary": "Commander of a failing orbital station, deciding whether to open the airlock to a ship that may not be friendly.",
+   "visual": {
+    "age": "41",
+    "heightProportions": "5'11\" (180cm). A fraction SHORTER than Seven: Ilya's eyes align with Seven's chin plate; Seven is about 1.03x Ilya's height in every frame.",
+    "face": "Tired, intelligent face, deep lines at the eyes",
+    "hair": "Dark hair threaded with silver, cut short and practical",
+    "eyes": "Brown eyes, both open",
+    "facialHair": "None",
+    "skinTone": "Olive skin, station-pale",
+    "clothingArmor": "Scarlet command jacket with black piping, worn over a grey undersuit",
+    "weapons": "No weapons — a command stylus at the belt",
+    "accessories": "Station command key on a lanyard",
+    "scarsMarkings": "A burn scar on the back of the left hand"
+   },
+   "behavioral": {
+    "personality": "Measured, dry, carries guilt quietly",
+    "temperament": "Calm until cornered",
+    "movement": "Still, economical; touches the command key when deciding",
+    "fightingStyle": "Not a fighter — wins by deciding first",
+    "voice": "Low, unhurried, precise",
+    "allegiances": "The station and everyone asleep on it"
+   },
+   "locks": {
+    "heightProportions": {
+     "locked": true,
+     "value": "HARD LOCK — numeric: Seven is a fraction taller; Ilya's eyes align with Seven's chin plate; Seven ≈ 1.03x Ilya.",
+     "note": "HARD LOCK"
+    },
+    "eyes": {
+     "locked": false,
+     "value": "Brown eyes, both open",
+     "note": ""
+    },
+    "hair": {
+     "locked": true,
+     "value": "HARD LOCK — dark hair threaded with silver.",
+     "note": "HARD LOCK"
+    },
+    "facialHair": {
+     "locked": false,
+     "value": "None",
+     "note": ""
+    },
+    "weapons": {
+     "locked": false,
+     "value": "No weapons — a command stylus at the belt",
+     "note": ""
+    },
+    "face": {
+     "locked": false,
+     "value": "Tired, intelligent face, deep lines at the eyes",
+     "note": ""
+    },
+    "clothingArmor": {
+     "locked": true,
+     "value": "HARD LOCK — scarlet command jacket with black piping.",
+     "note": "HARD LOCK"
+    },
+    "accessories": {
+     "locked": false,
+     "value": "Station command key on a lanyard",
+     "note": ""
+    },
+    "skinTone": {
+     "locked": false,
+     "value": "Olive skin, station-pale",
+     "note": ""
+    },
+    "scarsMarkings": {
+     "locked": false,
+     "value": "A burn scar on the back of the left hand",
+     "note": ""
+    },
+    "age": {
+     "locked": false,
+     "value": "41",
+     "note": ""
+    }
+   },
+   "references": [],
+   "version": 1,
+   "createdAt": "2026-12-05T15:56:53.784Z",
+   "updatedAt": "2026-12-05T15:56:53.784Z"
+  },
+  {
+   "id": "tpl-seven",
+   "projectId": "tpl-scifi-dialogue",
+   "name": "Seven (UNIT-7)",
+   "role": "Ship android — negotiator",
+   "species": "Human",
+   "summary": "An android envoy from the approaching ship, polite enough to be frightening.",
+   "visual": {
+    "age": "Appears ageless",
+    "heightProportions": "6'0\" (183cm), slender and still. A fraction TALLER than Ilya: Seven's chin plate aligns with the TOP of Ilya's forehead; Seven is about 1.03x Ilya's height in every frame.",
+    "face": "Smooth matte-white faceplate, no mouth, ONE amber optic band across where the eyes would be",
+    "hair": "None — a seamless white cranial shell",
+    "eyes": "ONE continuous amber optic band, glowing softly",
+    "facialHair": "None",
+    "skinTone": "Matte white polymer shell with charcoal joints",
+    "clothingArmor": "No clothing — the shell itself is panelled like a tailored suit",
+    "weapons": "No visible weapons",
+    "accessories": "A thin gold ring inlaid around the right wrist",
+    "scarsMarkings": "Fine hairline seams at the neck and wrists"
+   },
+   "behavioral": {
+    "personality": "Courteous, literal, patient",
+    "temperament": "Unshakeable",
+    "movement": "Moves only when necessary; head tilts 5 degrees when listening",
+    "fightingStyle": "Unknown — and that is the point",
+    "voice": "Soft, level, faintly musical",
+    "allegiances": "The approaching ship; its own private instructions"
+   },
+   "locks": {
+    "heightProportions": {
+     "locked": true,
+     "value": "HARD LOCK — numeric: Seven ≈ 1.03x Ilya's height; Seven's chin plate at the TOP of Ilya's forehead.",
+     "note": "HARD LOCK"
+    },
+    "eyes": {
+     "locked": false,
+     "value": "ONE continuous amber optic band, glowing softly",
+     "note": ""
+    },
+    "hair": {
+     "locked": false,
+     "value": "None — a seamless white cranial shell",
+     "note": ""
+    },
+    "facialHair": {
+     "locked": false,
+     "value": "None",
+     "note": ""
+    },
+    "weapons": {
+     "locked": false,
+     "value": "No visible weapons",
+     "note": ""
+    },
+    "face": {
+     "locked": true,
+     "value": "HARD LOCK — ONE amber optic band, no mouth, no eyes.",
+     "note": "HARD LOCK"
+    },
+    "clothingArmor": {
+     "locked": true,
+     "value": "HARD LOCK — matte white shell, charcoal joints, gold ring at the right wrist.",
+     "note": "HARD LOCK"
+    },
+    "accessories": {
+     "locked": false,
+     "value": "A thin gold ring inlaid around the right wrist",
+     "note": ""
+    },
+    "skinTone": {
+     "locked": false,
+     "value": "Matte white polymer shell with charcoal joints",
+     "note": ""
+    },
+    "scarsMarkings": {
+     "locked": false,
+     "value": "Fine hairline seams at the neck and wrists",
+     "note": ""
+    },
+    "age": {
+     "locked": false,
+     "value": "Appears ageless",
+     "note": ""
+    }
+   },
+   "references": [],
+   "version": 1,
+   "createdAt": "2026-12-05T15:56:53.784Z",
+   "updatedAt": "2026-12-05T15:56:53.784Z"
+  }
+ ],
+ "relationships": [],
+ "artStyles": [
+  {
+   "id": "tpl-style-scifi",
+   "projectId": "tpl-scifi-dialogue",
+   "name": "Clean Sci-Fi — Template Style Lock",
+   "style": "Clean cinematic sci-fi",
+   "rendering": "Painterly oil rendering; state hard in crowd/village scenes or they drift photorealistic",
+   "palette": "Teal, amber, brushed steel",
+   "lighting": "Soft volumetric shafts from the airlock ring light",
+   "cameraLanguage": "Locked-off static camera, wide framing for guard beats; attacks cut in close on the single attacker",
+   "atmosphere": "Bleak Empire winter — snow, mud, smoke, dread",
+   "texture": "Visible brush strokes, canvas grain, worn leather/iron/snow textures",
+   "realism": "Stylised painterly realism — never photoreal",
+   "influences": "Classical oil-painted fantasy illustration",
+   "aspectRatio": "16:9",
+   "layers": {
+    "global": "The locked art style above — never overwritten by a scene prompt",
+    "character": "Character DNA locks inherit into every prompt verbatim",
+    "environment": "Per-location palette shifts stay inside the global palette",
+    "temporary": "Scene lighting/mood is temporary only — it never writes back to the global lock"
+   },
+   "promptBlock": "cinematic sci-fi, clean production design, brushed metal and matte white surfaces, teal-and-amber palette, soft volumetric light, shallow haze, no text, no captions, no titles",
+   "isLocked": true,
+   "version": 1
+  }
+ ],
+ "jobs": [
+  {
+   "id": "tpl-job-d01",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Wide two-shot — the airlock glass between them",
+   "promptText": "Locked-off wide shot holds for ten seconds. Ilya's thumb hovers over the release; Seven does not move at all. Subtle breathing and light flicker only. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "stillPromptText": "Wide shot, orbital station airlock: Commander Ilya Sorin stands left at the controls in a scarlet command jacket, dark hair threaded with silver; behind the glass at right stands Seven, a matte-white android with ONE amber optic band and no mouth, a fraction taller than Ilya. Amber airlock light. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "D01"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "tpl-ilya": 1,
+     "tpl-seven": 1
+    },
+    "stampedAt": "2026-12-08T02:15:58.858Z",
+    "styleId": "tpl-style-scifi",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "tpl-ilya",
+    "tpl-seven"
+   ],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [
+    "tpl-ilya",
+    "tpl-seven"
+   ],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-d02",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Close on Ilya — 'You've counted for me before'",
+   "promptText": "Close shot holds. Ilya speaks the line with quiet accusation, eyes never leaving the glass; the thumb settles on the release but does not press. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "stillPromptText": "Close shot on Commander Ilya Sorin: scarlet command jacket, dark hair threaded with silver, tired intelligent face, hand resting on the airlock release. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "D02"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "tpl-ilya": 1
+    },
+    "stampedAt": "2026-12-08T02:15:58.879Z",
+    "styleId": "tpl-style-scifi",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "tpl-ilya"
+   ],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [
+    "tpl-ilya"
+   ],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-d03",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Close on Seven — 'I am counting for you now'",
+   "promptText": "Close shot holds. Seven's head tilts exactly five degrees; the optic band brightens a fraction as the line is delivered in a soft, level voice. Nothing else moves. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "stillPromptText": "Close shot on Seven: matte-white faceplate, ONE continuous amber optic band glowing softly, no mouth, fine seams at the neck, gold ring inlaid at the right wrist. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "D03"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "tpl-seven": 1
+    },
+    "stampedAt": "2026-12-08T02:15:58.879Z",
+    "styleId": "tpl-style-scifi",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "tpl-seven"
+   ],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [
+    "tpl-seven"
+   ],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-d04",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The decision — hand on the release",
+   "promptText": "The dock clock hits zero; the light turns green; Ilya presses. The glass begins to slide. Hold on Seven's reflection as it splits with the opening glass. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "stillPromptText": "Medium wide shot: Ilya's scarred left hand flat on the airlock release, Seven's white silhouette reflected in the glass beside it, amber light turning toward green. Style: cinematic sci-fi, clean production design, teal-and-amber palette, soft volumetric light, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "D04"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "tpl-ilya": 1,
+     "tpl-seven": 1
+    },
+    "stampedAt": "2026-12-08T02:15:58.879Z",
+    "styleId": "tpl-style-scifi",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "tpl-ilya",
+    "tpl-seven"
+   ],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [
+    "tpl-ilya",
+    "tpl-seven"
+   ],
+   "qcDefects": [],
+   "defectAlert": ""
+  }
+ ],
+ "scenes": [
+  {
+   "id": "tpl-scene-airlock",
+   "projectId": "tpl-scifi-dialogue",
+   "sceneNumber": 1,
+   "title": "The Airlock Decision",
+   "location": "Orbital station airlock, inner door",
+   "timeOfDay": "Ship night",
+   "weather": "Interior — recycled air, faint frost at the seals",
+   "status": "ready",
+   "objective": "Ilya must decide whether to open the airlock before the dock clock runs out.",
+   "actions": "The airlock light turns amber. Seven waits on the other side of the glass. Ilya decides.",
+   "dialogue": "Seven: 'You have fifty-eight seconds, Commander.' Ilya: 'You've counted for me before.' Seven: 'I am counting for you now.'",
+   "characters": [
+    "Commander Ilya Sorin",
+    "Seven (UNIT-7)"
+   ],
+   "relationships": "Negotiated once before, at a cost neither discusses",
+   "motivations": "Ilya protects the sleeping station; Seven needs the door open and will not say why.",
+   "emotionalProgression": "Professional calm -> old history surfacing -> the decision",
+   "continuityRequired": "Ilya left of frame, Seven behind the glass right; height lock holds (Seven a fraction taller).",
+   "beginState": "Ilya alone at the airlock controls, dock clock at 60 seconds.",
+   "endState": "Ilya's hand on the release; Seven perfectly still.",
+   "createdAt": "2026-12-06T09:00:00.000Z",
+   "updatedAt": "2026-12-06T09:00:00.000Z",
+   "version": 1
+  }
+ ],
+ "storyImports": [],
+ "continuityEvents": [],
+ "combatSequences": [],
+ "combatBeats": [],
+ "shots": [],
+ "evaluations": [],
+ "timelineEntries": [],
+ "audioCues": [],
+ "productionExports": [],
+ "projectVersions": []
+}

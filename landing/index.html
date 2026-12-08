@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic AI Director — the production discipline layer for AI filmmaking</title>
+<meta name="description" content="Bring your own generator. The Director locks your characters, stages fights on a grid, gates every clip on an approved still, and blocks export until continuity passes. One-time purchase, runs entirely in your browser.">
+<style>
+  :root{ --bg:#0d0f14; --panel:#151923; --panel2:#1b2130; --line:#2a3247; --text:#e8ebf2; --mut:#9aa5bb; --gold:#d9a441; --teal:#39c2a5; --red:#e05d5d; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a{ color:var(--gold); }
+  .wrap{ max-width:1020px; margin:0 auto; padding:0 20px; }
+  header.hero{ padding:72px 0 48px; text-align:center; background:radial-gradient(900px 420px at 50% -80px, #232c44 0%, var(--bg) 70%); border-bottom:1px solid var(--line); }
+  .badge{ display:inline-block; border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:3px 12px; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; }
+  h1{ font-size:44px; line-height:1.15; margin:18px 0 10px; }
+  h1 .gold{ color:var(--gold); }
+  .lede{ color:var(--mut); font-size:19px; max-width:760px; margin:0 auto 26px; }
+  .cta{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn{ display:inline-block; padding:12px 22px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--text); text-decoration:none; font-weight:600; }
+  .btn.primary{ background:var(--gold); border-color:var(--gold); color:#14100a; }
+  .btn:hover{ filter:brightness(1.12); }
+  .fineprint{ color:var(--mut); font-size:13px; margin-top:14px; }
+  section{ padding:52px 0 8px; }
+  h2{ font-size:28px; margin:0 0 8px; }
+  .sub{ color:var(--mut); margin:0 0 24px; max-width:760px; }
+  .grid{ display:grid; gap:16px; }
+  .c2{ grid-template-columns:repeat(2,1fr); } .c3{ grid-template-columns:repeat(3,1fr); }
+  @media (max-width:760px){ .c2,.c3{ grid-template-columns:1fr; } h1{ font-size:34px; } }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h3{ margin:0 0 6px; font-size:18px; }
+  .card p{ color:var(--mut); margin:0; font-size:15px; }
+  .card .tag{ display:inline-block; font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--teal); border:1px solid var(--teal); border-radius:999px; padding:2px 9px; margin-bottom:10px; }
+  ol.steps{ counter-reset:step; list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  ol.steps li{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px 14px 58px; position:relative; color:var(--mut); }
+  ol.steps li b{ color:var(--text); }
+  ol.steps li::before{ counter-increment:step; content:counter(step); position:absolute; left:16px; top:12px; width:28px; height:28px; border-radius:50%; background:var(--gold); color:#14100a; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .price{ text-align:center; }
+  .price .amount{ font-size:42px; font-weight:800; margin:6px 0 2px; }
+  .price ul{ text-align:left; color:var(--mut); font-size:15px; padding-left:18px; }
+  .price.featured{ border-color:var(--gold); }
+  .mut{ color:var(--mut); } .small{ font-size:13.5px; }
+  footer{ border-top:1px solid var(--line); margin-top:56px; padding:26px 0 40px; color:var(--mut); font-size:14px; text-align:center; }
+  .vs{ width:100%; border-collapse:collapse; font-size:15px; }
+  .vs th,.vs td{ border:1px solid var(--line); padding:10px 12px; text-align:left; }
+  .vs th{ background:var(--panel2); }
+  .vs td{ color:var(--mut); } .vs td b{ color:var(--text); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Standalone edition · One-time purchase</span>
+    <h1>Cinematic AI <span class="gold">Director</span></h1>
+    <p class="lede">AI generators make pretty frames. They also change your hero's face, swap his weapon, and break your story's geography. The Director is the production discipline layer that stops them — character DNA locks, grid-staged fights, a still-first gate on every clip, and an export check that refuses to pass a broken cut.</p>
+    <div class="cta">
+      <a class="btn primary" href="../product/">Open the app</a>
+      <a class="btn" href="../product/demo-project.json">Download the demo project</a>
+    </div>
+    <p class="fineprint">Runs entirely in your browser. No account, no subscription, no credits, no cloud lock-in. Bring your own generator (BYOG) — the Director builds the prompts and guards the continuity.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Why it's different</h2>
+    <p class="sub">Most AI storyboard tools sell you generations. The Director sells you <b>control</b> — the constraints are enforced in code, not written in a tips document.</p>
+    <div class="grid c2">
+      <div class="card"><span class="tag">Character DNA</span><h3>Locks that travel into every prompt</h3><p>Height proportions stated numerically, signature items, scars, weapons — locked attributes are injected into every still and animation prompt automatically, and a QC hard-fail (wrong eyepatch side, extra weapon, height break, burned-in text) forces a re-run no matter how pretty the clip is.</p></div>
+      <div class="card"><span class="tag">Still-first gate</span><h3>No clip exists before its still is approved</h3><p>Every shot starts as a still image checked against the locks, attribute by attribute. Errors cost a still, not a generation. The gate cannot be bypassed — an approved clip with an unapproved still fails export.</p></div>
+      <div class="card"><span class="tag">Spatial continuity</span><h3>Fights staged on a grid, camera on an axis</h3><p>Combat is choreographed as exact grid states, beat by beat, and validated geometrically — reach, facing, overlaps, movement that the text describes but the map doesn't show. Storyboards derive camera positions that hold the 180-degree axis, and the validator warns when a shot crosses it.</p></div>
+      <div class="card"><span class="tag">Production integrity</span><h3>12 gates stand between you and a broken export</h3><p>Edit a character's DNA after clips are approved and the dependents are marked STALE. Move a fighter on the blocking map and the affected clips are flagged for continuity review. Stale or unreviewed clips block a clean export — nothing rots silently.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How a production runs</h2>
+    <p class="sub">The same workflow that produces full narrated episodes on the Grimdark Codex channel, packaged so any creator can run it.</p>
+    <ol class="steps">
+      <li><b>Lock the DNA.</b> Define each character once — appearance, behaviour, and the attributes that may never drift.</li>
+      <li><b>Stage the story.</b> Scenes carry story state; fights are choreographed on the grid and must pass the validator.</li>
+      <li><b>Storyboard.</b> Beats become shots with camera positions, axis notes, and prompts built from the locks.</li>
+      <li><b>Generate still-first.</b> Approve each still against a lock checklist, then animate it in whatever generator you already use.</li>
+      <li><b>QC, assemble, export.</b> Rate clips 1–5, hard-fail the defect cases, align narration cues to the cut, and pass the 12-gate export check to get your assembly manifest and ffmpeg list.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Start in sixty seconds</h2>
+    <p class="sub">Every purchase includes the demo project and both starter templates. They're also free to download right now — load one into the app and look around.</p>
+    <div class="grid c3">
+      <div class="card"><h3>The Bridge Duel (demo)</h3><p>A complete worked example: two locked characters, a validated two-beat fight, 10 storyboard shots, 3 jobs in the queue.</p><p style="margin-top:10px"><a href="../product/demo-project.json">Download JSON</a></p></div>
+      <div class="card"><h3>Sci-Fi Dialogue Scene</h3><p>A commander, an android, one airlock. Dialogue staging, single-subject closes, and a height lock between species.</p><p style="margin-top:10px"><a href="../product/templates/sci-fi-dialogue.json">Download JSON</a></p></div>
+      <div class="card"><h3>10-Clip Lore Episode</h3><p>A narrated episode skeleton — hook to outro in ten clips, with a locked narrator persona and three act scenes.</p><p style="margin-top:10px"><a href="../product/templates/lore-episode.json">Download JSON</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The honest comparison</h2>
+    <div class="card" style="padding:6px 14px">
+      <table class="vs">
+        <tr><th></th><th>Typical AI storyboard tools</th><th>Cinematic AI Director</th></tr>
+        <tr><td><b>Business model</b></td><td>Monthly subscription + generation credits</td><td><b>One-time purchase. Your generator, your costs.</b></td></tr>
+        <tr><td><b>Character consistency</b></td><td>Reference image and hope</td><td><b>DNA locks injected into every prompt + defect hard-fails</b></td></tr>
+        <tr><td><b>Spatial continuity</b></td><td>None — frames are independent</td><td><b>Grid choreography, state chains, camera-axis validation</b></td></tr>
+        <tr><td><b>Your data</b></td><td>Their cloud, their terms</td><td><b>Your browser. Export a bundle, own your production.</b></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">One edition, priced like a tool you own — because it is.</p>
+    <div class="grid c3">
+      <div class="card price featured"><span class="tag">Standalone edition</span><div class="amount">$49</div><p class="mut small">one-time · yours forever</p>
+        <ul><li>The complete Director app (single file)</li><li>Demo project + both starter templates</li><li>All Phase 7 integrity features</li><li>Updates to this edition included</li></ul>
+        <p><a class="btn primary" href="../product/">Try the live app</a></p><p class="small mut">Storefront checkout opens at launch.</p></div>
+      <div class="card price"><span class="tag">Pro · in development</span><div class="amount">$89</div><p class="mut small">one-time · roadmap</p>
+        <ul><li>Everything in Standalone</li><li>Local API hooks (your keys, your machine)</li><li>Assisted vision-model QC</li></ul>
+        <p class="small mut">Shaped by early-buyer feedback.</p></div>
+      <div class="card price"><span class="tag">Team · roadmap</span><div class="amount">—</div><p class="mut small">hosted · only if buyers ask</p>
+        <ul><li>Shareable client review links</li><li>Multi-seat approvals</li><li>Cloud-synced projects</li></ul>
+        <p class="small mut">Built only when demand justifies servers.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Cinematic AI Director — built and battle-tested producing the Grimdark Codex channel. Your projects never leave your browser unless you export them.
+  </div>
+</footer>
+</body>
+</html>

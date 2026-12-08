@@ -1,0 +1,642 @@
+{
+ "format": "cinematic-ai-director/project-bundle",
+ "version": 8,
+ "exportedAt": "2026-12-08T02:15:58.884Z",
+ "project": {
+  "id": "tpl-lore-episode",
+  "title": "Template — 10-Clip Lore Episode",
+  "genre": "YouTube lore video",
+  "logline": "A narrated lore episode skeleton: hook, world, factions, rise, fall, war, relic, twist, legacy, outro. Duplicate, rename the subject, and produce.",
+  "aspectRatio": "16:9",
+  "targetLength": "Episodic — ~22 min per part",
+  "status": "in_production",
+  "phase": 1,
+  "version": 1,
+  "createdAt": "2026-12-05T15:56:53.756Z",
+  "updatedAt": "2026-12-08T02:15:58.884Z"
+ },
+ "characters": [
+  {
+   "id": "tpl-lorekeeper",
+   "projectId": "tpl-lore-episode",
+   "name": "The Lorekeeper",
+   "role": "Narrator persona",
+   "species": "Human",
+   "summary": "The hooded archivist who narrates every episode from the great library — the channel's consistent on-screen host.",
+   "visual": {
+    "age": "Indeterminate, elderly",
+    "heightProportions": "5'9\" (175cm), stooped; seated figure about two-thirds of standing height",
+    "face": "Deep-lined face mostly shadowed by the hood; one visible grey eye",
+    "hair": "Grey, thin, shoulder-length under the hood",
+    "eyes": "Grey eyes under the hood's shadow",
+    "facialHair": "A long grey beard, unbraided, reaching the chest",
+    "skinTone": "Pale, parchment-like skin",
+    "clothingArmor": "A heavy brown archivist's robe with ink-stained cuffs",
+    "weapons": "None — a brass reading lens on a chain",
+    "accessories": "Brass reading lens; keys to the stacks at the belt",
+    "scarsMarkings": "Ink-stained fingers on both hands"
+   },
+   "behavioral": {
+    "personality": "Grave, wry, fond of doomed heroes",
+    "temperament": "Unhurried",
+    "movement": "Slow page-turns; taps the lens when a name matters",
+    "fightingStyle": "None",
+    "voice": "Low, cracked, intimate — recorded close",
+    "allegiances": "The library; the truth of the record"
+   },
+   "locks": {
+    "heightProportions": {
+     "locked": false,
+     "value": "5'9\" (175cm), stooped; seated figure about two-thirds of standing height",
+     "note": ""
+    },
+    "eyes": {
+     "locked": false,
+     "value": "Grey eyes under the hood's shadow",
+     "note": ""
+    },
+    "hair": {
+     "locked": false,
+     "value": "Grey, thin, shoulder-length under the hood",
+     "note": ""
+    },
+    "facialHair": {
+     "locked": true,
+     "value": "HARD LOCK — long grey beard reaching the chest, unbraided.",
+     "note": "HARD LOCK"
+    },
+    "weapons": {
+     "locked": false,
+     "value": "None — a brass reading lens on a chain",
+     "note": ""
+    },
+    "face": {
+     "locked": false,
+     "value": "Deep-lined face mostly shadowed by the hood; one visible grey eye",
+     "note": ""
+    },
+    "clothingArmor": {
+     "locked": true,
+     "value": "HARD LOCK — heavy brown archivist's robe, ink-stained cuffs.",
+     "note": "HARD LOCK"
+    },
+    "accessories": {
+     "locked": true,
+     "value": "HARD LOCK — brass reading lens on a chain.",
+     "note": "HARD LOCK"
+    },
+    "skinTone": {
+     "locked": false,
+     "value": "Pale, parchment-like skin",
+     "note": ""
+    },
+    "scarsMarkings": {
+     "locked": false,
+     "value": "Ink-stained fingers on both hands",
+     "note": ""
+    },
+    "age": {
+     "locked": false,
+     "value": "Indeterminate, elderly",
+     "note": ""
+    }
+   },
+   "references": [],
+   "version": 1,
+   "createdAt": "2026-12-05T15:56:53.784Z",
+   "updatedAt": "2026-12-05T15:56:53.784Z"
+  }
+ ],
+ "relationships": [],
+ "artStyles": [
+  {
+   "id": "tpl-style-lore",
+   "projectId": "tpl-lore-episode",
+   "name": "Painterly Archive — Template Style Lock",
+   "style": "Painterly grim illustration",
+   "rendering": "Painterly oil rendering; state hard in crowd/village scenes or they drift photorealistic",
+   "palette": "Parchment gold, deep brown, candle orange",
+   "lighting": "Single candle sources, deep shadow",
+   "cameraLanguage": "Locked-off static camera, wide framing for guard beats; attacks cut in close on the single attacker",
+   "atmosphere": "Bleak Empire winter — snow, mud, smoke, dread",
+   "texture": "Visible brush strokes, canvas grain, worn leather/iron/snow textures",
+   "realism": "Stylised painterly realism — never photoreal",
+   "influences": "Classical oil-painted fantasy illustration",
+   "aspectRatio": "16:9",
+   "layers": {
+    "global": "The locked art style above — never overwritten by a scene prompt",
+    "character": "Character DNA locks inherit into every prompt verbatim",
+    "environment": "Per-location palette shifts stay inside the global palette",
+    "temporary": "Scene lighting/mood is temporary only — it never writes back to the global lock"
+   },
+   "promptBlock": "oil painting, visible brush strokes on every surface, NOT photorealistic, NOT a film still, candlelit library gloom, parchment gold and deep brown palette, no text, no captions, no titles",
+   "isLocked": true,
+   "version": 1
+  }
+ ],
+ "jobs": [
+  {
+   "id": "tpl-job-l01",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Hook — the question",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. A vast painted map under candlelight, one region circled in faded red ink, VO: the question the episode answers. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "A vast painted map under candlelight, one region circled in faded red ink, VO: the question the episode answers. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L01"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l02",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The world as it was",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. A golden-age city plate at dawn, banners still, VO: the world before the fall. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "A golden-age city plate at dawn, banners still, VO: the world before the fall. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L02"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l03",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The factions",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. Two banners facing each other across a painted battlefield, VO: who wanted what. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "Two banners facing each other across a painted battlefield, VO: who wanted what. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L03"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l04",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The rise",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. A young hero figure on a ridge at sunrise, cloak open, VO: the rise. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "A young hero figure on a ridge at sunrise, cloak open, VO: the rise. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L04"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l05",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The fall",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. The same ridge in storm and ash, banner fallen, VO: the fall. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "The same ridge in storm and ash, banner fallen, VO: the fall. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L05"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l06",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The war",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. A wide battle plate, guard stances only, smoke and crows, VO: the war in one breath. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "A wide battle plate, guard stances only, smoke and crows, VO: the war in one breath. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L06"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l07",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The relic",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. A single artefact on dark velvet under one candle, VO: the relic and its price. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "A single artefact on dark velvet under one candle, VO: the relic and its price. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L07"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l08",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The twist",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. The map again — the red circle was drawn around the wrong city, VO: the twist. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "The map again — the red circle was drawn around the wrong city, VO: the twist. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L08"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l09",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "The legacy",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. Ruins at dusk with one window lit, VO: what it left behind. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "Ruins at dusk with one window lit, VO: what it left behind. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L09"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {},
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [],
+   "qcDefects": [],
+   "defectAlert": ""
+  },
+  {
+   "id": "tpl-job-l10",
+   "projectId": "demo-bridge-duel",
+   "providerSlug": "muse-video",
+   "title": "Outro — the Lorekeeper closes the book",
+   "promptText": "Slow, stately motion only — a drift across the plate or a single gesture; the narration carries the clip. The Lorekeeper in the library, closing the great book, lens catching the candle, VO: the outro and next-episode tease. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "stillPromptText": "The Lorekeeper in the library, closing the great book, lens catching the candle, VO: the outro and next-episode tease. Style: oil painting, visible brush strokes, candlelit gloom, parchment gold and deep brown, no text, no captions, no titles.",
+   "clipSpec": {
+    "durationSec": 10,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspectRatio": "16:9",
+    "startsWithStill": true,
+    "stillRequired": true,
+    "animationSource": "approved_opening_still"
+   },
+   "context": {
+    "workflow": "still_first",
+    "clip": "L10"
+   },
+   "qc": null,
+   "qcRating": null,
+   "attempt": 1,
+   "parentJobId": null,
+   "deps": {
+    "chars": {
+     "tpl-lorekeeper": 1
+    },
+    "stampedAt": "2026-12-08T02:15:58.883Z",
+    "styleId": "tpl-style-lore",
+    "styleVer": 1
+   },
+   "locked": false,
+   "stillStatus": "none",
+   "charIds": [
+    "tpl-lorekeeper"
+   ],
+   "createdAt": "2026-12-08T02:10:14.961Z",
+   "updatedAt": "2026-12-08T02:10:14.961Z",
+   "status": "draft",
+   "characterIds": [
+    "tpl-lorekeeper"
+   ],
+   "qcDefects": [],
+   "defectAlert": ""
+  }
+ ],
+ "scenes": [
+  {
+   "id": "tpl-scene-hook",
+   "projectId": "tpl-lore-episode",
+   "sceneNumber": 1,
+   "title": "Act I — Hook & World",
+   "location": "The great library",
+   "timeOfDay": "Night",
+   "weather": "Interior",
+   "status": "ready",
+   "objective": "Open on the question the episode answers.",
+   "actions": "",
+   "dialogue": "",
+   "characters": [
+    "The Lorekeeper"
+   ],
+   "relationships": "",
+   "motivations": "",
+   "emotionalProgression": "",
+   "continuityRequired": "The Lorekeeper's robe, beard and lens locks hold in every appearance.",
+   "beginState": "The Lorekeeper closes a book.",
+   "endState": "The map is unrolled.",
+   "createdAt": "2026-12-06T09:00:00.000Z",
+   "updatedAt": "2026-12-06T09:00:00.000Z",
+   "version": 1
+  },
+  {
+   "id": "tpl-scene-dive",
+   "projectId": "tpl-lore-episode",
+   "sceneNumber": 2,
+   "title": "Act II — Rise, Fall & War",
+   "location": "The great library",
+   "timeOfDay": "Night",
+   "weather": "Interior",
+   "status": "ready",
+   "objective": "The story's spine in six clips.",
+   "actions": "",
+   "dialogue": "",
+   "characters": [
+    "The Lorekeeper"
+   ],
+   "relationships": "",
+   "motivations": "",
+   "emotionalProgression": "",
+   "continuityRequired": "The Lorekeeper's robe, beard and lens locks hold in every appearance.",
+   "beginState": "A candle is lit.",
+   "endState": "The relic is revealed.",
+   "createdAt": "2026-12-06T09:00:00.000Z",
+   "updatedAt": "2026-12-06T09:00:00.000Z",
+   "version": 1
+  },
+  {
+   "id": "tpl-scene-out",
+   "projectId": "tpl-lore-episode",
+   "sceneNumber": 3,
+   "title": "Act III — Twist, Legacy & Outro",
+   "location": "The great library",
+   "timeOfDay": "Night",
+   "weather": "Interior",
+   "status": "ready",
+   "objective": "Land the twist and the subscribe beat.",
+   "actions": "",
+   "dialogue": "",
+   "characters": [
+    "The Lorekeeper"
+   ],
+   "relationships": "",
+   "motivations": "",
+   "emotionalProgression": "",
+   "continuityRequired": "The Lorekeeper's robe, beard and lens locks hold in every appearance.",
+   "beginState": "The twist recontextualises the hook.",
+   "endState": "The book closes; next episode teased.",
+   "createdAt": "2026-12-06T09:00:00.000Z",
+   "updatedAt": "2026-12-06T09:00:00.000Z",
+   "version": 1
+  }
+ ],
+ "storyImports": [],
+ "continuityEvents": [],
+ "combatSequences": [],
+ "combatBeats": [],
+ "shots": [],
+ "evaluations": [],
+ "timelineEntries": [],
+ "audioCues": [],
+ "productionExports": [],
+ "projectVersions": []
+}
