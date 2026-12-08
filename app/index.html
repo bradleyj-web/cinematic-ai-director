@@ -111,7 +111,7 @@ input.inline{width:auto}
   <nav class="tabs" id="tabs"></nav>
 </header>
 <main id="main"></main>
-<footer>Cinematic AI Director — standalone build, patched 2026-12-07 (rounds 1–3: export gates, still prompts, QC ratings, geometric validator, measured clips). Data lives in this browser (localStorage). Export a bundle to back up or move a project.</footer>
+<footer>Cinematic AI Director — standalone build, patched 2026-12-07 (rounds 1–4: export gates, still prompts, QC ratings, geometric validator, measured clips, IndexedDB storage). Data lives in this browser (IndexedDB). Export a bundle to back up or move a project.</footer>
 
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <input type="file" id="fileBundle" accept=".json,application/json" style="display:none">
@@ -121,7 +121,7 @@ input.inline{width:auto}
 "use strict";
 /* ================================================================
    CINEMATIC AI DIRECTOR — STANDALONE
-   One file. Vanilla JS. State in localStorage ("cad-standalone-v1").
+   One file. Vanilla JS. State in IndexedDB (migrates the legacy localStorage key "cad-standalone-v1" on first run).
    Doctrine: still-first generation, QC 1-5 keep <=3, fight rule
    (wide = guard only, attacks are single-subject close shots),
    combat prompts = layout -> positioning/beats -> styling.
@@ -152,14 +152,48 @@ function emptyProject(title){
     storyImports:[], continuityEvents:[], combatSequences:[], combatBeats:[], shots:[],
     evaluations:[], timeline:[], audioCues:[], productionExports:[], projectVersions:[], moves:[] };
 }
-function blankDB(){ return { projects:[], activeProjectId:null }; }
+function blankDB(){ return { projects:[], activeProjectId:null, meta:{ lastExportAt:null } }; }
+var storageMode="memory", idbDb=null, bootNote=null;
+function idbOpen(){ return new Promise(function(res,rej){ try{
+  var r=indexedDB.open("cad-standalone",1);
+  r.onupgradeneeded=function(){ r.result.createObjectStore("kv"); };
+  r.onsuccess=function(){ res(r.result); };
+  r.onerror=function(){ rej(r.error); };
+}catch(e){ rej(e); } }); }
 function save(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
+  var s; try{ s=JSON.stringify(DB); }catch(e){ return; }
+  if(idbDb){ try{ idbDb.transaction("kv","readwrite").objectStore("kv").put(s,"db"); }catch(e){} return; }
+  try{ localStorage.setItem(LS_KEY, s); }
   catch(e){ showNotice("Storage full — this browser refused to save (bundle is large). Export a bundle backup now.", true); }
 }
-function load(){
-  try{ var raw=localStorage.getItem(LS_KEY); if(raw){ DB=JSON.parse(raw); } }catch(e){ DB=null; }
-  if(!DB || !Array.isArray(DB.projects)) DB=blankDB();
+function loadLegacy(){ try{ var raw=localStorage.getItem(LS_KEY); if(raw){ var d=JSON.parse(raw); if(d&&Array.isArray(d.projects)) return d; } }catch(e){} return null; }
+function boot(){
+  var legacy=loadLegacy();
+  if(typeof indexedDB==="undefined"){ storageMode="localstorage"; DB=legacy||blankDB(); finishBoot(); return; }
+  idbOpen().then(function(db){
+    idbDb=db; storageMode="indexeddb";
+    var req=db.transaction("kv","readonly").objectStore("kv").get("db");
+    req.onsuccess=function(){
+      if(req.result){ try{ DB=JSON.parse(req.result); }catch(e){ DB=null; } }
+      if(!DB||!Array.isArray(DB.projects)){
+        if(legacy){ DB=legacy; save(); bootNote="Projects migrated from localStorage to IndexedDB storage."; }
+        else DB=blankDB();
+      }
+      if(legacy){ try{ localStorage.removeItem(LS_KEY); }catch(e){} }
+      finishBoot();
+    };
+    req.onerror=function(){ DB=legacy||blankDB(); finishBoot(); };
+  }).catch(function(){
+    storageMode="localstorage"; DB=legacy||blankDB(); finishBoot();
+  });
+}
+function finishBoot(){
+  if(!DB.meta) DB.meta={ lastExportAt:null };
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  renderShell();
+  if(bootNote){ showNotice(bootNote); bootNote=null; }
+  if(DB.projects.length&&(!DB.meta.lastExportAt||(Date.now()-Date.parse(DB.meta.lastExportAt))>7*24*3600*1000))
+    showNotice("Backup reminder: "+(DB.meta.lastExportAt? "your last bundle export was "+DB.meta.lastExportAt+"." : "you have never exported a bundle backup.")+" Export one from the Projects tab — browser storage is not a backup.", true);
 }
 function P(){ // active project
   if(!DB.projects.length) return null;
@@ -193,6 +227,12 @@ function renderShell(){
 function go(tab){ UI.tab=tab; renderShell(); window.scrollTo(0,0); }
 function openModal(html,wide){ $("modalBox").className="box"+(wide?" wide":""); $("modalBox").innerHTML=html; $("modal").classList.add("on"); }
 function closeModal(){ $("modal").classList.remove("on"); $("modalBox").innerHTML=""; }
+var DIALOG_CB=null;
+function confirmDialog(msg,cb){ DIALOG_CB=cb||null; openModal('<h3>Are you sure?</h3><p class="small">'+esc(msg)+'</p><div class="toolbar"><button class="btn primary" onclick="dialogYes()">Yes, do it</button><button class="btn" onclick="closeModal()">Cancel</button></div>'); }
+function dialogYes(){ var cb=DIALOG_CB; DIALOG_CB=null; closeModal(); if(cb) cb(); }
+function inputDialog(title,label,initial,cb){ DIALOG_CB=cb||null; openModal('<h3>'+esc(title)+'</h3>'+field(label,inp("dlg_input",initial||""))+'<div class="toolbar"><button class="btn primary" onclick="dialogInputSave()">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>'); }
+function dialogInputSave(){ var cb=DIALOG_CB; DIALOG_CB=null; var v=val("dlg_input"); closeModal(); if(cb) cb(v); }
+function modalAlert(msg){ var b=$("modalBox"); var d=document.createElement("div"); d.className="err"; d.textContent=msg; b.insertBefore(d,b.firstChild); }
 $("modal").addEventListener("click",function(e){ if(e.target===$("modal")&&!$("modalBox").querySelector("input,textarea,select")) closeModal(); }); /* backdrop click never discards a half-filled form */
 function field(label,inner){ return '<div><label>'+esc(label)+'</label>'+inner+'</div>'; }
 function inp(id,val,ph){ return '<input id="'+id+'" value="'+esc(val==null?"":val)+'" placeholder="'+esc(ph||"")+'">'; }
@@ -229,6 +269,7 @@ function renderProjects(){
       '<button class="btn small danger" onclick="deleteProject(\''+pr.id+'\')">Delete</button></div></div>';
   });
   html+='</div>';
+  html+='<p class="small mut">Storage: '+esc(storageMode)+(storageMode==="indexeddb"?" (persistent — migrated from localStorage)":" (fallback — IndexedDB unavailable in this browser)")+' · Last bundle export: '+((DB.meta&&DB.meta.lastExportAt)? esc(DB.meta.lastExportAt) : "never — export a backup from here")+'</p>';
   if(p){
     html+='<h3>Active project</h3><div class="card"><dl class="kv">'+
       '<dt>Title</dt><dd>'+esc(p.title)+'</dd><dt>Genre</dt><dd>'+esc(p.genre||"—")+'</dd>'+
@@ -245,13 +286,13 @@ function newProject(){
     '<div class="toolbar"><button class="btn primary" onclick="createProject()">Create</button><button class="btn" onclick="closeModal()">Cancel</button></div>');
 }
 function createProject(){
-  var t=val("np_title"); if(!t){ alert("Give the project a title."); return; }
+  var t=val("np_title"); if(!t){ modalAlert("Give the project a title."); return; }
   var pr=emptyProject(t); pr.genre=val("np_genre"); pr.logline=val("np_log");
   DB.projects.push(pr); DB.activeProjectId=pr.id; save(); closeModal(); renderShell();
 }
-function renameProject(id){ var pr=byId(DB.projects,id); var t=prompt("Project title:",pr.title); if(t){ pr.title=t; pr.updatedAt=nowISO(); save(); renderShell(); } }
-function deleteProject(id){ var pr=byId(DB.projects,id); if(!confirm("Delete project \""+pr.title+"\" and all its data in this browser? Export a bundle first if you need it.")) return;
-  DB.projects=DB.projects.filter(function(x){return x.id!==id;}); if(DB.activeProjectId===id) DB.activeProjectId=DB.projects.length?DB.projects[0].id:null; save(); renderShell(); }
+function renameProject(id){ var pr=byId(DB.projects,id); inputDialog("Rename project","Project title",pr.title,function(t){ if(t){ pr.title=t; pr.updatedAt=nowISO(); save(); renderShell(); } }); }
+function deleteProject(id){ var pr=byId(DB.projects,id); confirmDialog("Delete project \""+pr.title+"\" and all its data in this browser? Export a bundle first if you need it.", function(){
+  DB.projects=DB.projects.filter(function(x){return x.id!==id;}); if(DB.activeProjectId===id) DB.activeProjectId=DB.projects.length?DB.projects[0].id:null; save(); renderShell(); }); }
 function editProject(){
   var p=P(); if(!p) return;
   openModal('<h3>Edit project</h3>'+field("Title",inp("ep_title",p.title))+field("Genre",inp("ep_genre",p.genre))+
@@ -271,10 +312,34 @@ function mapJobStatus(j){
   if(j.stillStatus==="pending"||j.stillStatus==="generated") return "still_pending";
   return "needs_still";
 }
+function sanitizeBundleIds(bundle){
+  /* Imported ids land inside inline onclick handlers all over the UI, so any id
+     carrying quotes or markup is rewritten to a safe token at the trust boundary,
+     with every id reference in the bundle remapped to match. */
+  var map={}, used={};
+  function reg(oldId){ if(oldId==null) return oldId; var s=String(oldId);
+    if(!/[^A-Za-z0-9_-]/.test(s)){ used[s]=1; return s; }
+    if(map[s]) return map[s];
+    var base=s.replace(/[^A-Za-z0-9_-]/g,"_")||"id", cand=base, n=2;
+    while(used[cand]){ cand=base+"_"+(n++); }
+    map[s]=cand; used[cand]=1; return cand; }
+  if(bundle.project&&bundle.project.id!=null) bundle.project.id=reg(bundle.project.id);
+  ["characters","relationships","artStyles","providers","scenes","storyImports","continuityEvents","combatSequences","combatBeats","shots","evaluations","audioCues","productionExports","projectVersions","moves","jobs","timelineEntries"].forEach(function(c){
+    (bundle[c]||[]).forEach(function(it){ if(it&&it.id!=null) it.id=reg(it.id); });
+  });
+  (function walk(o){ if(!o||typeof o!=="object") return; Object.keys(o).forEach(function(k){ var v=o[k];
+    if(typeof v==="string"&&map[v]&&/id$/i.test(k)) o[k]=map[v];
+    else if(Array.isArray(v)&&/ids$/i.test(k)) o[k]=v.map(function(x){ return (typeof x==="string"&&map[x])? map[x]:x; });
+    else walk(v); }); })(bundle);
+}
 function importBundle(bundle,sourceLabel){
   if(!bundle || bundle.format!=="cinematic-ai-director/project-bundle" || !bundle.project){
-    alert("That file is not a Cinematic AI Director bundle (format tag missing)."); return;
+    showNotice("That file is not a Cinematic AI Director bundle (format tag missing).", true); return;
   }
+  sanitizeBundleIds(bundle);
+  var dupProj=DB.projects.find(function(x){ return x.srcId!=null && bundle.project.id!=null && String(x.srcId)===String(bundle.project.id); });
+  if(dupProj){ confirmDialog("This bundle's project is already loaded as \""+dupProj.title+"\". Replace the loaded copy with this import?", function(){
+    DB.projects=DB.projects.filter(function(x){ return x.id!==dupProj.id; }); importBundle(bundle,sourceLabel); }); return; }
   var pr=emptyProject(bundle.project.title||"Imported project");
   ["genre","logline","aspectRatio","targetLength","status","phase","version","createdAt"].forEach(function(k){
     if(bundle.project[k]!==undefined) pr[k]=bundle.project[k];
@@ -308,6 +373,7 @@ function importBundle(bundle,sourceLabel){
 }
 function exportBundle(){
   var p=P(); if(!p) return;
+  if(!DB.meta) DB.meta={ lastExportAt:null }; DB.meta.lastExportAt=nowISO(); save();
   var bundle={ format:"cinematic-ai-director/project-bundle", version:7, exportedAt:nowISO(),
     project:{ id:p.srcId||p.id, title:p.title, genre:p.genre, logline:p.logline, aspectRatio:p.aspectRatio,
       targetLength:p.targetLength, status:p.status, phase:p.phase, version:p.version, createdAt:p.createdAt, updatedAt:nowISO() },
@@ -332,7 +398,7 @@ function exportBundle(){
 }
 function readFileJSON(file,cb){
   var r=new FileReader();
-  r.onload=function(){ try{ cb(JSON.parse(r.result)); }catch(e){ alert("Could not parse that JSON file: "+e.message); } };
+  r.onload=function(){ try{ cb(JSON.parse(r.result)); }catch(e){ showNotice("Could not parse that JSON file: "+e.message, true); } };
   r.readAsText(file);
 }
 $("fileBundle").addEventListener("change",function(){ if(this.files[0]) readFileJSON(this.files[0],function(b){ importBundle(b,"bundle"); }); this.value=""; });
@@ -403,7 +469,7 @@ function editCharacter(id){
 }
 function saveCharacter(id){
   var p=P(); var ch=id? byId(p.characters,id) : blankCharacter();
-  ch.name=val("ch_name"); if(!ch.name){ alert("Name required."); return; }
+  ch.name=val("ch_name"); if(!ch.name){ modalAlert("Name required."); return; }
   ch.role=val("ch_role"); ch.species=val("ch_species"); ch.summary=val("ch_summary");
   VISUAL_KEYS.forEach(function(k){ ch.visual[k]=val("ch_v_"+k);
     ch.locks[k]={ locked:$("ch_lk_"+k).checked, note:val("ch_ln_"+k), value:val("ch_v_"+k) }; });
@@ -413,8 +479,8 @@ function saveCharacter(id){
   if(!id) p.characters.push(ch);
   UI.charId=ch.id; save(); closeModal(); renderShell();
 }
-function deleteCharacter(id){ var p=P(); var ch=byId(p.characters,id); if(!confirm("Delete "+ch.name+"?")) return;
-  p.characters=p.characters.filter(function(c){return c.id!==id;}); UI.charId=p.characters.length?p.characters[0].id:null; save(); renderShell(); }
+function deleteCharacter(id){ var p=P(); var ch=byId(p.characters,id); confirmDialog("Delete "+ch.name+"?", function(){
+  p.characters=p.characters.filter(function(c){return c.id!==id;}); UI.charId=p.characters.length?p.characters[0].id:null; save(); renderShell(); }); }
 
 /* ================= ART STYLE LOCK ================= */
 function activeStyle(p){ return (p.artStyles||[]).find(function(s){return s.isLocked;}) || (p.artStyles||[])[0] || null; }
@@ -453,7 +519,7 @@ function saveStyle(id){
   save(); closeModal(); renderShell();
 }
 function activateStyle(id){ var p=P(); p.artStyles.forEach(function(x){ x.isLocked=(x.id===id); }); save(); renderShell(); }
-function deleteStyle(id){ var p=P(); if(!confirm("Delete this style?")) return; p.artStyles=p.artStyles.filter(function(x){return x.id!==id;}); save(); renderShell(); }
+function deleteStyle(id){ var p=P(); confirmDialog("Delete this style?", function(){ p.artStyles=p.artStyles.filter(function(x){return x.id!==id;}); save(); renderShell(); }); }
 
 /* ================= SCENES ================= */
 function renderScenes(){
@@ -494,7 +560,7 @@ function saveScene(id){
   s.updatedAt=nowISO(); if(!id) p.scenes.push(s);
   save(); closeModal(); renderShell();
 }
-function deleteScene(id){ var p=P(); if(!confirm("Delete this scene?")) return; p.scenes=p.scenes.filter(function(x){return x.id!==id;}); save(); renderShell(); }
+function deleteScene(id){ var p=P(); confirmDialog("Delete this scene?", function(){ p.scenes=p.scenes.filter(function(x){return x.id!==id;}); save(); renderShell(); }); }
 </script>
 <script>
 /* ================= COMBAT CHOREOGRAPHER ================= */
@@ -649,7 +715,7 @@ function runValidation(){
 }
 function approveSequence(){
   var p=P(); var seq=byId(p.combatSequences,UI.seqId); var v=validateSequence(p,seq);
-  if(v.criticals.length){ alert("Cannot approve: "+v.criticals.length+" critical problem(s)."); return; }
+  if(v.criticals.length){ showNotice("Cannot approve: "+v.criticals.length+" critical problem(s).", true); return; }
   seq.status="approved"; save(); renderShell(); showNotice("Sequence approved. It can now be storyboarded.");
 }
 function editSequence(id){
@@ -675,10 +741,10 @@ function saveSequence(id){
   if(s.status==="approved"||s.status==="validated") s.status="draft";
   UI.seqId=s.id; save(); closeModal(); renderShell();
 }
-function deleteSequence(id){ var p=P(); if(!confirm("Delete this sequence and its beats?")) return;
+function deleteSequence(id){ var p=P(); confirmDialog("Delete this sequence and its beats?", function(){
   p.combatSequences=p.combatSequences.filter(function(x){return x.id!==id;});
   p.combatBeats=p.combatBeats.filter(function(b){return String(b.sequenceId)!==String(id);});
-  UI.seqId=p.combatSequences.length?p.combatSequences[0].id:null; save(); renderShell(); }
+  UI.seqId=p.combatSequences.length?p.combatSequences[0].id:null; save(); renderShell(); }); }
 /* ---------- beat editor ---------- */
 var BEAT_EDIT=null; // working copy while modal open
 function editBeat(id){
@@ -752,8 +818,8 @@ function saveBeat(){
   var seq=byId(p.combatSequences,b.sequenceId); if(seq&&(seq.status==="approved"||seq.status==="validated")) seq.status="draft";
   UI.beatId=b.id; BEAT_EDIT=null; save(); closeModal(); renderShell();
 }
-function deleteBeat(id){ var p=P(); if(!confirm("Delete this beat? Later beats' start states will no longer chain — re-run the validator.")) return;
-  p.combatBeats=p.combatBeats.filter(function(b){return String(b.id)!==String(id);}); UI.beatId=null; save(); renderShell(); }
+function deleteBeat(id){ var p=P(); confirmDialog("Delete this beat? Later beats' start states will no longer chain — re-run the validator.", function(){
+  p.combatBeats=p.combatBeats.filter(function(b){return String(b.id)!==String(id);}); UI.beatId=null; save(); renderShell(); }); }
 
 /* ================= STORYBOARD ================= */
 function positionsText(stateMap){
@@ -764,7 +830,7 @@ function positionsText(stateMap){
 function generateStoryboard(seqId){
   var p=P(); var seq=byId(p.combatSequences,seqId); var beats=seqBeats(p,seq.id);
   var v=validateSequence(p,seq);
-  if(seq.status!=="approved"&&v.criticals.length){ alert("Sequence must validate clean before storyboarding."); return; }
+  if(seq.status!=="approved"&&v.criticals.length){ showNotice("Sequence must validate clean before storyboarding.", true); return; }
   p.shots=p.shots.filter(function(s){ return String(s.combatSequenceId)!==String(seqId); });
   var n=0;
   var patterns=[
@@ -871,6 +937,7 @@ function renderQueue(){
   var html='<h2>Generation Queue</h2><p class="lede">Still-first, always: a job cannot animate until its opening still is approved against the locks. QC rates the finished clip 1–5 — keep at 3 or better, re-run 4–5.</p>';
   html+='<div class="row" style="margin-bottom:8px">'+JOB_FLOW.map(function(s){ return '<span class="pill">'+s+': '+(counts[s]||0)+'</span>'; }).join("")+'</div>';
   html+='<div class="toolbar"><button class="btn primary" onclick="editJob(null)">New job</button>'+
+    '<button class="btn" onclick="reviewNext()">Review next job</button>'+
     '<input type="search" id="jobSearch" placeholder="Search jobs…" value="'+esc(UI.jobSearch)+'" oninput="UI.jobSearch=this.value;UI.jobPage=0;renderQueueSoft()">'+
     '<select class="inline" onchange="UI.jobFilter=this.value;UI.jobPage=0;renderQueueSoft()"><option value="all">All statuses</option>'+
     JOB_FLOW.map(function(s){ return '<option value="'+s+'" '+(UI.jobFilter===s?"selected":"")+'>'+s+'</option>'; }).join("")+'</select></div>';
@@ -886,7 +953,7 @@ function renderQueue(){
   html+='<div id="jobList">';
   slice.forEach(function(j){
     var clip=(j.context&&j.context.clip)? j.context.clip+" · ":"";
-    html+='<details '+((UI.jobId===j.id||UI.openJobs[j.id])?"open":"")+' ontoggle="jobToggle(\''+j.id+'\',this.open)"><summary>'+esc(clip)+esc(j.title||"Untitled job")+' '+statusPill(j.uiStatus)+
+    html+='<details id="jobcard-'+esc(j.id)+'" '+((UI.jobId===j.id||UI.openJobs[j.id])?"open":"")+' ontoggle="jobToggle(\''+j.id+'\',this.open)"><summary>'+esc(clip)+esc(j.title||"Untitled job")+' '+statusPill(j.uiStatus)+
       (j.qcScores?' <span class="pill '+(j.qcScores.overall<=3?"ok":"bad")+'">QC '+j.qcScores.overall+'/5</span>':'')+
       (j.locked?' <span class="pill gold">locked</span>':'')+'</summary>'+jobDetail(p,j)+'</details>';
   });
@@ -897,6 +964,20 @@ function renderQueue(){
 }
 function renderQueueSoft(){ renderQueue(); var s=$("jobSearch"); if(s){ s.focus(); try{ s.setSelectionRange(s.value.length,s.value.length); }catch(e){} } }
 function jobToggle(id,open){ UI.openJobs[id]=open; if(!open&&UI.jobId===id) UI.jobId=null; }
+function reviewNext(){
+  var p=P(); if(!p) return;
+  var ACTIONABLE=["needs_rerun","needs_still","still_pending","still_approved","generating","qc_pending"];
+  var list=p.jobs.filter(function(j){ return ACTIONABLE.indexOf(j.uiStatus)>=0; });
+  if(!list.length){ showNotice("Nothing needs action — every job is approved."); return; }
+  var cur=list.findIndex(function(j){ return j.id===UI.jobId; });
+  var nxt=list[(cur+1)%list.length];
+  UI.jobFilter="all"; UI.jobSearch=""; UI.tab="queue";
+  UI.jobPage=Math.floor(p.jobs.indexOf(nxt)/25);
+  UI.jobId=nxt.id; UI.openJobs[nxt.id]=true;
+  renderShell();
+  var el=document.getElementById("jobcard-"+nxt.id); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"});
+  showNotice("Review "+(list.indexOf(nxt)+1)+" of "+list.length+" needing action: "+((nxt.context&&nxt.context.clip)? nxt.context.clip+" — ":"")+nxt.title+" ("+nxt.uiStatus+")");
+}
 function copyText(txt){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ showNotice("Copied to clipboard."); },function(){ fallbackCopy(txt); }); } else fallbackCopy(txt); }
 function fallbackCopy(txt){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); showNotice("Copied to clipboard."); }catch(e){ showNotice("Copy failed — long-press the text to copy it manually.", true); } ta.remove(); }
 function copyEl(id){ var t=$(id); if(t) copyText(t.textContent); }
@@ -1013,7 +1094,7 @@ function stillApprove(id){ var p=P(); var j=byId(p.jobs,id);
   for(var i=0;i<attrs.length;i++){ var box=$("lk_"+id+"_"+i); if(box&&!box.checked){ showNotice("Lock checklist incomplete — tick every locked attribute against the still before approving.", true); return; } }
   j.stillStatus="approved"; j.uiStatus="still_approved"; j.updatedAt=nowISO(); save(); renderShell(); }
 function stillReject(id){ var p=P(); var j=byId(p.jobs,id); j.stillStatus="rejected"; j.uiStatus="needs_still"; j.stillName=""; delete UI.stillPreview[id]; j.updatedAt=nowISO(); save(); renderShell(); }
-function jobSet(id,st){ var p=P(); var j=byId(p.jobs,id); if(j.locked){ alert("Job is locked."); return; } j.uiStatus=st; j.updatedAt=nowISO(); save(); renderShell(); }
+function jobSet(id,st){ var p=P(); var j=byId(p.jobs,id); if(j.locked){ showNotice("Job is locked.", true); return; } j.uiStatus=st; j.updatedAt=nowISO(); save(); renderShell(); }
 function saveQC(id){
   var p=P(); var j=byId(p.jobs,id); var scores={}; var worst=1;
   var missing=[];
@@ -1035,9 +1116,9 @@ function rerunJob(id){
 }
 function toggleLock(id){ var p=P(); var j=byId(p.jobs,id); j.locked=!j.locked; save(); renderShell(); }
 function rebuildPrompt(id){ var p=P(); var j=byId(p.jobs,id); j.promptText=buildPrompt(p,j); if(j.shotId) j.stillPromptText=buildStillPrompt(p,j); j.updatedAt=nowISO(); save(); renderShell(); }
-function deleteJob(id){ var p=P(); if(!confirm("Delete this job?")) return;
+function deleteJob(id){ var p=P(); confirmDialog("Delete this job?", function(){
   p.jobs=p.jobs.filter(function(j){return String(j.id)!==String(id);});
-  p.timeline=p.timeline.filter(function(x){return String(x)!==String(id);}); save(); renderShell(); }
+  p.timeline=p.timeline.filter(function(x){return String(x)!==String(id);}); save(); renderShell(); }); }
 function editJob(id){
   var p=P(); var j=id? byId(p.jobs,id) : blankJob(p);
   var html='<h3>'+(id?"Edit job":"New job")+'</h3>'+field("Title",inp("jb_title",j.title))+
@@ -1181,6 +1262,8 @@ function renderStudio(){
   /* manifest */
   html+='<div class="card" style="margin-top:12px"><h4>Assembly manifest</h4><pre class="snippet" id="manifestText">'+esc(buildManifest(p))+'</pre>'+
     '<div class="toolbar"><button class="btn small" onclick="copyManifest()">Copy manifest</button>'+
+    '<button class="btn small" onclick="dlManifest()">Download manifest</button>'+
+    '<button class="btn small" onclick="dlFfmpeg()">Download ffmpeg list</button>'+
     '<button class="btn small" onclick="$(\'measureFiles\').click()">Measure clips</button>'+
     '<input type="file" id="measureFiles" accept="video/*" multiple style="display:none" onchange="measureClips(this)">'+
     '<button class="btn small" onclick="recordExport()">Record export check</button></div>'+
@@ -1190,6 +1273,21 @@ function renderStudio(){
 }
 function moveTl(i,d){ var p=P(); var t=p.timeline; var j=t[i]; t.splice(i,1); t.splice(i+d,0,j); save(); renderShell(); }
 function removeTl(i){ var p=P(); p.timeline.splice(i,1); if(UI.studioIdx>=p.timeline.length) UI.studioIdx=Math.max(0,p.timeline.length-1); save(); renderShell(); }
+function buildFfmpegList(p){
+  var tl=timelineJobs(p); var lines=[];
+  lines.push("# ffmpeg concat list — "+p.title);
+  lines.push("# Quick reference cut: ffmpeg -f concat -safe 0 -i concat-list.txt -c copy reference-cut.mp4");
+  lines.push("# HOUSE RULE: never use a copy-concatenated file's audio — it drifts. Rebuild body audio sample-exact from the standalone clip files.");
+  tl.forEach(function(j){ lines.push("file '"+(j.clipName||"MISSING-CLIP-FILE")+"'"); });
+  return lines.join("\n");
+}
+function downloadText(name,text){
+  var blob=new Blob([text],{type:"text/plain"}); var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+}
+function dlManifest(){ var p=P(); if(p) downloadText("assembly-manifest.txt", buildManifest(p)); }
+function dlFfmpeg(){ var p=P(); if(p) downloadText("concat-list.txt", buildFfmpegList(p)); }
 function copyManifest(){ var t=$("manifestText"); var txt=t? t.textContent:"";
   if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ showNotice("Manifest copied."); });
   else { var r=document.createRange(); r.selectNode(t); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); showNotice("Manifest copied."); } }
@@ -1198,8 +1296,7 @@ function recordExport(){ var p=P(); var gates=exportCheck(p); var passed=gates.f
   save(); renderShell(); showNotice(passed===10? "Export check recorded: READY (10/10)." : "Export check recorded as BLOCKED ("+passed+"/10 gates).", passed<10); }
 
 /* ================= INIT ================= */
-load();
-renderShell();
+boot();
 </script>
 </body>
 </html>
